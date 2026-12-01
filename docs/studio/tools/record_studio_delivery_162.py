@@ -11,7 +11,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / 'docs/research/studio-implementation'
-RELEASE = 'canvas-20261202.162.1'
+RELEASE = 'canvas-20261202.162.2'
 ORIGIN = 'http://43.165.167.179:39445'
 
 
@@ -46,6 +46,7 @@ def main():
         expected_layouts = 60 if key == 'firefox' else 120
         assert len(item['layout_checks']) == expected_layouts and len(item['checks']) >= 14
         assert len(item['workspace_checks']) == (144 if key == 'firefox' else 288)
+        assert len(item['maintenance_checks']) == (12 if key == 'firefox' else 24)
         assert item['api']['created_jobs'] == len(item['submissions']) == 5
         assert item['writing']['real_llm_posts'] == item['api']['real_gpu_posts'] == 0
         assert not item['page_errors'] and not item['forbidden_requests']
@@ -59,7 +60,7 @@ def main():
         raw = source.extractfile('canvas-deployment.json').read()
     manifest = json.loads(raw)
     assert manifest['source_revision'] == package['source_revision']
-    promotion = json.loads(json.loads((ROOT / '.local/studio162-release/static-promote.json').read_text())['stdout'])
+    promotion = json.loads(json.loads((ROOT / '.local/studio1622-release/static-promote.json').read_text())['stdout'])
     assert promotion['passed'] and promotion['api_unchanged'] and promotion['target_manifest_sha256'] == sha(raw)
     assert promotion['before']['api'] == promotion['after']['api']
     assert not promotion['configuration_written'] and not promotion['static_service_restarted'] and not promotion['browser_database_touched_by_host']
@@ -87,12 +88,13 @@ def main():
               'manifest_sha256': sha(raw), 'package_sha256': package['archive_sha256'], 'static_files_verified': len(checked),
               'storage_contract': manifest['storage_contract'], 'unit_tests': build['unit_tests'], 'layout_checks': {name: len(rows[name]['layout_checks']) for name in ['chromium', 'firefox', 'public_chromium']},
               'workspace_checks': {name: len(rows[name]['workspace_checks']) for name in ['chromium', 'firefox', 'public_chromium']},
+              'maintenance_checks': {name: len(rows[name]['maintenance_checks']) for name in ['chromium', 'firefox', 'public_chromium']},
               'synthetic_jobs_per_engine': 5, 'real_llm_posts': 0, 'real_gpu_posts': 0, 'dependency_audit_remaining': rows['dependencies']['vulnerabilities']['total'],
               'api_unchanged_during_static_publication': True, 'configuration_written': False, 'services_restarted': False,
               'browser_resources_closed': True, 'virtualization_used': False, 'recovery_release': 'canvas-20261202.162.0', 'recovery_performed': False,
               'routes': routes, 'evidence': evidence,
               'scope': 'Independent Web creator desk. Real native stores and public static files; synthetic writing/media APIs only. Not user sign-off, real configured LLM, all-model GPU/fleet or physical iOS/Android/Safari acceptance. Pinned upstream CSS and measured same-browser styles are checked; full pixel identity and physical mobile are not claimed. Original Blob/journal-v5 contracts are retained.'}
-    target = EVIDENCE / 'independent-delivery-1621.json'
+    target = EVIDENCE / 'independent-delivery-1622.json'
     with target.open('x', encoding='utf-8') as output:
         output.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'passed': True, 'report': target.relative_to(ROOT).as_posix(), 'static_files_verified': len(checked)}))

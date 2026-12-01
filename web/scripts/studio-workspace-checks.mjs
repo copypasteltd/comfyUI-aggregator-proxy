@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // Check the persistent product frame and route tools, not an imitation DOM.
-export async function verifyWorkspace({ page, goto, shot, report, layouts, check }) {
+export async function verifyWorkspace({ page, goto, shot, report, layouts, check, context, newOwnedPage, origin }) {
     await goto('canvas');
     await page.getByRole('button', { name: '新建画布', exact: true }).first().click();
     await page.locator('.studio-canvas-topbar').waitFor();
@@ -40,6 +40,30 @@ export async function verifyWorkspace({ page, goto, shot, report, layouts, check
             if (locale === 'zh-CN' && ((width === 1280 && !dark) || (width === 390 && dark))) await shot(`workspace-${route.replaceAll(/[^a-z0-9]/gi, '-')}-${width}-${dark ? 'dark' : 'light'}`);
         }
     }
+    const maintenance = await newOwnedPage(context);
+    report.maintenance_checks = [];
+    try {
+        await maintenance.goto(origin + '/studio/maintenance.html');
+        await maintenance.locator('.studio-workspace-topbar').waitFor();
+        for (const [width, height] of layouts) for (const locale of ['zh-CN', 'en-US', 'ru-RU']) for (const dark of [false, true]) {
+            await maintenance.setViewportSize({ width, height });
+            await maintenance.locator('.dsh-rail-language').selectOption(locale);
+            const active = await maintenance.evaluate(() => document.body.hasAttribute('data-ds-dark-theme'));
+            if (dark !== active) await maintenance.locator('.dsh-rail-bottom button').click();
+            await maintenance.evaluate(() => new Promise(requestAnimationFrame));
+            assert.equal(await maintenance.locator('.dsh-rail nav a').count(), 6);
+            assert.equal(await maintenance.locator('.md-topbar').count(), 1);
+            const state = await maintenance.evaluate(() => ({ scroll: document.documentElement.scrollWidth, background: getComputedStyle(document.querySelector('.studio-workspace')).backgroundColor, locales: document.documentElement.lang }));
+            assert(state.scroll <= width + 1); assert.equal(state.locales, locale);
+            assert.equal(state.background, dark ? 'rgb(21, 21, 23)' : 'rgb(255, 255, 255)');
+            report.maintenance_checks.push({ width, height, locale, dark, ...state });
+        }
+        await maintenance.locator('.dsh-rail nav a[href$="/models"]').click();
+        await maintenance.waitForURL('**/studio/models');
+        await maintenance.locator('.studio-workspace-topbar').waitFor();
+        assert.equal(await maintenance.locator('.dsh-rail nav a').count(), 6);
+        check('independent maintenance document reuses the full sidebar, themes and locales; real navigation returns to the application', { cases: report.maintenance_checks.length });
+    } finally { await maintenance.close(); }
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('.dsh-rail-language').selectOption('zh-CN');
     if (await page.locator('.studio-dsh-shell').getAttribute('data-ds-dark-theme') !== null) await page.locator('.dsh-rail-bottom button').click();

@@ -55,19 +55,19 @@ An explicit writing call sends the selected content, samples and enabled rules t
 
 | Inspiration | Models |
 | --- | --- |
-| ![Inspiration](docs/studio/media/studio-162/desktop-home-light.png) | ![Models](docs/studio/media/studio-162/workspace-models-1280-light.png) |
+| ![Inspiration](docs/studio/media/studio-1622/desktop-home-light.png) | ![Models](docs/studio/media/studio-1622/workspace-models-1280-light.png) |
 
 | Canvas in the shared workspace | Unified settings |
 | --- | --- |
-| ![Canvas](docs/studio/media/studio-162/workspace-editor-1280-light.png) | ![Settings](docs/studio/media/studio-162/workspace-config-tab-writing-1280-light.png) |
+| ![Canvas](docs/studio/media/studio-1622/workspace-editor-1280-light.png) | ![Settings](docs/studio/media/studio-1622/workspace-config-tab-writing-1280-light.png) |
 
 | Mobile dark theme | Russian mobile view |
 | --- | --- |
-| ![Mobile models](docs/studio/media/studio-162/workspace-models-390-dark.png) | ![Russian](docs/studio/media/studio-162/mobile-home-ru-RU-dark.png) |
+| ![Mobile models](docs/studio/media/studio-1622/workspace-models-390-dark.png) | ![Russian](docs/studio/media/studio-1622/mobile-home-ru-RU-dark.png) |
 
-![Actual-page screenshot tour](docs/studio/media/studio-162/workspace-tour.gif)
+![Actual-page screenshot tour](docs/studio/media/studio-1622/workspace-tour.gif)
 
-[Recorded UI workflow](docs/studio/media/studio-162/delivery-demo.mp4) · [Interactive recording GIF](docs/studio/media/studio-162/delivery-demo.gif) · [Implementation and verification](docs/studio/48-全站工作区一体化修复.md). Screenshots and recording use synthetic API replies and test media. Physical devices, real writing providers and GPU runs are separate from this frontend verification.
+[Recorded UI workflow](docs/studio/media/studio-1622/delivery-demo.mp4) · [Interactive recording GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [Implementation and verification](docs/studio/48-全站工作区一体化修复.md). Screenshots and recording use synthetic API replies and test media. Physical devices, real writing providers and GPU runs are separate from this frontend verification.
 
 ## Native development and deployment
 

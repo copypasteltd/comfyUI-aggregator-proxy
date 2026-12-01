@@ -55,19 +55,19 @@
 
 | 灵感首页 | 模型目录 |
 | --- | --- |
-| ![灵感首页](docs/studio/media/studio-162/desktop-home-light.png) | ![模型目录](docs/studio/media/studio-162/workspace-models-1280-light.png) |
+| ![灵感首页](docs/studio/media/studio-1622/desktop-home-light.png) | ![模型目录](docs/studio/media/studio-1622/workspace-models-1280-light.png) |
 
 | 融入工作区的画布 | 统一设置 |
 | --- | --- |
-| ![画布](docs/studio/media/studio-162/workspace-editor-1280-light.png) | ![设置](docs/studio/media/studio-162/workspace-config-tab-writing-1280-light.png) |
+| ![画布](docs/studio/media/studio-1622/workspace-editor-1280-light.png) | ![设置](docs/studio/media/studio-1622/workspace-config-tab-writing-1280-light.png) |
 
 | 手机深色 | 俄文手机界面 |
 | --- | --- |
-| ![手机模型](docs/studio/media/studio-162/workspace-models-390-dark.png) | ![俄文](docs/studio/media/studio-162/mobile-home-ru-RU-dark.png) |
+| ![手机模型](docs/studio/media/studio-1622/workspace-models-390-dark.png) | ![俄文](docs/studio/media/studio-1622/mobile-home-ru-RU-dark.png) |
 
-![实际页面截图导览](docs/studio/media/studio-162/workspace-tour.gif)
+![实际页面截图导览](docs/studio/media/studio-1622/workspace-tour.gif)
 
-[实际操作录屏](docs/studio/media/studio-162/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-162/delivery-demo.gif) · [实现与验收](docs/studio/48-全站工作区一体化修复.md)。截图和录屏使用合成 API 响应与测试素材；真机、真实文字供应商与 GPU 验收分别记录。
+[实际操作录屏](docs/studio/media/studio-1622/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [实现与验收](docs/studio/48-全站工作区一体化修复.md)。截图和录屏使用合成 API 响应与测试素材；真机、真实文字供应商与 GPU 验收分别记录。
 
 ## 原生开发与交付
 

@@ -1,9 +1,8 @@
 import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Alert, Button } from "antd";
-import { changeAppLocale } from "@/i18n";
 import { NavLink, useLocation } from "react-router-dom";
-import { Boxes, BookOpen, HardDrive, Infinity, Settings, Layers3, Lightbulb, ListTodo, Moon, PanelsTopLeft, Sun } from "lucide-react";
+import StudioSidebar, { studioSections } from "@/components/studio-sidebar";
 import { useThemeStore } from "@/stores/use-theme-store";
 import { useStudioStore } from "@/stores/use-studio-store";
 import { useStudioRuntime } from "@/hooks/use-studio-runtime";
@@ -23,7 +22,7 @@ import "@/styles/studio-workspace.css";
 import { cancelIdentityTransfers } from "@/services/studio-transfer";
 
 export default function StudioLayout({ children }: { children: ReactNode }) {
-    const { locale } = useStudioTranslation();
+    useStudioTranslation();
     const client = useStudioStore((state) => state.client);
     const changes = useStudioStore((state) => state.catalogChanges);
     const dismissChanges = useStudioStore((state) => state.dismissCatalogChanges);
@@ -32,19 +31,10 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
     const desk = location.pathname.startsWith("/desk");
     const editor = location.pathname.startsWith("/canvas/");
     const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
-    const navigation = [
-        { path: "/desk", icon: Lightbulb, label: "灵感中心" },
-        { path: "/canvas", icon: PanelsTopLeft, label: "画布" },
-        { path: "/models", icon: Boxes, label: "模型" },
-        { path: "/tasks", icon: ListTodo, label: "任务" },
-        { path: "/assets", icon: Layers3, label: "素材" },
-        { path: "/library", icon: BookOpen, label: "案例" },
-    ];
-    const section = navigation.find(item => location.pathname.startsWith(item.path));
+    const section = studioSections.find(item => location.pathname.startsWith(item.path));
     const utility = location.pathname === "/config" || location.pathname === "/storage" || location.pathname === "/task-access";
     const save = useSyncExternalStore(subscribeStudioSaveState, getStudioSaveState);
     const theme = useThemeStore((state) => state.theme);
-    const setTheme = useThemeStore((state) => state.setTheme);
     useStudioRuntime();
     useEffect(() => mountDesk(), []);
     useEffect(() => { void hydrate(); }, [hydrate]);
@@ -58,16 +48,7 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
     return <div className="studio-shell dsh-host studio-dsh-shell" data-ds-dark-theme={theme === "dark" ? "" : undefined} data-platform="darwin">
         <style>{sourceCSS}</style>
         <a className="studio-skip" href="#studio-content">{s("跳到主要内容")}</a>
-        <aside className="dsh-rail" aria-label={s("主导航")}>
-            <NavLink to="/desk" className="dsh-rail-brand" aria-label={s("灵感中心")}><Infinity size={23} strokeWidth={1.6} /></NavLink>
-            <nav aria-label={s("主导航")}>{navigation.map(({ path, icon: Icon, label }) => <NavLink key={path} to={path} title={s(label)} aria-label={s(label)}><Icon size={18} strokeWidth={1.6} /><span className="dsh-rail-label">{s(label)}</span></NavLink>)}</nav>
-            <div className="dsh-rail-bottom">
-                <NavLink to="/storage" title={s("查看本机存储空间")} aria-label={s("查看本机存储空间")}><HardDrive size={17} /></NavLink>
-                <select className="dsh-rail-language" aria-label={s("界面语言")} value={locale} onChange={event => void changeAppLocale(event.target.value as typeof locale)}><option value="zh-CN">中</option><option value="en-US">EN</option><option value="ru-RU">РУ</option></select>
-                <button type="button" aria-label={theme === "dark" ? s("切换到浅色") : s("切换到深色")} aria-pressed={theme === "dark"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
-                <NavLink to="/config" title={s("设置")} aria-label={s("设置")}><Settings size={17} strokeWidth={1.6} /><span className="dsh-connection-dot" data-connected={Boolean(client)} /></NavLink>
-            </div>
-        </aside>
+        <StudioSidebar />
         <div className={`md-root studio-workspace${desk ? " workspace-desk" : ""}${editor ? " workspace-canvas" : ""}`}>
             <header className="md-topbar studio-workspace-topbar" ref={setToolbar}>
                 {!desk && !editor && <>

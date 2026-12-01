@@ -131,10 +131,11 @@ def main():
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
         assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox'
-    if release == 'canvas-20261202.162.1':
+    if release in {'canvas-20261202.162.1', 'canvas-20261202.162.2'}:
         assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer'}
         assert browser['build_report'] == build_path.relative_to(ROOT).as_posix()
         assert browser['browser_engine'] == 'chromium' and len(browser['layout_checks']) == 120 and len(browser['workspace_checks']) == 288
+        assert len(browser['maintenance_checks']) == 24
         assert len(browser['source_style_comparisons']) == 2 and all(row['matched'] for row in browser['source_style_comparisons'])
         assert browser['source_style_css_sha256'] == '9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d'
         for checked in [browser, iteration_reports['pointer'][1]]:
@@ -143,7 +144,7 @@ def main():
             assert checked['api']['created_jobs'] == len(checked['submissions']) == 5
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
-        assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox' and len(iteration_reports['pointer'][1]['workspace_checks']) == 144
+        assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox' and len(iteration_reports['pointer'][1]['workspace_checks']) == 144 and len(iteration_reports['pointer'][1]['maintenance_checks']) == 12
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
     assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])
@@ -169,11 +170,10 @@ def main():
         assert receipt['passed']
         manifest[name + '_report'] = path.relative_to(ROOT).as_posix()
         manifest[name + '_report_sha256'] = digest(path.read_bytes())
-    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1', 'canvas-20261201.158.1', 'canvas-20261201.159.1', 'canvas-20261202.160.1', 'canvas-20261202.161.1'}:
-        from studio_release_guard import CONTRACT
-        contract = json.loads((SOURCE / 'web/src/services/studio-storage-contract.json').read_text(encoding='utf-8'))
-        assert contract == CONTRACT
-        manifest['storage_contract'] = contract
+    from studio_release_guard import CONTRACT
+    contract = json.loads((SOURCE / 'web/src/services/studio-storage-contract.json').read_text(encoding='utf-8'))
+    assert contract == CONTRACT
+    manifest['storage_contract'] = contract
     if composer_path:
         assert composer_path.is_relative_to((ROOT / 'docs/research/studio-implementation').resolve())
         composer = json.loads(composer_path.read_text(encoding='utf-8'))

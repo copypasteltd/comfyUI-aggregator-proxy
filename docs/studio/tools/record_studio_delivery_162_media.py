@@ -1,4 +1,4 @@
-"""Curate actual owned 162.1 screenshots/video after browser cleanup."""
+"""Curate actual owned 162.2 screenshots/video after browser cleanup."""
 import argparse
 import hashlib
 import json
@@ -22,17 +22,17 @@ toolchain = ROOT.parent / '生图生视API封装/app/.local/toolchains/ffmpeg-8.
 ffmpeg = args.ffmpeg or shutil.which('ffmpeg') or str(toolchain / 'ffmpeg.exe')
 ffprobe = args.ffprobe or shutil.which('ffprobe') or str(toolchain / 'ffprobe.exe')
 source_video = (ROOT / report['private_video']).resolve()
-assert source_video.is_relative_to((ROOT / '.local/studio162').resolve()) and source_video.is_file()
-stage = ROOT / '.local/studio162/media-export'
-target = ROOT / 'docs/media/studio-162'
+assert source_video.is_relative_to((ROOT / '.local/studio1622').resolve()) and source_video.is_file()
+stage = ROOT / '.local/studio1622/media-export'
+target = ROOT / 'docs/media/studio-1622'
 assert not stage.exists() and not target.exists()
 stage.mkdir()
 sha = lambda value: hashlib.sha256(value).hexdigest()
-selected = ['desktop-home-light', 'desktop-content-light', 'desktop-schedule-light', 'desktop-insights-light', 'desktop-style-light', 'mobile-home-ru-RU-dark'] + [Path(row['file']).stem for row in report['screenshots'] if Path(row['file']).name.startswith('workspace-')]
+selected = ['desktop-home-light', 'desktop-content-light', 'desktop-schedule-light', 'desktop-insights-light', 'desktop-style-light', 'mobile-home-ru-RU-dark'] + [Path(row['file']).stem for row in report['screenshots'] if Path(row['file']).name.startswith(('workspace-','maintenance-'))]
 for stem in selected:
     row = next(item for item in report['screenshots'] if Path(item['file']).name == stem + '.png')
     source = (ROOT / row['file']).resolve()
-    assert source.is_relative_to((ROOT / '.local/studio162').resolve()) and sha(source.read_bytes()) == row['sha256']
+    assert source.is_relative_to((ROOT / '.local/studio1622').resolve()) and sha(source.read_bytes()) == row['sha256']
     shutil.copyfile(source, stage / source.name)
 editor = next(file for file in stage.glob('workspace-canvas-*-1280-light.png'))
 shutil.copyfile(editor, stage / 'workspace-editor-1280-light.png')
@@ -42,7 +42,7 @@ tour_files = ['desktop-home-light.png', 'workspace-models-1280-light.png', 'work
 frames.write_text(''.join("file 'media-export/" + name + "'\nduration 2\n" for name in tour_files) + "file 'media-export/" + tour_files[-1] + "'\n", encoding='utf-8')
 mp4, gif = stage / 'delivery-demo.mp4', stage / 'delivery-demo.gif'
 commands = [
-    [ffmpeg, '-v', 'error', '-n', '-ss', '0', '-t', '42', '-i', str(source_video), '-an', '-vf', 'fps=15,scale=960:-2', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-metadata', 'title=Comfy Studio 162.1 - owned synthetic API demonstration', str(mp4)],
+    [ffmpeg, '-v', 'error', '-n', '-ss', '0', '-t', '42', '-i', str(source_video), '-an', '-vf', 'fps=15,scale=960:-2', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-metadata', 'title=Comfy Studio 162.2 - owned synthetic API demonstration', str(mp4)],
     [ffmpeg, '-v', 'error', '-n', '-i', str(mp4), '-filter_complex', 'fps=6,scale=720:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3', '-loop', '0', str(gif)],
 ]
 commands.append([ffmpeg, '-v', 'error', '-n', '-f', 'concat', '-safe', '0', '-i', str(frames), '-filter_complex', 'fps=6,scale=720:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3', '-loop', '0', str(tour)])
@@ -60,7 +60,7 @@ assert stage.resolve().is_relative_to(ROOT.resolve()) and target.resolve().is_re
 stage.rename(target)
 files = [{'file': file.relative_to(ROOT).as_posix(), 'bytes': file.stat().st_size, 'sha256': sha(file.read_bytes())} for file in sorted(target.iterdir())]
 value = {'passed': True, 'source_sha256': report['source_sha256'], 'browser_report': report_path.relative_to(ROOT).as_posix(), 'browser_report_sha256': sha(report_path.read_bytes()), 'scope': 'Actual owned browser UI screenshots and the opening 42 seconds of its page recording. Includes an additional screenshot-based page-tour GIF. Synthetic writing/media APIs only; not physical phones or real LLM/GPU generation.', 'files': files, 'clips': clips, 'video_source_sha256': sha(source_video.read_bytes()), 'owned_browsers_closed_before_encoding': True, 'real_llm_posts': 0, 'real_gpu_posts': 0}
-receipt = ROOT / 'docs/research/studio-implementation/media-162.json'
+receipt = ROOT / 'docs/research/studio-implementation/media-1622.json'
 with receipt.open('x', encoding='utf-8') as output:
     output.write(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({'passed': True, 'files': len(files), 'receipt': receipt.relative_to(ROOT).as_posix()}))
