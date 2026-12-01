@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useSearchParams } from "react-router-dom";
 import { Alert, App, Button, Drawer, Input, InputNumber, Select, Switch } from "antd";
 import { Sparkles, Upload } from "lucide-react";
 import { useStudioStore } from "@/stores/use-studio-store";
 import { useStudioComposerStore } from "@/stores/use-studio-composer-store";
 import { createIntentBatch, stageUpload, submitIntent, submitPreparedBatch, uploadReference, subscribeStudioTasks, validateReferenceOriginal } from "@/services/aggregator-engine";
 import { MAX_GENERATION_COUNT } from "@/constant/generation";
-import { journalList, type InputUpload } from "@/services/aggregator-journal";
+import { journalGet, journalList, type InputUpload } from "@/services/aggregator-journal";
 import { describePreset, presetPolicyReason, schemaProperties, taskLabels, validateJob } from "@/services/api/aggregator/capabilities";
 import { buildComposerRequest, firstAllowedPreset, suggestComposerModel, type ReferenceChoice } from "@/services/api/aggregator/composer";
 import { assetKindLabels, composerSlots, contextReason, inputKind, slotAccepts, structuredInputFields, type ComposerSlot } from "@/services/api/aggregator/inputs";
@@ -15,9 +15,12 @@ import { CanvasNodeType, type CanvasNodeData } from "@/types/canvas";
 import { getImageBlob } from "@/services/image-storage";
 import { getMediaBlob } from "@/services/file-storage";
 import StudioReferencePreview from "./studio-reference-preview";
-import { exampleModel } from "@/lib/studio-examples";
+import { exampleModel, studioExamples } from "@/lib/studio-examples";
+import { canReadTask } from "@/services/studio-task-access";
+import { modelPreferenceKey, useStudioLibraryStore } from "@/stores/use-studio-library-store";
 
-const fieldLabels: Record<string, string> = { prompt: "创作描述", negative_prompt: "避免出现的内容", seed: "种子", strength: "变换强度", fps: "帧率" };
+const fieldLabels: Record<string, string> = { prompt: "创作描述", negative_prompt: "避免出现的内容", seed: "随机种子", strength: "变换强度", fps: "帧率", steps: "采样步数", cfg: "引导强度", guidance: "引导强度", seconds: "时长（秒）", width: "宽度（像素）", height: "高度（像素）", denoise: "重绘强度" };
+const textLabels: Record<string, string> = { style: "音乐风格", lyrics: "歌词", abc: "ABC 乐谱", dialogue: "目标对白", s1_text: "说话人 1 的参考转写", s2_text: "说话人 2 的参考转写", speaker_1_transcript: "说话人 1 的参考转写", speaker_2_transcript: "说话人 2 的参考转写" };
 function field(name: string, schema: JsonObject, value: unknown, change: (value: unknown) => void, disabled: boolean) {
     const label = fieldLabels[name] || name;
     if (Array.isArray(schema.enum)) return <Select aria-label={label} disabled={disabled} allowClear value={value} onChange={change} options={schema.enum.map((item) => ({ value: item, label: String(item) }))} />;
@@ -48,6 +51,21 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const initializedDraft = useRef<string | undefined>(undefined);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const reuse = searchParams.get("reuse");
+    const reused = useRef("");
+    useEffect(() => {
+        if (!reuse || !client || reused.current === reuse) return;
+        let active = true;
+        void journalGet("intents", reuse).then((intent) => {
+            if (!active) return;
+            if (!intent || !canReadTask(intent, client) || intent.job?.status !== "succeeded") throw new Error("仅能从当前连接已知的成功任务复用参数");
+            reused.current = reuse;
+            useStudioComposerStore.getState().open({ position: { x: 120, y: 120 }, sources: nodes.filter((node) => intent.canvas?.sourceIds.includes(node.id)), request: JSON.parse(intent.body), preferredModel: intent.job.model });
+            const next = new URLSearchParams(searchParams); next.delete("reuse"); setSearchParams(next, { replace: true });
+        }).catch((reason) => { if (active) message.warning(reason instanceof Error ? reason.message : "原参数暂不可读"); });
+        return () => { active = false; };
+    }, [reuse, client, nodes, searchParams, setSearchParams, message]);
     useEffect(() => () => close(), [projectId, close]);
     const models = catalog?.models || [];
     const model = models.find((item) => item.id === modelId && item.usage && !item.unavailable_reason);
@@ -70,8 +88,13 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
         if (initializedDraft.current === draft.id) return;
         if (!catalog) { setModelId(""); return; }
         const imageCount = selectedSources.filter((node) => node.type === CanvasNodeType.Image).length;
-        const suggested = draft.taskType ? exampleModel({ taskType: draft.taskType, references: imageCount }, catalog) : suggestComposerModel(models, catalog.policy, draft.preferredModel, draft.media, imageCount);
-        setModelId(suggested?.id || ""); setPresetIndex(suggested && catalog ? firstAllowedPreset(suggested, catalog.policy) : -1); setCount(1); setInput({ prompt: draft.prompt }); setParameters({}); setTexts({}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError("");
+        const example = studioExamples.find((item) => item.id === draft.exampleId);
+        const suggested = draft.preferredModel ? suggestComposerModel(models, catalog.policy, draft.preferredModel) : example ? exampleModel(example, catalog) : draft.taskType ? exampleModel({ taskType: draft.taskType, references: imageCount }, catalog) : suggestComposerModel(models, catalog.policy, undefined, draft.media, imageCount);
+        const previous = draft.request;
+        const matched = previous && suggested ? suggested.usage.presets.findIndex((preset) => Object.entries(preset).every(([name, value]) => previous.parameters[name] === value)) : suggested ? firstAllowedPreset(suggested, catalog.policy) : -1;
+        const copiedInput = previous ? Object.fromEntries(Object.entries(previous.input).filter(([name]) => !structuredInputFields.includes(name))) : { prompt: draft.prompt };
+        const fixed = suggested?.usage.presets[matched] || {};
+        setModelId(suggested?.id || ""); setPresetIndex(matched); setCount(1); setInput(copiedInput); setParameters(previous ? Object.fromEntries(Object.entries(previous.parameters).filter(([name]) => name !== "n" && !(name in fixed))) : {}); setTexts(previous?.input.texts as Record<string, string> || example?.texts || {}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError(previous && matched < 0 ? "原任务的规格已不在当前目录，请重新选择合法规格" : "");
         initializedDraft.current = draft.id;
     // Initialize once per explicit creation, after a restoring catalog becomes available.
     // A later catalog refresh must not replace the user's model, prompt or references.
@@ -175,6 +198,7 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
             return { nodeId: node.id, canvas: { node, sourceIds: [...sourceIds] } };
         });
         const intents = await createIntentBatch(projectId, model, request, entries, draft.id);
+        void useStudioLibraryStore.getState().usedModel(modelPreferenceKey(client, model.id));
         close();
         try { if (count > 1) await submitPreparedBatch(draft.id, projectId, intents[0].identity); else await submitIntent(intents[0].id); message.success(count > 1 ? "批次已提交，可在任务页逐项查看" : "任务已受理，可以离开画布，稍后继续查看"); }
         catch (reason) { message.warning(reason instanceof Error ? reason.message : "提交结果待核对；原提交记录已保留"); }
@@ -190,6 +214,7 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
         {!client ? <Alert showIcon type="info" title="连接你的生成服务" description={<NavLink to="/config" onClick={close}>填写地址及业务 API Key 后开始创作</NavLink>} /> : <div className="studio-form">
             {!catalog?.releaseGuard && <Alert showIcon type="warning" title="当前服务仅可查看模型" description="该 API 未声明提交所需的发布校验能力，请连接已支持此能力的原服务。" />}
             {error && <Alert type="error" showIcon title="操作尚未完成" description={error} />}
+            {draft?.request && <Alert type="info" showIcon title="已复制为新草稿，尚未提交" description="已复制原文字与参数。请核对当前规格、参考原件与父任务；旧上传编号不会直接重用。" />}
             <label>模型<Select aria-label="生成模型" showSearch optionFilterProp="label" value={modelId || undefined} onChange={(id) => { const selected = models.find((item) => item.id === id); setModelId(id); setPresetIndex(selected && catalog ? firstAllowedPreset(selected, catalog.policy) : -1); setParameters({}); setTexts({}); setParentId(""); setParent(undefined); setChoices(initialChoices(selected)); setWeights({}); setError(""); }} disabled={busy} options={models.map((item) => { const blocked = !item.unavailable_reason && catalog && firstAllowedPreset(item, catalog.policy) < 0; return { value: item.id, disabled: Boolean(item.unavailable_reason || blocked), label: `${taskLabels[item.task_type]} · ${item.usage?.display_name || item.id}${blocked ? " · 当前 Key 无可用规格" : ""}` }; })} /></label>
             {!model && <Alert type="info" showIcon title="请选择可用模型" description="当前创作类型没有已授权的可用规格时，可以选择其他模型，或返回模型页刷新目录。" />}
             {model && <>
@@ -198,8 +223,8 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
                 {presetRestriction && <Alert type="warning" showIcon title={presetRestriction} description="请重新选择当前 Key 获准使用的规格。" />}
                 <label>任务数量<InputNumber aria-label="任务数量" value={count} min={1} max={MAX_GENERATION_COUNT} precision={0} disabled={busy} onChange={(value) => setCount(value ?? 1)} style={{ width: "100%" }} /></label>
                 {count > 1 && <p className="studio-note">将创建 {count} 项独立任务，分别排队并占用额度；固定种子会重复使用。中途提交未确认时暂停，已受理项继续，未发送项可在任务页继续。</p>}
-                {Object.entries(inputProperties).filter(([name]) => !structuredInputFields.includes(name)).map(([name, schema]) => <label key={name}>{fieldLabels[name] || name}{field(name, schema, input[name], (value) => setInput((values) => ({ ...values, [name]: value })), busy)}</label>)}
-                {(model.usage.text_slots || []).map((slot) => <label key={slot.name}>{slot.label}{slot.required ? " · 必填" : " · 可选"}<Input.TextArea aria-label={slot.label} data-studio-text={slot.name} disabled={busy} value={texts[slot.name] || ""} onChange={(event) => setTexts((values) => ({ ...values, [slot.name]: event.target.value }))} autoSize={{ minRows: 3 }} count={{ show: true, max: slot.max_length, strategy: (value) => Array.from(value).length }} /><span className="studio-note">{slot.description}</span></label>)}
+                {Object.entries(inputProperties).filter(([name]) => !structuredInputFields.includes(name)).map(([name, schema]) => <label key={name}>{fieldLabels[name] || (typeof schema.title === "string" ? schema.title : name)}{field(name, schema, input[name], (value) => setInput((values) => ({ ...values, [name]: value })), busy)}{typeof schema.description === "string" && <span className="studio-field-description">{schema.description}</span>}</label>)}
+                {(model.usage.text_slots || []).map((slot) => <label key={slot.name}>{textLabels[slot.name] || slot.label}{slot.required ? " · 必填" : " · 可选"}<Input.TextArea aria-label={slot.label} data-studio-text={slot.name} disabled={busy} value={texts[slot.name] || ""} onChange={(event) => setTexts((values) => ({ ...values, [slot.name]: event.target.value }))} autoSize={{ minRows: 3 }} count={{ show: true, max: slot.max_length, strategy: (value) => Array.from(value).length }} /><span className="studio-note">{slot.description}</span></label>)}
                 {model.usage.context?.required && <fieldset className="studio-reference-slot" disabled={busy}><legend>续拍父任务 · 必填</legend><p>选择原连接中已成功的任务，或填写任务编号。提交前会重新检查上下文是否兼容及到期。</p><Select aria-label="选择续拍父任务" allowClear value={parentOptions.some((job) => job.id === parentId) ? parentId : undefined} placeholder="选择本机记录中的成功任务" onChange={(value) => { setParentId(value || ""); setParent(undefined); }} options={parentOptions.filter((job) => !contextReason(model, job)).map((job) => ({ value: job.id, label: `${job.model} · ${job.id}` }))} /><Input aria-label="父任务编号" value={parentId} onChange={(event) => { setParentId(event.target.value); setParent(undefined); }} placeholder="job_…" /><Button disabled={busy || !parentId} onClick={() => void act(async () => { await verifyParent(); })}>核对父任务</Button>{parent?.id === parentId && <p role="status">父任务兼容，上下文到期时间：{new Date(parent.context!.expires_at! * 1000).toLocaleString()}</p>}</fieldset>}
                 {selectedSources.length > 0 && <p className="studio-note">所选素材按类型和顺序填入槽位，请检查每项用途。{unusedSources.length > 0 && `其中 ${unusedSources.length} 项未加入本次输入。`}</p>}
                 {composerSlots(model.usage).map((slot) => {
@@ -215,7 +240,7 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
                         {slot.weightSupported && <label>权重<InputNumber value={weights[slot.path]} onChange={(value) => setWeights((items) => ({ ...items, [slot.path]: value ?? undefined }))} /></label>}
                     </fieldset>;
                 })}
-                {Object.entries(parameterProperties).filter(([name]) => name !== "n" && !fixedFields.includes(name)).map(([name, schema]) => <label key={name}>{fieldLabels[name] || name}{field(name, schema, parameters[name], (value) => setParameters((values) => ({ ...values, [name]: value })), busy)}</label>)}
+                <details className="studio-advanced"><summary>高级参数与随机种子</summary><div>{Object.entries(parameterProperties).filter(([name]) => name !== "n" && !fixedFields.includes(name)).map(([name, schema]) => <label key={name}>{fieldLabels[name] || (typeof schema.title === "string" ? schema.title : name)}{field(name, schema, parameters[name], (value) => setParameters((values) => ({ ...values, [name]: value })), busy)}<span className="studio-field-description">{model.usage.parameter_details.find((item) => item.path === `parameters.${name}`)?.description || (typeof schema.description === "string" ? schema.description : "")} · 默认：{String(model.usage.defaults[name] ?? schema.default ?? "按服务说明")}{schema.minimum !== undefined ? ` · 最小 ${schema.minimum}` : ""}{schema.maximum !== undefined ? ` · 最大 ${schema.maximum}` : ""}</span></label>)}</div></details>
                 <div className="studio-note">{model.usage.output.audio_policy && <p>声音策略：{model.usage.output.audio_policy.description}</p>}{model.usage.context?.produces && <p>此模型可产出续拍上下文，成功后可供兼容模型在 {model.usage.context.retention_seconds / 3600} 小时内使用。</p>}{model.usage.notes.map((note) => <p key={note}>{note}</p>)}<p>生成完成后的云端素材保留 {model.usage.output_retention_seconds / 3600} 小时；存入本机的副本独立保留。每项使用相同输入与完整规格，结果独立保留。</p></div>
             </>}
         </div>}

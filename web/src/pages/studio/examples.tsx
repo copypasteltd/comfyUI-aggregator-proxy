@@ -28,7 +28,7 @@ export default function StudioExamplesPage() {
         opening.current = true; setBusy(example.id); setError("");
         try {
             await flushStudioDocuments();
-            const originals = await Promise.all(sampleFiles.slice(0, example.references).map(async (name) => {
+            const originals = await Promise.all((example.manualInputs ? [] : sampleFiles.slice(0, example.references)).map(async (name) => {
                 const response = await fetch(sampleUrl(name), { credentials: "omit" });
                 if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== "image/png") throw new Error("示例图片未能读取，请刷新页面后重试");
                 const blob = await response.blob(), bitmap = await createImageBitmap(blob);
@@ -58,10 +58,10 @@ export default function StudioExamplesPage() {
                 const Icon = example.taskType === "text_to_audio" ? AudioLines : example.taskType === "image_to_3d" ? Box : example.taskType.includes("video") ? Clapperboard : Image;
                 return <article key={example.id} className="studio-card studio-example-card" data-example-id={example.id}>
                     <div className="studio-example-cover" aria-label="案例示意">
-                        {example.references ? sampleFiles.slice(0, example.references).map((file, index) => <img key={file} src={sampleUrl(file)} alt={`示例参考 ${index ? "B" : "A"}`} loading="lazy" />) : <Icon size={56} strokeWidth={1.2} />}
+                        {example.references && !example.manualInputs ? sampleFiles.slice(0, example.references).map((file, index) => <img key={file} src={sampleUrl(file)} alt={`示例参考 ${index ? "B" : "A"}`} loading="lazy" />) : <Icon size={56} strokeWidth={1.2} />}
                         <Tag>{taskLabels[example.taskType]}</Tag>
                     </div>
-                    <h2>{example.title}</h2><p>{example.description}</p><small>{example.steps}</small>
+                    <h2>{example.title}</h2><p>{example.description}</p>{example.manualInputs && <Tag>需要上传你的参考素材</Tag>}<small>{example.steps}</small>
                     <div className="studio-example-availability" role="status">{model && catalog ? <><b>{model.usage.display_name}</b><span>{describePreset(model.usage.presets[firstAllowedPreset(model, catalog.policy)])}</span></> : catalog ? "当前 Key 未发现匹配模型，仍可打开并编辑画布。" : "连接服务后，自动匹配已授权模型与合法规格。"}</div>
                     <Button aria-label={`打开${example.title}案例`} icon={<ArrowUpRight size={16} />} disabled={!hydrated || Boolean(busy)} loading={busy === example.id} onClick={() => void open(example)}>打开案例</Button>
                 </article>;

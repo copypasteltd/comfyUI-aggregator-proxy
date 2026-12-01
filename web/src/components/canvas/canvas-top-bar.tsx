@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Bot, Download, Home, Images, Menu, PanelLeftClose, PanelLeftOpen, Plus, Redo2, Trash2, Undo2, Upload } from "lucide-react";
+import { BookOpen, Bot, Download, Home, Images, Menu, PanelLeftClose, PanelLeftOpen, Plus, Redo2, Trash2, Undo2, Upload, CircleHelp } from "lucide-react";
 import { Button, Dropdown, Modal, Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 
@@ -132,6 +132,7 @@ export function CanvasTopBar({
                                 type="button"
                                 className="max-w-[280px] truncate border-b border-dashed border-transparent text-left text-lg font-semibold tracking-normal transition hover:border-current"
                                 onDoubleClick={onStartTitleEditing}
+                                onClick={() => { if (window.matchMedia("(pointer: coarse)").matches) onStartTitleEditing(); }}
                                 title={t("canvas.renameHint")}
                             >
                                 {title}
@@ -143,7 +144,7 @@ export function CanvasTopBar({
 
                 <div className="pointer-events-auto flex items-center gap-1.5">
                     {onCreateGeneration && <Button type="primary" onClick={onCreateGeneration}>新建创作</Button>}
-                    {MANAGED_STUDIO ? <Button type="text" onClick={() => setShortcutsOpen(true)}>快捷键</Button> : <UserStatusActions variant="canvas" onOpenShortcuts={() => setShortcutsOpen(true)} onOpenPlugins={onOpenPlugins} />}
+                    {MANAGED_STUDIO ? <Button className="studio-canvas-help" type="text" aria-label="画布操作说明" icon={<CircleHelp size={18} />} onClick={() => setShortcutsOpen(true)} /> : <UserStatusActions variant="canvas" onOpenShortcuts={() => setShortcutsOpen(true)} onOpenPlugins={onOpenPlugins} />}
                     {!MANAGED_STUDIO && <span className="h-6 w-px" style={{ background: theme.toolbar.border }} />}
                     {!MANAGED_STUDIO && <Button
                         type="text"
@@ -157,6 +158,7 @@ export function CanvasTopBar({
                 </div>
             </div>
             <Modal title={t("canvas.shortcuts")} open={shortcutsOpen} onCancel={() => setShortcutsOpen(false)} footer={null} centered>
+                {MANAGED_STUDIO && <div className="studio-gesture-help"><h3>手机和平板</h3><p>单指拖动空白处平移；双指缩放和平移。点击节点选择，拖动节点内容移动；选中后拖动角点调整大小。拖动连接点到另一节点连线；也可在创作表单直接选择参考节点。</p><p>选中文字节点后点击“编辑文本”。底部工具栏添加内容，右上角“新建创作”填写参数。点击画布标题改名；操作会保存在此浏览器，请定期导出备份。</p></div>}
                 <div className="space-y-2 border-t pt-4 text-sm" style={{ borderColor: theme.node.stroke }}>
                     <Shortcut keys={["Ctrl / Space", t("canvas.shortcut.drag")]} value={t("canvas.shortcut.toggleTool")} />
                     <Shortcut keys={[t("canvas.shortcut.wheel")]} value={t("canvas.shortcut.zoom")} />

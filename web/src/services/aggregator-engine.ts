@@ -8,6 +8,7 @@ import { assertBatchMembers } from "./aggregator-batch";
 import { assertLocalResult } from "./studio-result-ownership";
 import { flushStudioDocuments } from "./studio-persistence";
 import { useStudioStore } from "@/stores/use-studio-store";
+import { receiveStudioContent } from "./studio-transfer";
 import { canReadTask, sameTaskIdentity, submissionHash, taskAccessReason } from "./studio-task-access";
 import { composerSlots, inputKind, normalizeInputFile, validateSlotOriginal, type ComposerSlot } from "./api/aggregator/inputs";
 
@@ -266,11 +267,12 @@ export async function saveResult(intentId: string, contentId: string, signal?: A
     }
     const metadata = await client.metadata(contentId, signal);
     if (!intent.output.mediaTypes.includes(metadata.media_type) || metadata.bytes > intent.output.maxBytes) throw new Error("产物的媒体类型或大小超过原模型公布范围，未载入浏览器");
-    const blob = await client.download(metadata, signal);
-    const result: LocalResult = { version: 1, id, identity, intentId, jobId: intent.job!.id, metadata, blob, savedAt: Date.now() };
-    if (useStudioStore.getState().client !== client) throw new Error("连接已变化，未载入其他身份的产物");
-    await journalPut("results", result);
-    changed(); return result;
+    return receiveStudioContent(client, metadata, signal, async (blob) => {
+        const result: LocalResult = { version: 1, id, identity, intentId, jobId: intent.job!.id, metadata, blob, savedAt: Date.now() };
+        if (useStudioStore.getState().client !== client) throw new Error("连接已变化，未载入其他身份的产物");
+        await journalPut("results", result);
+        changed(); return result;
+    });
 }
 
 export async function localTasks(readIdentity?: Pick<IdentityRef, "origin" | "fingerprint">): Promise<Intent[]> {
@@ -293,8 +295,10 @@ export async function saveRemoteResult(jobId: string, contentId: string, signal?
     const existing = await journalGet("results", id);
     if (existing) { assertLocalResult(existing, identity, contentId, jobId); return existing; }
     const metadata = await client.metadata(contentId, signal);
-    const blob = await client.download(metadata, signal);
-    const result: LocalResult = { version: 1, id, identity, intentId: `remote:${job.id}`, jobId: job.id, metadata, blob, savedAt: Date.now() };
-    await journalPut("results", result);
-    changed(); return result;
+    return receiveStudioContent(client, metadata, signal, async (blob) => {
+        if (useStudioStore.getState().client !== client) throw new Error("连接已变化，未保存其他身份的产物");
+        const result: LocalResult = { version: 1, id, identity, intentId: `remote:${job.id}`, jobId: job.id, metadata, blob, savedAt: Date.now() };
+        await journalPut("results", result);
+        changed(); return result;
+    });
 }

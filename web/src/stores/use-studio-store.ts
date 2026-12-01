@@ -19,6 +19,8 @@ type StudioState = {
     connect: (origin: string, key: string, remember: boolean, name?: string, profileId?: string) => Promise<void>;
     disconnect: () => Promise<void>;
     refreshCatalog: () => Promise<void>;
+    renameProfile: (id: string, name: string) => Promise<void>;
+    removeProfile: (id: string) => Promise<void>;
 };
 const storage = localforage.createInstance({ name: "comfy-aggregator-studio", storeName: "profiles", driver: localforage.INDEXEDDB });
 let connectionRevision = 0;
@@ -71,6 +73,15 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         const profiles = get().profiles.map(({ savedKey: _key, ...profile }) => profile.id === get().activeProfileId ? profile : { ...profile, ...( _key ? { savedKey: _key } : {}) });
         set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", profiles });
         await saveProfiles(profiles, get().activeProfileId);
+    },
+    renameProfile: async (id, name) => {
+        const profiles = get().profiles.map((profile) => profile.id === id ? { ...profile, name: name.trim() || new URL(profile.origin).host } : profile);
+        await saveProfiles(profiles, get().activeProfileId); set({ profiles });
+    },
+    removeProfile: async (id) => {
+        if (get().activeProfileId === id) await get().disconnect();
+        const profiles = get().profiles.filter((profile) => profile.id !== id), activeProfileId = get().activeProfileId === id ? "" : get().activeProfileId;
+        await saveProfiles(profiles, activeProfileId); set({ profiles, activeProfileId });
     },
     refreshCatalog: async () => {
         const { client } = get();

@@ -1,7 +1,7 @@
 import { newManagedMediaKey } from "@/services/studio-local-media";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { App, Button } from "antd";
+import { App, Button, Empty, Input, Pagination, Select } from "antd";
 import { BookOpen, Download, FileUp, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -20,6 +20,8 @@ import { MANAGED_STUDIO } from "@/constant/studio";
 import { importedCanvasSnapshot, validateCanvasArchive } from "@/lib/canvas/canvas-transfer";
 import { blobHash } from "@/services/api/aggregator/client";
 import { flushStudioDocuments } from "@/services/studio-persistence";
+import { useStudioLibraryStore } from "@/stores/use-studio-library-store";
+import { libraryPageSize, pageItems, searchIncludes } from "@/lib/studio-library";
 
 export default function CanvasPage() {
     const { message } = App.useApp();
@@ -32,6 +34,9 @@ export default function CanvasPage() {
     const autoOpenRef = useRef(false);
     const hydrated = useCanvasStore((state) => state.hydrated);
     const projects = useCanvasStore((state) => state.projects);
+    const library = useStudioLibraryStore();
+    const [search, setSearch] = useState(""), [archive, setArchive] = useState("active"), [sort, setSort] = useState("updated"), [page, setPage] = useState(1);
+    const listed = useMemo(() => projects.filter((project) => (!MANAGED_STUDIO || archive === "all" || Boolean(library.data.projects[project.id]?.archived) === (archive === "archived")) && searchIncludes(search, project.title)).sort((a, b) => Number(Boolean(library.data.projects[b.id]?.pinned)) - Number(Boolean(library.data.projects[a.id]?.pinned)) || (sort === "name" ? a.title.localeCompare(b.title) : b.updatedAt.localeCompare(a.updatedAt))), [projects, search, archive, sort, library.data.projects]);
     const createProject = useCanvasStore((state) => state.createProject);
     const importProject = useCanvasStore((state) => state.importProject);
     const importProjects = useCanvasStore((state) => state.importProjects);
@@ -145,11 +150,12 @@ export default function CanvasPage() {
                     </div>
                 </header>
 
+                {MANAGED_STUDIO && <><div className="studio-controls"><Input.Search aria-label="搜索画布" placeholder="搜索画布名称" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} allowClear /><Select aria-label="画布归档筛选" value={archive} onChange={(value) => { setArchive(value); setPage(1); }} options={[{ value: "active", label: "正在创作" }, { value: "archived", label: "已归档" }, { value: "all", label: "全部画布" }]} /><Select aria-label="画布排序" value={sort} onChange={setSort} options={[{ value: "updated", label: "最近修改优先" }, { value: "name", label: "按名称排序" }]} /></div><p className="studio-note">找到 {listed.length} 个画布。置顶和归档仅整理本机列表，项目与原件继续保留。</p>{library.error && <p role="alert">{library.error}</p>}</>}
                 {!hydrated ? (
                     <section className="flex min-h-[360px] items-center justify-center border-y border-stone-200 text-sm text-stone-500 dark:border-stone-800">{t("canvas.loading")}</section>
                 ) : projects.length ? (
                     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                        {projects.map((project) => (
+                        {(MANAGED_STUDIO ? pageItems(listed, page) : projects).map((project) => (
                             <CanvasProjectCard key={project.id} project={project} />
                         ))}
                     </div>
@@ -162,6 +168,7 @@ export default function CanvasPage() {
                         </Button>
                     </section>
                 )}
+                {MANAGED_STUDIO && hydrated && projects.length > 0 && <>{!listed.length && <Empty description="没有匹配的画布，请调整搜索或归档筛选" />}<div className="studio-pagination"><Pagination current={Math.min(page, Math.max(1, Math.ceil(listed.length / libraryPageSize)))} pageSize={libraryPageSize} total={listed.length} onChange={setPage} showSizeChanger={false} hideOnSinglePage /></div></>}
             </div>
 
             <input ref={inputRef} type="file" accept="application/zip,.zip" className="hidden" onChange={(event) => void importCanvas(event.target.files?.[0])} />

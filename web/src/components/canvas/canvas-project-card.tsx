@@ -1,4 +1,4 @@
-import { Check, Download, Pencil, Trash2, X } from "lucide-react";
+import { Archive, ArchiveRestore, Check, Download, Pencil, Star, Trash2, X } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { App, Button, Input } from "antd";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,8 @@ import { useCanvasStore, type CanvasProject } from "@/stores/canvas/use-canvas-s
 import { useCanvasUiStore } from "@/stores/canvas/use-canvas-ui-store";
 import { exportCanvasProjects } from "@/lib/canvas/canvas-export";
 import { hasAgentUrlBootstrap } from "@/lib/agent/agent-url-bootstrap";
+import { MANAGED_STUDIO } from "@/constant/studio";
+import { useStudioLibraryStore } from "@/stores/use-studio-library-store";
 
 export function CanvasProjectCard({ project }: { project: CanvasProject }) {
     const { message } = App.useApp();
@@ -24,6 +26,8 @@ export function CanvasProjectCard({ project }: { project: CanvasProject }) {
     const setDeleteIds = useCanvasUiStore((state) => state.setDeleteProjectIds);
     const editing = editingId === project.id;
     const selected = selectedIds.includes(project.id);
+    const library = useStudioLibraryStore();
+    const labels = library.data.projects[project.id] || {};
     const open = () => {
         const agentHash = hasAgentUrlBootstrap(window.location.hash) ? window.location.hash : "";
         navigate(`/canvas/${project.id}${searchParams.toString() ? `?${searchParams.toString()}` : ""}${agentHash}`, { replace: Boolean(agentHash) });
@@ -72,6 +76,7 @@ export function CanvasProjectCard({ project }: { project: CanvasProject }) {
                         </>
                     ) : (
                         <>
+                            {MANAGED_STUDIO && <><Button type="text" size="small" shape="circle" aria-label={`${labels.pinned ? "取消置顶" : "置顶"}${project.title}`} aria-pressed={Boolean(labels.pinned)} icon={<Star className="size-4" fill={labels.pinned ? "currentColor" : "none"} />} onClick={() => void library.labelProject(project.id, { pinned: !labels.pinned })} /><Button type="text" size="small" shape="circle" aria-label={`${labels.archived ? "恢复" : "归档"}${project.title}`} icon={labels.archived ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />} onClick={() => void library.labelProject(project.id, { archived: !labels.archived })} /></>}
                             <Button type="text" size="small" shape="circle" icon={<Download className="size-4" />} onClick={() => void exportCanvasProjects([project], project.title || t("canvas.title")).catch((error) => message.error(error instanceof Error ? error.message : "备份未完成"))} aria-label={t("canvas.project.export")} />
                             <Button type="text" size="small" shape="circle" icon={<Pencil className="size-4" />} onClick={() => startEditing(project.id, project.title)} aria-label={t("canvas.project.rename")} />
                             <Button type="text" size="small" shape="circle" icon={<Trash2 className="size-4" />} onClick={() => setDeleteIds([project.id])} aria-label={t("canvas.project.delete")} />

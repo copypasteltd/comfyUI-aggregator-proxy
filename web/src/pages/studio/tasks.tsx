@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
-import { Alert, App, Button, Empty, Popconfirm, Tag } from "antd";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { Alert, App, Button, Empty, Input, Pagination, Popconfirm, Select, Tag } from "antd";
 import { Download, ExternalLink, RefreshCw, Square } from "lucide-react";
 import { saveAs } from "file-saver";
 import { useStudioStore } from "@/stores/use-studio-store";
@@ -10,10 +10,15 @@ import type { Intent } from "@/services/aggregator-journal";
 import { terminalStatuses, type ContentMetadata, type RemoteJob } from "@/services/api/aggregator/types";
 import { taskLabels } from "@/services/api/aggregator/capabilities";
 import TaskBackup from "./task-backup";
+import { libraryPageSize, pageItems, searchIncludes, taskDescription, taskModel } from "@/lib/studio-library";
+import { useCanvasStore } from "@/stores/canvas/use-canvas-store";
 
 export default function TasksPage() {
     const { message } = App.useApp();
     const client = useStudioStore((state) => state.client);
+    const navigate = useNavigate();
+    const projects = useCanvasStore((state) => state.projects);
+    const [search, setSearch] = useState(""), [status, setStatus] = useState("all"), [model, setModel] = useState("all"), [project, setProject] = useState("all"), [period, setPeriod] = useState("all"), [page, setPage] = useState(1);
     const [tasks, setTasks] = useState<Intent[]>([]);
     const [error, setError] = useState("");
     const [busy, setBusy] = useState<string[]>([]);
@@ -29,21 +34,27 @@ export default function TasksPage() {
         catch (reason) { message.error(reason instanceof Error ? reason.message : "操作未完成"); }
         finally { setBusy((ids) => ids.filter((item) => item !== id)); await load(); }
     };
+    const filtered = useMemo(() => tasks.filter((intent) => (status === "all" || (intent.job?.status || intent.stage) === status) && (model === "all" || taskModel(intent) === model) && (project === "all" || intent.projectId === project) && (period === "all" || intent.createdAt >= Date.now() - Number(period) * 86400000) && searchIncludes(search, taskDescription(intent.body), taskModel(intent), intent.job?.id, intent.id)), [tasks, search, status, model, project, period]);
+    const changeFilter = (setter: (value: string) => void) => (value: string) => { setter(value); setPage(1); };
     return <main className="studio-page"><div className="studio-page-heading"><span className="li-lab">YOUR TASKS</span><h1>创作继续，任务也在继续</h1><p>这里保留当前服务与 API Key 的本机提交记录。刷新或重新打开页面后，使用原连接核对任务；浏览器查询中止不代表设备停止。</p></div>
         <TaskBackup />
         {!client ? <section className="studio-card studio-empty"><Empty description="连接原服务和 API Key，查看此浏览器的任务" /><NavLink to="/config" className="studio-primary-link">连接服务</NavLink></section> : <>
             <div className="studio-actions"><Button icon={<RefreshCw size={16} />} onClick={() => void load()}>刷新本机记录</Button><NavLink to="/task-access" className="studio-inline-link">换Key后接管已知任务</NavLink></div>
             {error && <Alert title={error} type="error" showIcon />}
             <BatchOverview tasks={tasks} />
-            <div className="studio-task-list">{tasks.map((intent) => {
+            <div className="studio-controls"><Input.Search aria-label="搜索任务" value={search} onChange={(event) => changeFilter(setSearch)(event.target.value)} placeholder="搜索任务编号、模型或创作内容" allowClear /><Select aria-label="任务状态" value={status} onChange={changeFilter(setStatus)} options={[{ value: "all", label: "全部状态" }, ...[...new Set(tasks.map((item) => item.job?.status || item.stage))].map((value) => ({ value, label: jobStatusLabels[value] || ({ prepared: "未发送", unknown: "原提交待核对" } as Record<string, string>)[value] || value }))]} /><Select aria-label="筛选模型" showSearch value={model} onChange={changeFilter(setModel)} options={[{ value: "all", label: "全部模型" }, ...[...new Set(tasks.map(taskModel))].map((value) => ({ value, label: value }))]} /><Select aria-label="筛选画布" value={project} onChange={changeFilter(setProject)} options={[{ value: "all", label: "全部画布" }, ...projects.map((item) => ({ value: item.id, label: item.title }))]} /><Select aria-label="任务时间" value={period} onChange={changeFilter(setPeriod)} options={[{ value: "all", label: "全部时间" }, { value: "1", label: "最近一天" }, { value: "7", label: "最近一周" }, { value: "30", label: "最近一个月" }]} /></div>
+            <p className="studio-note">找到 {filtered.length} 项本机任务 / 共 {tasks.length} 项。筛选不会删除或重新提交任务。</p>
+            <div className="studio-task-list">{pageItems(filtered, page).map((intent) => {
                 const request = JSON.parse(intent.body);
                 const confirmed = !intent.recovered || intent.recoveryVerified === true;
                 const terminal = intent.job && terminalStatuses.has(intent.job.status);
-                return <article key={intent.id} className="studio-card studio-task-card"><div className="studio-task-heading"><div><span className="li-lab">{taskLabels[request.task_type] || request.task_type}{intent.batch ? ` · 批次第 ${intent.batch.index + 1}/${intent.batch.total} 项` : ""}</span><h2>{request.model}</h2></div><Tag>{!confirmed ? "备份记录待核对" : intent.job ? jobStatusLabels[intent.job.status] || intent.job.status : intent.stage === "prepared" ? "已保存，待提交" : "提交结果待核对"}</Tag></div><code>{intent.job?.id || intent.id}</code><p>{String(request.input?.prompt || "图片生 3D")}</p>
+                return <article key={intent.id} className="studio-card studio-task-card"><div className="studio-task-heading"><div><span className="li-lab">{taskLabels[request.task_type] || request.task_type}{intent.batch ? ` · 批次第 ${intent.batch.index + 1}/${intent.batch.total} 项` : ""}</span><h2>{request.model}</h2></div><Tag>{!confirmed ? "备份记录待核对" : intent.job ? jobStatusLabels[intent.job.status] || intent.job.status : intent.stage === "prepared" ? "已保存，待提交" : "提交结果待核对"}</Tag></div><code>{intent.job?.id || intent.id}</code><p className="studio-task-summary">{taskDescription(intent.body)}</p><p className="studio-note">{new Date(intent.createdAt).toLocaleString()} · {projects.find((item) => item.id === intent.projectId)?.title || "未关联本机画布"}</p>
                     {intent.recovered && <p className="studio-note">来自任务清单。{intent.job ? confirmed ? "已核对原任务，云端文件仍按原到期时间保留。" : "请先查询原任务，再读取产物或请求取消；备份中的状态尚未确认。" : "尚无任务 ID，请只读核对原提交。未查到时仍保留原记录，不会补发生成。"}</p>}
                     {intent.error && <Alert title="操作未确认" description={intent.error} type="warning" showIcon />}
+                    {intent.job?.error && <Alert title={`任务执行失败${intent.job.error.code ? ` · ${intent.job.error.code}` : ""}`} description={intent.job.error.message || "请保留原任务编号并联系服务管理员核对"} type="error" showIcon />}
                     <div className="studio-actions">{intent.job ? <Button loading={busy.includes(intent.id)} icon={<RefreshCw size={15} />} onClick={() => void action(intent.id, () => refreshIntent(intent.id))}>查询原任务</Button> : !intent.recovered && intent.stage === "prepared" ? <Button loading={busy.includes(intent.id)} onClick={() => void action(intent.id, () => submitIntent(intent.id))}>提交已保存请求</Button> : <Button loading={busy.includes(intent.id)} onClick={() => void action(intent.id, () => lookupIntent(intent.id))}>只读核对原提交</Button>}
                         {intent.projectId && !intent.recovered && <NavLink className="studio-inline-link" to={`/canvas/${intent.projectId}`}><ExternalLink size={14} /> 返回画布</NavLink>}
+                        {intent.job?.status === "succeeded" && <Button onClick={() => { const target = projects.find((item) => item.id === intent.projectId)?.id || useCanvasStore.getState().createProject(`${request.model} · 再创作`); navigate(`/canvas/${target}?reuse=${encodeURIComponent(intent.id)}`); }}>复用参数到新草稿</Button>}
                         {confirmed && intent.job && !terminal && <Popconfirm title="请求取消这项远端任务？" description="以服务端确认的终态为准。" onConfirm={() => action(intent.id, () => cancelIntent(intent.id))}><Button icon={<Square size={13} />} loading={busy.includes(intent.id)}>请求取消</Button></Popconfirm>}
                         {confirmed && intent.job?.status === "succeeded" && intent.job.artifacts?.map((artifact) => <Button key={artifact.id} icon={<Download size={15} />} loading={busy.includes(intent.id)} onClick={() => void action(intent.id, async () => {
                             const result = await saveResult(intent.id, artifact.id);
@@ -52,7 +63,7 @@ export default function TasksPage() {
                         })}>校验并保存文件</Button>)}
                     </div>{intent.cancelRequested && !terminal && <p className="studio-note">已请求取消，等待服务端确认。</p>}
                 </article>;
-            })}</div>{!tasks.length && <Empty description="此浏览器尚无该连接的画布任务" />}<ServerHistory />
+            })}</div><div className="studio-pagination"><Pagination current={Math.min(page, Math.max(1, Math.ceil(filtered.length / libraryPageSize)))} pageSize={libraryPageSize} total={filtered.length} onChange={setPage} showSizeChanger={false} hideOnSinglePage /></div>{!filtered.length && <Empty description={tasks.length ? "没有匹配筛选的任务" : "此浏览器尚无该连接的画布任务"} />}<ServerHistory />
         </>}
     </main>;
 }
@@ -118,6 +129,7 @@ function ServerHistory() {
                 const value = await client!.metadata(artifact.id);
                 if (useStudioStore.getState().client === client) setMetadata((old) => ({ ...old, [artifact.id]: value }));
             })}>查看产物信息</Button>{metadata[artifact.id] && <><p>{metadata[artifact.id].media_type} · {(metadata[artifact.id].bytes / 1024 / 1024).toFixed(2)} MiB · 云端保留至 {new Date(metadata[artifact.id].expires_at * 1000).toLocaleString()}</p><Popconfirm title="校验并载入这个原件？" description="会下载上述完整文件，占用浏览器内存与本机存储。完成后可在素材页另存。" onConfirm={() => action(async () => { await saveRemoteResult(job.id, artifact.id); })}><Button loading={busy}>校验并载入本机</Button></Popconfirm></>}</div>)}
+            {job.error && <Alert type="error" showIcon title={job.error.code || "任务执行失败"} description={job.error.message} />}
         </article>)}</div>{cursor && <Button loading={busy} onClick={() => void action(() => load(cursor))}>读取下一页</Button>}
     </section>;
 }

@@ -143,7 +143,7 @@ export class AggregatorClient {
         return data;
     }
 
-    async download(metadata: ContentMetadata, signal?: AbortSignal): Promise<Blob> {
+    async download(metadata: ContentMetadata, signal?: AbortSignal, onProgress?: (bytes: number, stage: "download" | "verify") => void): Promise<Blob> {
         const response = await this.send(`/v1/content/${identifier(metadata.id, "content")}/download`, { signal });
         if (response.status !== 200 || !response.body || response.headers.get("Content-Type")?.split(";", 1)[0] !== metadata.media_type) throw new Error("下载响应的状态或媒体类型不匹配");
         const length = response.headers.get("Content-Length");
@@ -152,6 +152,7 @@ export class AggregatorClient {
         const hash = sha256.create();
         const chunks: Uint8Array<ArrayBuffer>[] = [];
         let received = 0;
+        onProgress?.(0, "download");
         try {
             for (;;) {
                 const { done, value } = await reader.read();
@@ -160,7 +161,9 @@ export class AggregatorClient {
                 if (received > metadata.bytes) throw new Error("下载文件超过产物声明长度");
                 hash.update(value);
                 chunks.push(new Uint8Array(value));
+                onProgress?.(received, "download");
             }
+            onProgress?.(received, "verify");
             if (received !== metadata.bytes || bytesToHex(hash.digest()) !== metadata.sha256) throw new Error("下载文件不完整或校验失败，尚未保存本机");
         } catch (error) {
             await reader.cancel().catch(() => {});

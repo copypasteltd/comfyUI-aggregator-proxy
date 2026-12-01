@@ -605,7 +605,7 @@ function InfiniteCanvasPage() {
         const sources = example ? nodesRef.current.filter((node) => node.metadata?.studioExampleId === example.id && (node.type === CanvasNodeType.Image || (example.taskType !== "image_to_3d" && node.type === CanvasNodeType.Text))) : selected;
         const prompt = example?.taskType === "image_to_3d" ? "" : sources.find((node) => node.type === CanvasNodeType.Text)?.metadata?.content || example?.prompt || "";
         const center = getCanvasCenter();
-        useStudioComposerStore.getState().open({ position: { x: center.x - 170, y: center.y - 130 }, preferredModel, sources, prompt, taskType: example?.taskType });
+        useStudioComposerStore.getState().open({ position: { x: center.x - 170, y: center.y - 130 }, preferredModel, sources, prompt, taskType: example?.taskType, exampleId: example?.id });
     }, [getCanvasCenter]);
     const openedStudioModel = useRef("");
     useEffect(() => {
@@ -1502,22 +1502,22 @@ function InfiniteCanvasPage() {
 
     useEffect(() => {
         const handlePointerUp = (event: PointerEvent) => finishNodeDrag(event.clientX, event.clientY);
-        const cancelNodeDrag = () => finishNodeDrag();
-        window.addEventListener("mousemove", handleGlobalMouseMove);
-        window.addEventListener("mouseup", handleGlobalMouseUp);
+        const cancelNodeDrag = () => { finishNodeDrag(); selectionBoxRef.current = null; setSelectionBox(null); setConnecting(null); };
+        window.addEventListener("pointermove", handleGlobalMouseMove);
+        window.addEventListener("pointerup", handleGlobalMouseUp);
         window.addEventListener("pointerup", handlePointerUp);
         window.addEventListener("pointercancel", cancelNodeDrag);
         window.addEventListener("blur", cancelNodeDrag);
         window.addEventListener("pointermove", handleGlobalPointerMove);
         return () => {
-            window.removeEventListener("mousemove", handleGlobalMouseMove);
-            window.removeEventListener("mouseup", handleGlobalMouseUp);
+            window.removeEventListener("pointermove", handleGlobalMouseMove);
+            window.removeEventListener("pointerup", handleGlobalMouseUp);
             window.removeEventListener("pointerup", handlePointerUp);
             window.removeEventListener("pointercancel", cancelNodeDrag);
             window.removeEventListener("blur", cancelNodeDrag);
             window.removeEventListener("pointermove", handleGlobalPointerMove);
         };
-    }, [finishNodeDrag, handleGlobalMouseMove, handleGlobalMouseUp, handleGlobalPointerMove]);
+    }, [finishNodeDrag, handleGlobalMouseMove, handleGlobalMouseUp, handleGlobalPointerMove, setConnecting]);
 
     const createImageFileNode = useCallback(async (file: File, position: Position) => {
         const image = await uploadImage(file);
@@ -1709,6 +1709,7 @@ function InfiniteCanvasPage() {
 
     const handleConnectStart = useCallback(
         (event: ReactMouseEvent, nodeId: string, handleType: "source" | "target") => {
+            event.preventDefault();
             event.stopPropagation();
             setMouseWorld(screenToCanvas(event.clientX, event.clientY));
             setConnecting({ nodeId, handleType });
@@ -3237,6 +3238,9 @@ function InfiniteCanvasPage() {
                     onViewportChange={(next) => {
                         setViewport(next);
                         setContextMenu(null);
+                    }}
+                    onGestureStart={() => {
+                        finishNodeDrag(); selectionBoxRef.current = null; setSelectionBox(null); setConnecting(null);
                     }}
                     onCanvasMouseDown={(event) => {
                         if (!referencePickerNodeId) handleCanvasMouseDown(event);

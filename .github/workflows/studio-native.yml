@@ -1,0 +1,35 @@
+name: Independent Web canvas checks
+
+on:
+  push:
+    branches: [feat/independent-canvas]
+    paths: ["web/**", ".github/workflows/studio-native.yml"]
+  pull_request:
+    paths: ["web/**", ".github/workflows/studio-native.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-fund
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          VITE_BASE: /studio/
+          VITE_STUDIO_MODE: managed
+          VITE_AGGREGATOR_ORIGIN: https://gen.sub2share.xyz
+      - run: npm audit --omit=dev --audit-level=high

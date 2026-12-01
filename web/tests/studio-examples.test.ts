@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fixture from "./fixtures/catalog.json";
+import complete from "./fixtures/catalog-154.json";
 import { studioExamples, exampleModel } from "../src/lib/studio-examples";
 import { buildComposerRequest, firstAllowedPreset } from "../src/services/api/aggregator/composer";
 import { schemaProperties, validateJob } from "../src/services/api/aggregator/capabilities";
 import type { Catalog } from "../src/services/api/aggregator/types";
+import { composerSlots } from "../src/services/api/aggregator/inputs";
 
 const catalog = { models: fixture.capabilities.map((item) => ({ ...item, usage: fixture.models.find((model) => model.id === item.id)!.usage })), policy: { scopes: fixture.scopes, limits: {} }, releaseGuard: true } as unknown as Catalog;
-for (const example of studioExamples) test(`example ${example.id}: published task, reference count, roles and schema match`, async () => {
+for (const example of studioExamples.filter((item) => !item.texts && !item.manualInputs)) test(`example ${example.id}: published task, reference count, roles and schema match`, async () => {
     const model = exampleModel(example, catalog)!;
     assert.ok(model, "Fixture must publish a matching authorized model");
     assert.equal(model.task_type, example.taskType);
@@ -18,6 +20,19 @@ for (const example of studioExamples) test(`example ${example.id}: published tas
     const request = buildComposerRequest(model, firstAllowedPreset(model, catalog.policy), { input, parameters: {}, references });
     assert.deepEqual(await validateJob(model, request), []);
     if (example.taskType === "image_to_3d") assert.deepEqual(Object.keys(request.input), ["source_image"]);
+});
+
+const fullCatalog = { models: complete.capabilities.map((item) => ({ ...item, usage: complete.models.find((model) => model.id === item.id)!.usage })), policy: { scopes: complete.scopes, limits: {} }, releaseGuard: true } as unknown as Catalog;
+for (const example of studioExamples.filter((item) => item.texts || item.manualInputs)) test(`structured example ${example.id}: actual published slots and explicit missing originals`, async () => {
+    const model = exampleModel(example, fullCatalog);
+    assert.ok(model, "Recorded business catalog must publish the exact required input shape");
+    const slots = composerSlots(model.usage);
+    const references = Object.fromEntries(slots.map((slot, index) => [slot.path, { assetId: `asset_example_${index}` }]));
+    const texts = Object.fromEntries(Object.entries(example.texts || {}).map(([name, value]) => [name, value || "参考样本的准确转写"]));
+    const request = buildComposerRequest(model, firstAllowedPreset(model, fullCatalog.policy), { input: {}, parameters: {}, references, texts });
+    assert.deepEqual(await validateJob(model, request), []);
+    if (example.manualInputs) assert.throws(() => buildComposerRequest(model, 0, { input: {}, parameters: {}, references: {}, texts }), /请添加/);
+    assert.equal(exampleModel(example, { ...fullCatalog, models: fullCatalog.models.filter((item) => item.task_type !== example.taskType) }), undefined);
 });
 
 test("examples never substitute a different reference count or generation type", () => {

@@ -5,6 +5,8 @@ import { Boxes, BookOpen, CircleHelp, Infinity, KeyRound, Layers3, ListTodo, Moo
 import { useThemeStore } from "@/stores/use-theme-store";
 import { useStudioStore } from "@/stores/use-studio-store";
 import { useStudioRuntime } from "@/hooks/use-studio-runtime";
+import { useStudioLibraryStore } from "@/stores/use-studio-library-store";
+import StudioTransferTray from "@/components/studio-transfer-tray";
 import { getStudioSaveState, retryStudioSave, subscribeStudioSaveState } from "@/services/studio-persistence";
 
 export default function StudioLayout({ children }: { children: ReactNode }) {
@@ -17,6 +19,12 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
     const setTheme = useThemeStore((state) => state.setTheme);
     useStudioRuntime();
     useEffect(() => { void hydrate(); }, [hydrate]);
+    useEffect(() => {
+        void useStudioLibraryStore.getState().hydrate();
+        const resize = () => document.documentElement.style.setProperty("--studio-viewport-height", `${window.visualViewport?.height || window.innerHeight}px`);
+        resize(); window.addEventListener("resize", resize); window.visualViewport?.addEventListener("resize", resize);
+        return () => { window.removeEventListener("resize", resize); window.visualViewport?.removeEventListener("resize", resize); document.documentElement.style.removeProperty("--studio-viewport-height"); };
+    }, []);
     return <div className="studio-shell">
         <a className="studio-skip" href="#studio-content">跳到主要内容</a>
         <header className="studio-header">
@@ -35,6 +43,7 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
         </header>
         {save.error && <Alert className="studio-save-error" role="alert" type="error" showIcon title="本机编辑尚未保存" description={save.error} action={save.canRetry ? <Button onClick={() => { void retryStudioSave().catch(() => {}); }}>重试保存</Button> : undefined} />}
         <div id="studio-content" tabIndex={-1} className={`studio-content${location.pathname.startsWith("/canvas/") ? " studio-editor" : ""}`}>{children}</div>
-        {!location.pathname.startsWith("/canvas/") && <footer className="studio-footer"><span>基于 basketikun / infinite-canvas · MIT</span><span><CircleHelp size={13} /> 画布和已保存素材存于当前浏览器</span></footer>}
+        <StudioTransferTray />
+        {!location.pathname.startsWith("/canvas/") && <footer className="studio-footer"><span>基于 basketikun / infinite-canvas · MIT · 创作版 157.1</span><span><CircleHelp size={13} /> 画布和已保存素材存于当前浏览器</span></footer>}
     </div>;
 }
