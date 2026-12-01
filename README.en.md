@@ -10,6 +10,8 @@ Creative release **158.1** completes the selected follow-up work: combined model
 | --- | --- | --- |
 | [Open canvas](http://43.165.167.179:39445/studio/) | `https://gen.sub2share.xyz` | [Existing Admin](https://gen.sub2share.xyz/admin/) |
 
+The subsequent [systematic review](docs/studio/44-158版复查与系统优化建议.md) reproduced two conditional issues in catalog ordering and cross-tab favorites. Both are pending fixes; resource/UX candidates are assessed separately. The review leaves application158.1 unchanged.
+
 ## Design and capabilities
 
 ```mermaid

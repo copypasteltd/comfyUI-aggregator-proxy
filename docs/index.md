@@ -2,6 +2,8 @@
 
 ## Independent ComfyUI canvas
 
+- [Follow-up158.1 optimization review](studio/44-158版复查与系统优化建议.md): two reproduced state-consistency defects, optimization candidates and validation boundaries. Product unchanged; confirmed issues are in TODO.
+
 - [158.1 current engineering delivery](studio/43-交付复核与剩余升级闭环.md): model comparison, upload recovery, catalog acknowledgement and mobile cross-browser evidence. Business API defaults to `https://gen.sub2share.xyz`.
 
 - [Current independent documentation](studio/README.md): static canvas39445 directly calls the existing API39443. API repositories and running services are read-only; no forwarding changes.

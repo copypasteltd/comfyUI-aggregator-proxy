@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "scope": "Actual 158.1 source state actions in native Chromium with isolated IndexedDB and synthetic deferred responses. This intentionally reproduces defects; it is not a passing product acceptance or new generation run.",
+  "source_revision": "1e72f6075392543b2f9f404b48980e78629057b6",
+  "source_files": {
+    "src/stores/use-studio-store.ts": "37b9de21bae100b4df0a49a0b7b4172f212fdd502cf238f024221fb18bff5f3a",
+    "src/stores/use-studio-library-store.ts": "050e3f140caeae73fe8b637de060959235b1c66d3a7479f56596d7f80cb7e782"
+  },
+  "observations": {
+    "catalog_out_of_order": {
+      "newer_visible": 2,
+      "loading_while_first_pending": false,
+      "final_revision": 1,
+      "defect_reproduced": true
+    },
+    "preference_lost_update": {
+      "first_tab_favorite_preserved": false,
+      "second_tab_favorite_preserved": true,
+      "defect_reproduced": true
+    }
+  },
+  "page_errors": [],
+  "network_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "browser_closed": true,
+    "server_closed": true
+  },
+  "product_code_modified": false,
+  "real_business_posts": 0,
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "public_static": {
+    "status": 200,
+    "html_sha256": "045a6400f9b387bd285531d30336f2650fef67bf2a916b4384b87c90b76fab92",
+    "expected_release": "canvas-20261201.158.1"
+  },
+  "resource_close_errors": []
+}
