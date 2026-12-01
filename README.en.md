@@ -63,7 +63,7 @@ An explicit writing call sends the selected content, samples and enabled rules t
 
 [Workflow MP4](docs/studio/media/studio-160/delivery-demo.mp4) · [Bounded acceptance evidence](docs/studio/46-20261201迭代实现与交付.md). Recording uses synthetic writing replies, API and test media. It is not real LLM, GPU or physical mobile acceptance. Historical real five-mode media generation is documented in [record39](docs/studio/39-设备恢复与真实生成补充验收.md).
 
-Release160.1 implementation, 343 unit checks, native pointer/draft/version/backup workflows, measured performance and exact publication state are recorded in [document46](docs/studio/46-20261201迭代实现与交付.md). Real writing providers and physical iOS/Android devices remain separate acceptance; synthetic results do not establish fresh LLM or GPU execution.
+Release160.1 is deployed, with all 143 public static files verified. Its implementation, 343 unit checks, native pointer/draft/version/backup workflows, measured performance and exact publication state are recorded in [document46](docs/studio/46-20261201迭代实现与交付.md). Real writing providers and physical iOS/Android devices remain separate acceptance; synthetic results do not establish fresh LLM or GPU execution.
 
 ## Native development and deployment
 
