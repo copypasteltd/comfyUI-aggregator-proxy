@@ -124,3 +124,27 @@
     .desk-scroll-table { -webkit-overflow-scrolling: touch; }
 }
 @media (prefers-reduced-motion: reduce) { .desk-page *, .desk-drawer * { scroll-behavior: auto; } }
+
+/* Iteration refinements retain the original 04 Lime tokens. */
+.desk-field > label { display: flex; flex-direction: column; gap: 8px; }
+.desk-field small { color: var(--ink2); font-size: 11px; }
+.desk-field details, .desk-field .ant-alert { overflow-wrap: anywhere; white-space: pre-wrap; }
+.desk-preview { display: block; min-height: 1px; }
+.desk-idea-card { content-visibility: auto; contain-intrinsic-block-size: auto 300px; }
+.desk-review-field { padding: 12px 0; border-top: 1px solid var(--line); }
+.desk-review-field summary { cursor: pointer; font-weight: 700; }
+.desk-review-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.desk-review-columns p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.desk-quick-guide { margin-bottom: 22px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.desk-quick-guide summary { cursor: pointer; min-height: 30px; font-weight: 650; }
+.desk-quick-guide ol { list-style: decimal; margin: 10px 0 16px 22px; line-height: 1.8; }
+.desk-hash { display: block; font-size: 11px; overflow-wrap: anywhere; color: var(--ink2); }
+.desk-ideas .ant-pagination { margin-top: 18px; }
+.desk-kanban .ant-pagination { justify-content: center; }
+@media (max-width: 767px) {
+    .desk-review-columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .desk-drawer .ant-drawer-content, .desk-drawer .ant-drawer-body { min-height: 0; }
+    .desk-drawer .ant-drawer-body { scroll-padding-block: 20px max(20px, env(safe-area-inset-bottom)); }
+    .desk-field textarea { scroll-margin-block: 24px; }
+    .desk-drawer summary { min-height: 44px; display: flex; align-items: center; }
+}

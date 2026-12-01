@@ -1,3 +1,5 @@
+import { taskChangeAffects, type TaskChange } from "@/services/studio-task-events";
+import { canReadTask } from "@/services/studio-task-access";
 import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { localTasks, subscribeStudioTasks } from "@/services/aggregator-engine";
 import { journalGet } from "@/services/aggregator-journal";
@@ -16,11 +18,12 @@ export function useStudioCanvasTasks(projectId: string, ready: boolean, nodes: C
         let active = true;
         let running = false;
         let requested = false;
-        const sync = async () => {
+        const sync = async (change?: TaskChange) => {
             if (running) { requested = true; return; }
             running = true;
             try {
-                const intents = (await localTasks(identity)).filter((intent) => intent.projectId === projectId && intent.canvas && !intent.canvas.detached);
+                const values = change && !change.full ? (await Promise.all((change.intents || []).map(id => journalGet("intents", id)))).filter((item): item is NonNullable<typeof item> => Boolean(item && canReadTask(item, identity))) : await localTasks(identity);
+                const intents = values.filter((intent) => intent.projectId === projectId && intent.canvas && !intent.canvas.detached);
                 const updates = await Promise.all(intents.map(async (intent) => {
                     const artifact = intent.job?.artifacts?.[0];
                     const saved = artifact ? await journalGet("results", `studio:${identity.fingerprint}:${artifact.id}`) : undefined;
@@ -56,7 +59,8 @@ export function useStudioCanvasTasks(projectId: string, ready: boolean, nodes: C
                 });
             } finally { running = false; if (active && requested) { requested = false; void sync().catch(() => {}); } }
         };
-        void sync().catch(() => {}); const off = subscribeStudioTasks(() => void sync().catch(() => {}));
-        return () => { active = false; off(); releaseStudioMedia(); };
+        void sync().catch(() => {}); const off = subscribeStudioTasks(change => { if (taskChangeAffects(change, "intents")) void sync(change).catch(() => {}); });
+        const reconcile = () => void sync().catch(() => {}); window.addEventListener("pageshow", reconcile); window.addEventListener("focus", reconcile);
+        return () => { active = false; off(); window.removeEventListener("pageshow", reconcile); window.removeEventListener("focus", reconcile); releaseStudioMedia(); };
     }, [projectId, ready, identity, setNodes, setConnections]);
 }

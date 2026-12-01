@@ -1,3 +1,4 @@
+import { taskChangeAffects } from "@/services/studio-task-events";
 import { s, useStudioTranslation } from "@/i18n/studio";
 import { useEffect, useState } from "react";
 import { App, Button, Popconfirm } from "antd";
@@ -26,7 +27,7 @@ function TaskContent({ ctx }: { ctx: CanvasNodeContext }) {
             const value = ctx.node.metadata?.studioIntentId ? await journalGet("intents", ctx.node.metadata.studioIntentId) : undefined;
             if (active) setIntent(value && client && canReadTask(value, client) ? value : undefined);
         };
-        void load().catch(() => {}); const off = subscribeStudioTasks(() => void load().catch(() => {}));
+        void load().catch(() => {}); const off = subscribeStudioTasks(change => { if (taskChangeAffects(change, "intents", ctx.node.metadata?.studioIntentId ? [ctx.node.metadata.studioIntentId] : [])) void load().catch(() => {}); });
         return () => { active = false; off(); };
     }, [ctx.node.metadata?.studioIntentId, client]);
     const act = async (work: () => Promise<unknown>) => {

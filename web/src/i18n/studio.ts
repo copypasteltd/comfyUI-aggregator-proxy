@@ -4,7 +4,7 @@ import i18n, { type AppLocale } from "@/i18n";
 export const studioLocale = () => (i18n.resolvedLanguage || "zh-CN") as AppLocale;
 export function s(key: string | undefined | null, values: Record<string, unknown> = {}): string {
     if (!key) return "";
-    return String(i18n.t(key, { ns: "studio", keySeparator: false, nsSeparator: false, defaultValue: key, ...values }));
+    return String(i18n.t(key, { ns: "studio", keySeparator: false, nsSeparator: false, defaultValue: key, replace: values }));
 }
 export function useStudioTranslation() {
     useTranslation();

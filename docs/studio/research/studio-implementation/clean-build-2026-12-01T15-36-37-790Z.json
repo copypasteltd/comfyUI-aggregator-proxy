@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "scope": "Native Windows empty-directory npm ci followed by units, typecheck and managed production build of the copied current source; not another OS, public deployment or GPU acceptance",
+  "stages": [
+    {
+      "name": "clean-install",
+      "exit_code": 0,
+      "seconds": 92.297,
+      "log_sha256": "3adba604c7d567d5145a0c455c41f7c6541c63e77e6ef1005c975d64a073e30b"
+    },
+    {
+      "name": "unit",
+      "exit_code": 1,
+      "seconds": 3.316,
+      "log_sha256": "dfa8808d685fe7932240aa26a68efde7f0b228545fe63cd5126916de6b45c323"
+    }
+  ],
+  "virtualization_used": false,
+  "force_or_peer_bypass": false,
+  "install_scripts_disabled": false,
+  "build_environment": {
+    "base": "/studio/",
+    "studio_mode": "managed",
+    "aggregator_origin": ""
+  },
+  "source_before": "c92ff89cf265c3388b77a6214c9e5736d484a8bfc6f28ed0c29a66609c10c78e",
+  "copied_source_files": 347,
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "package_sha256": "d9271d0ddc9ec567dbf8df04f6269207954078d6b3134e7a01b6d0f644011bcd",
+  "lock_sha256": "edde08ef7dad8490e3ef73dbf01db4de5167d3bb52ede0525ef8dd1412983a98",
+  "failure": "unit failed; inspect the retained private log",
+  "private_logs": ".local/studio-isolated-builds/2026-12-01T15-36-37-790Z"
+}

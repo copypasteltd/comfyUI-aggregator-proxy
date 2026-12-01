@@ -1,3 +1,4 @@
+import { taskChangeAffects } from "@/services/studio-task-events";
 import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
@@ -14,7 +15,7 @@ import { useStudioStore } from "@/stores/use-studio-store";
 import { useCanvasStore } from "@/stores/canvas/use-canvas-store";
 import { useAssetStore } from "@/stores/use-asset-store";
 import { StudioModel3dPreview } from "@/components/studio-model3d-preview";
-import { createImageThumbnail } from "@/lib/image-thumbnail";
+import { acquireDeskPreview } from "@/services/desk-preview";
 import { createZip } from "@/lib/zip";
 import { libraryPageSize, pageItems, safeFilename, searchIncludes } from "@/lib/studio-library";
 import { useStudioLibraryStore } from "@/stores/use-studio-library-store";
@@ -27,17 +28,17 @@ function AssetCover({ entry, open }: { entry: Entry; open: () => void }) {
     const image = entry.metadata.media_type.startsWith("image/"), video = entry.metadata.media_type.startsWith("video/");
     useEffect(() => {
         if (!image && !video) return;
-        let active = true, owned = "";
+        let active = true, preview: ReturnType<typeof acquireDeskPreview> | undefined;
         previews = previews.catch(() => {}).then(async () => {
             if (!active) return;
             const result = await getStudioResult(entry.id); if (!result || !active) return;
-            const blob = image ? await createImageThumbnail(result.blob, 384).catch(() => undefined) || result.blob : result.blob;
-            if (active) { owned = URL.createObjectURL(blob); setUrl(owned); }
+            preview = acquireDeskPreview({ id: result.id, name: result.metadata.id, mime: result.metadata.media_type, bytes: result.metadata.bytes, sha256: result.metadata.sha256, blob: result.blob }, 384);
+            const value = await preview.url; if (active) setUrl(value);
         }).catch(() => {});
-        return () => { active = false; if (owned) URL.revokeObjectURL(owned); };
+        return () => { active = false; preview?.release(); };
     }, [entry.id, image, video]);
     const Icon = entry.metadata.media_type === "model/gltf-binary" ? Box : video ? Video : image ? ImageIcon : Music2;
-    return <div className="studio-asset-cover"><button type="button" aria-label={s("预览{{p0}}", {p0: entry.metadata.id})} onClick={open}>{url ? image ? <img src={url} alt={s("已保存作品缩略图")} loading="lazy" /> : <video src={url} preload="metadata" muted playsInline aria-label={s("视频封面")} /> : <Icon size={42} />}</button></div>;
+    return <div className="studio-asset-cover"><button type="button" aria-label={s("预览{{p0}}", {p0: entry.metadata.id})} onClick={open}>{url ? <img src={url} alt={s(image ? "已保存作品缩略图" : "视频封面")} loading="lazy" /> : <Icon size={42} />}</button></div>;
 }
 
 export default function StudioAssetsPage() {
@@ -60,7 +61,7 @@ export default function StudioAssetsPage() {
         try { const values = await localResultIndex(); const state = useStudioStore.getState(); if ((state.client || state.localIdentity) === identity) { setEntries(values.filter((item) => item.version === 1 && item.identity.fingerprint === identity?.fingerprint && item.identity.origin === identity?.origin).sort((a, b) => b.savedAt - a.savedAt)); setError(""); } }
         catch (reason) { setError(reason instanceof Error ? reason.message : s("素材目录读取失败")); }
     }, [identity]);
-    useEffect(() => { setPreview(undefined); setSelected([]); setComparison([]); void load(); const off = subscribeStudioTasks(() => void load()); return () => { off(); releaseStudioMedia(); }; }, [load]);
+    useEffect(() => { setPreview(undefined); setSelected([]); setComparison([]); void load(); const off = subscribeStudioTasks(change => { if (taskChangeAffects(change, "results")) void load(); }); return () => { off(); releaseStudioMedia(); }; }, [load]);
     const filtered = useMemo(() => entries.filter((item) => (project === "all" || (project === "unused" ? references.every((entry) => !entry.keys.has(item.id)) : references.find((entry) => entry.id === project)?.keys.has(item.id))) && (kind === "all" || (kind === "model" ? item.metadata.media_type === "model/gltf-binary" : item.metadata.media_type.startsWith(kind + "/"))) && (period === "all" || item.savedAt >= Date.now() - Number(period) * 86400000) && searchIncludes(search, label(item), item.metadata.id, item.jobId, item.metadata.media_type)), [entries, kind, period, search, project, references, library.data.assetNames]);
     const visible = pageItems(filtered, page), picked = entries.filter((item) => selected.includes(item.id));
     const action = async (work: () => Promise<void>) => { if (busy) return; setBusy(true); try { setError(""); await work(); } catch (reason) { message.error(s(reason instanceof Error ? reason.message : s("操作未完成"))); } finally { setBusy(false); } };

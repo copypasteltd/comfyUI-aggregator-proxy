@@ -38,6 +38,14 @@ def main():
     if arguments[:1] == ['--release']:
         release, arguments = arguments[1], arguments[2:]
     composer_path = None
+    iteration_reports = {}
+    for flag, name in [('--pointer-report', 'pointer'), ('--performance-report', 'performance')]:
+        if flag in arguments:
+            index = arguments.index(flag)
+            path = (ROOT / arguments[index + 1]).resolve()
+            assert path.is_relative_to((ROOT / 'docs/research/studio-implementation').resolve())
+            iteration_reports[name] = (path, json.loads(path.read_text(encoding='utf-8')))
+            arguments = arguments[:index] + arguments[index + 2:]
     if '--composer-report' in arguments:
         index = arguments.index('--composer-report')
         composer_path = (ROOT / arguments[index + 1]).resolve()
@@ -89,6 +97,26 @@ def main():
         assert browser['api']['created_jobs'] == len(browser['submissions']) == 5
         assert browser['writing']['real_llm_posts'] == browser['api']['real_gpu_posts'] == 0
         assert not browser['api']['assertion_failures'] and not browser['page_errors'] and not browser['forbidden_requests']
+    if release == 'canvas-20261202.160.1':
+        assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer', 'performance'}
+        assert browser['build_report'] == build_path.relative_to(ROOT).as_posix() and browser['source_sha256'] == build['source_after']
+        assert browser['browser_engine'] == 'chromium' and len(browser['checks']) >= 17
+        assert len(browser['layout_checks']) == 288 and all(row['passed'] for row in browser['layout_checks'])
+        assert browser['api']['created_jobs'] == len(browser['submissions']) == 6
+        assert browser['writing']['real_llm_posts'] == browser['api']['real_gpu_posts'] == 0
+        assert not browser['api']['assertion_failures'] and not browser['page_errors'] and not browser['forbidden_requests']
+        pointer = iteration_reports['pointer'][1]
+        assert pointer['passed'] and all(pointer['cleanup'].values()) and not pointer.get('resource_close_errors')
+        assert pointer['browser_engine'] == 'firefox' and pointer['pointer_mode'] == 'verified_visible_native_coordinates'
+        assert pointer['select_pointer_checks'] and pointer['source_sha256'] == build['source_after']
+        assert pointer['static_artifact_sha256'] == build['static_artifact_sha256']
+        performance = iteration_reports['performance'][1]
+        assert performance['passed'] and all(performance['cleanup'].values()) and not performance.get('resource_close_errors')
+        for name, source in [('client', 'services/api/aggregator/client.ts'), ('zip', 'lib/zip.ts'), ('store', 'stores/use-desk-store.ts')]:
+            assert performance['sources']['after:' + name] == digest((SOURCE / 'web/src' / source).read_bytes())
+        assert all(performance['downloads'][name]['bytes'] == 64 * 1024 * 1024 for name in ['before', 'after'])
+        assert performance['downloads']['before']['sha256'] == performance['downloads']['after']['sha256']
+        assert performance['zip']['before']['original_sha256'] == performance['zip']['after']['original_sha256']
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
     assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])
@@ -110,7 +138,11 @@ def main():
                 'api_modified': False, 'api_origin': build['build_environment']['aggregator_origin'] or 'https://gen.sub2share.xyz', 'mode': 'managed', 'base': '/studio/',
                 'application_backend': False, 'virtualization_used': False,
                 'files': [{'path': name, 'bytes': len(data), 'sha256': digest(data)} for name, data in sorted(contents.items())]}
-    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1', 'canvas-20261201.158.1', 'canvas-20261201.159.1'}:
+    for name, (path, receipt) in iteration_reports.items():
+        assert receipt['passed']
+        manifest[name + '_report'] = path.relative_to(ROOT).as_posix()
+        manifest[name + '_report_sha256'] = digest(path.read_bytes())
+    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1', 'canvas-20261201.158.1', 'canvas-20261201.159.1', 'canvas-20261202.160.1'}:
         from studio_release_guard import CONTRACT
         contract = json.loads((SOURCE / 'web/src/services/studio-storage-contract.json').read_text(encoding='utf-8'))
         assert contract == CONTRACT

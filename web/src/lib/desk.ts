@@ -13,7 +13,7 @@ const record = (value: unknown): value is Record<string, unknown> => Boolean(val
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === "string");
 export function safeDeskUrl(value: string): string {
     if (!value.trim()) return "";
-    const url = new URL(value);
+    let url: URL; try { url = new URL(value); } catch { throw new Error("请填写有效的链接"); }
     if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) throw new Error("请填写有效的链接");
     return url.href;
 }
@@ -35,6 +35,12 @@ export function assertDesk(value: unknown): asserts value is DeskDocument {
         if (item.projectId !== undefined && typeof item.projectId !== "string") throw new Error("工作台任务关联无法识别");
         if (item.fileIds.some((id) => !data.files[id])) throw new Error("工作台参考原件缺失，已保留原数据");
         if (item.tasks.some((task) => !task || ![task.target, task.intentId, task.origin, task.fingerprint].every((field) => typeof field === "string"))) throw new Error("工作台任务关联无法识别");
+        if (item.tasks.some(task => task.variantId !== undefined && (typeof task.variantId !== "string" || !task.variantId) || task.prompt !== undefined && typeof task.prompt !== "string" || task.createdAt !== undefined && !Number.isFinite(Date.parse(task.createdAt)))) throw new Error("工作台任务关联无法识别");
+        if (item.canvasSnapshot) {
+            const snapshot = item.canvasSnapshot;
+            if (snapshot.projectId !== item.projectId || !Array.isArray(snapshot.nodes) || ![snapshot.createdAt, snapshot.sourceUpdatedAt].every(value => typeof value === "string" && Number.isFinite(Date.parse(value))) || snapshot.nodes.some(node => !node || ![node.id, node.role, node.title, node.content].every(value => typeof value === "string")) || new Set(snapshot.nodes.map(node => node.id)).size !== snapshot.nodes.length || new Set(snapshot.nodes.map(node => node.role)).size !== snapshot.nodes.length) throw new Error("画布快照无法识别，原内容保留");
+        }
+        if (item.aiReview && (![item.aiReview.model, item.aiReview.task, item.aiReview.sourceUpdatedAt, item.aiReview.appliedAt].every(value => typeof value === "string") || !Number.isSafeInteger(item.aiReview.sourceRevision) || item.aiReview.sourceRevision < 0 || !Number.isFinite(Date.parse(item.aiReview.appliedAt)))) throw new Error("AI 审核来源无法识别，原内容保留");
     }
     for (const [id, file] of Object.entries(data.files)) if (!id || !file || file.id !== id || !(file.blob instanceof Blob) || !Number.isSafeInteger(file.bytes) || file.bytes <= 0 || file.blob.size !== file.bytes || file.blob.type !== file.mime || !/^[a-f0-9]{64}$/.test(file.sha256) || typeof file.name !== "string") throw new Error("工作台原件无法识别，已保留原数据");
     for (const style of data.styles) if (!style || ![style.id, style.name, style.summary, style.instruction, style.references].every((item) => typeof item === "string")) throw new Error("风格记录无法识别");
@@ -49,6 +55,7 @@ export function assertDeskPlan(value: unknown): asserts value is DeskPlan {
 }
 export function assertMetric(value: unknown): asserts value is DeskMetric {
     if (!record(value) || ![value.id, value.ideaId, value.platform, value.date].every((item) => typeof item === "string" && item.trim()) || !/^\d{4}-\d{2}-\d{2}$/.test(String(value.date)) || !Number.isFinite(Date.parse(String(value.date))) || new Date(String(value.date)).toISOString().slice(0, 10) !== value.date || [value.views, value.likes, value.comments, value.shares, value.saves].some((item) => !Number.isSafeInteger(item) || Number(item) < 0)) throw new Error("统计记录无效，请核对日期及非负整数");
+    if (value.basis !== undefined && !["daily", "cumulative", "unknown"].includes(String(value.basis))) throw new Error("统计口径无法识别，请使用 daily、cumulative 或 unknown");
 }
 export function readDeskCsv(source: string, ideas: DeskIdea[]): DeskMetric[] {
     const parsed = Papa.parse<Record<string, string>>(source, { header: true, skipEmptyLines: true });
@@ -58,19 +65,29 @@ export function readDeskCsv(source: string, ideas: DeskIdea[]): DeskMetric[] {
     return parsed.data.map((row) => {
         if (!ideas.some((idea) => idea.id === row.idea_id) || !row.platform) throw new Error("CSV 中有未知内容编号或空平台");
         const item: DeskMetric = { id: JSON.stringify([row.idea_id, row.platform, row.date]), ideaId: row.idea_id, platform: row.platform, date: row.date, views: Number(row.views), likes: Number(row.likes), comments: Number(row.comments), shares: Number(row.shares), saves: Number(row.saves) };
+        if (row.basis?.trim()) item.basis = row.basis.trim() as DeskMetric["basis"];
         if (["views", "likes", "comments", "shares", "saves"].some((name) => !row[name]?.trim()) || seen.has(item.id)) throw new Error("CSV 有空数值或重复的内容/平台/日期记录");
         assertMetric(item); seen.add(item.id); return item;
     });
 }
 export function deskCsvTemplate(ideaId = "content-id") {
-    return Papa.unparse([{ idea_id: ideaId, date: new Date().toISOString().slice(0, 10), platform: "YouTube", views: 0, likes: 0, comments: 0, shares: 0, saves: 0 }]);
+    const today = new Date();
+    const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    return Papa.unparse([{ idea_id: ideaId, date, platform: "YouTube", basis: "daily", views: 0, likes: 0, comments: 0, shares: 0, saves: 0 }]);
 }
-export function deskInsights(metrics: DeskMetric[]) {
-    const views = metrics.reduce((sum, item) => sum + item.views, 0), interactions = metrics.reduce((sum, item) => sum + item.likes + item.comments + item.shares + item.saves, 0);
+export function deskInsights(metrics: DeskMetric[], basis: NonNullable<DeskMetric["basis"]> = "daily") {
+    const compatible = metrics.filter(item => (item.basis || "unknown") === basis);
+    // Snapshots from different dates must not be added together for one content/platform.
+    const latest = new Map<string, DeskMetric>();
+    for (const item of compatible) { const key = JSON.stringify([item.ideaId, item.platform]); if (!latest.has(key) || latest.get(key)!.date < item.date) latest.set(key, item); }
+    const values = basis === "cumulative" ? [...latest.values()] : compatible;
+    const views = values.reduce((sum, item) => sum + item.views, 0), interactions = values.reduce((sum, item) => sum + item.likes + item.comments + item.shares + item.saves, 0);
     const daily = new Map<string, number>();
-    for (const item of metrics) daily.set(item.date, (daily.get(item.date) || 0) + item.views);
-    return { views, interactions, rate: views ? interactions / views : 0, daily: [...daily].sort(([a], [b]) => a.localeCompare(b)).map(([date, value]) => ({ date, value })) };
+    if (basis === "daily") for (const item of compatible) daily.set(item.date, (daily.get(item.date) || 0) + item.views);
+    return { views: basis === "unknown" || !values.length ? null : views, interactions: basis === "unknown" || !values.length ? null : interactions, rate: basis !== "unknown" && views > 0 ? interactions / views : null, unknown: metrics.filter(item => !item.basis || item.basis === "unknown").length, count: values.length, daily: [...daily].sort(([a], [b]) => a.localeCompare(b)).map(([date, value]) => ({ date, value })) };
 }
+export type DeskMetricScope = { platform: string; from: string; to: string; basis: NonNullable<DeskMetric["basis"]> };
+export function deskMetricRows(metrics: DeskMetric[], scope?: DeskMetricScope) { return scope ? metrics.filter(item => (scope.platform === "all" || item.platform === scope.platform) && (!scope.from || item.date >= scope.from) && (!scope.to || item.date <= scope.to) && (item.basis || "unknown") === scope.basis) : metrics; }
 // Inspired by dsh-media-desk/client/related.js (MIT); Cyrillic is included here.
 export function relatedDeskIdeas(ideas: DeskIdea[], query: string): string[] {
     const words = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [])];

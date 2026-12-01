@@ -14,6 +14,9 @@ permissions:
 jobs:
   web:
     runs-on: windows-latest
+    strategy:
+      matrix:
+        node: ["22", "24"]
     defaults:
       run:
         working-directory: web
@@ -21,11 +24,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci --no-fund
       - run: npm test
+      - run: npm run messages:check
       - run: npm run typecheck
       - run: npm run build
         env:
@@ -33,3 +37,12 @@ jobs:
           VITE_STUDIO_MODE: managed
           VITE_AGGREGATOR_ORIGIN: https://gen.sub2share.xyz
       - run: npm audit --omit=dev --audit-level=high
+      - run: node node_modules/playwright-core/cli.js install chromium firefox
+      - run: npm run smoke -- --browser=chromium --output=.local/ci-chromium
+      - run: npm run smoke -- --browser=firefox --output=.local/ci-firefox
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-web-node-${{ matrix.node }}
+          path: web/.local/
+          include-hidden-files: true

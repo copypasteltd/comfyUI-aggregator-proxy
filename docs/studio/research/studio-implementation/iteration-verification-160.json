@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "Verification disposition; retained failed receipts remain failed and are not replaced by final results.",
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T16-44-14-017Z.json",
+  "source_sha256": "aa8030f0d87d8893bae1cbb42da39c6841f297665cfa6da5a519407e11f40a46",
+  "issues": [
+    {
+      "issue": "Initial compact-undo tests mutated the comparison input before asserting; the immutable fixture was corrected without relaxing conflict checks.",
+      "retained": "docs/research/studio-implementation/clean-build-2026-12-01T15-36-37-790Z.json",
+      "result": "Its clean-install stage succeeded, but the initial full pipeline failed. Later frozen sources pass all 343 tests."
+    },
+    {
+      "issue": "Firefox locator auto-scroll moved a portal between native pointer-down and pointer-up. Raw native events confirmed different hit targets.",
+      "retained": ".local/studio160/firefox-pointer-events/report.json",
+      "result": "Select fixtures verify visible DOM hits and use actual native mouse coordinates, then assert popup closure and selection. No JavaScript click, force, keyboard substitute or increased timeout."
+    },
+    {
+      "issue": "Conditional drawer unmount lost focus return.",
+      "result": "Capture the trigger before the portal mounts and restore it on close; native browser assertions now pass."
+    },
+    {
+      "issue": "Firefox fill emitted trusted compositionend, invalidating the artificial pending-composition assumption.",
+      "retained": ".local/studio160/firefox-hit-verified/report.json",
+      "result": "Record actual event sequence, assert noncommit only while composition remains pending, and verify the completed edit. Physical IME remains untested."
+    },
+    {
+      "issue": "A second CSV import preview lost all numeric placeholders because replace was interpreted as an i18next option.",
+      "retained": ".local/studio160/chromium-verified/report.json",
+      "result": "Pass interpolation variables through the dedicated map; test nonzero and zero replacement counts in all three languages. Final native CSV replacement and preview assertions pass."
+    }
+  ],
+  "final_browser_reports": [
+    "docs/research/studio-implementation/delivery-160-chromium.json",
+    "docs/research/studio-implementation/delivery-160-firefox.json"
+  ],
+  "physical_ime_accepted": false,
+  "physical_mobile_accepted": false,
+  "real_writing_provider_accepted": false,
+  "real_llm_posts": 0,
+  "real_gpu_posts": 0
+}

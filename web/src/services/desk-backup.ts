@@ -34,12 +34,12 @@ export async function readDeskBackup(file: Blob): Promise<DeskDocument> {
     }
     const result = { ...data, files }; assertDesk(result); return result;
 }
-export function mergeDeskBackup(current: DeskDocument, source: DeskDocument): DeskDocument {
+export function mergeDeskBackup(current: DeskDocument, source: DeskDocument, options: { applyLayout: boolean } = { applyLayout: true }): DeskDocument {
     assertDesk(source);
     const ids = new Map<string, string>();
     for (const id of [...source.ideas.map((item) => item.id), ...Object.keys(source.files), ...source.styles.map((item) => item.id)]) ids.set(id, nanoid());
     const remap = (id: string) => ids.get(id) || id;
-    return { ...current, home: structuredClone(source.home),
+    return { ...current, home: options.applyLayout ? structuredClone(source.home) : current.home,
         files: { ...current.files, ...Object.fromEntries(Object.entries(source.files).map(([id, file]) => [remap(id), { ...file, id: remap(id) }])) },
         ideas: [...source.ideas.map((idea) => ({ ...idea, id: remap(idea.id), fileIds: idea.fileIds.map(remap), styleId: remap(idea.styleId) })), ...current.ideas],
         styles: [...current.styles, ...source.styles.map((style) => ({ ...style, id: remap(style.id) }))],

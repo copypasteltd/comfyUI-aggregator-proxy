@@ -12,19 +12,27 @@ import { receiveStudioContent, trackStudioUpload } from "./studio-transfer";
 import { samePublishedModel } from "@/lib/studio-catalog";
 import { canReadTask, sameTaskIdentity, submissionHash, taskAccessReason } from "./studio-task-access";
 import { composerSlots, inputKind, normalizeInputFile, validateSlotOriginal, type ComposerSlot } from "./api/aggregator/inputs";
+import { mergeTaskChanges, taskChange, type TaskChange } from "./studio-task-events";
 
 const inFlight = new Map<string, Promise<Intent>>();
 const controllers = new Map<string, AbortController>();
-const listeners = new Set<() => void>();
+const listeners = new Set<(change: TaskChange) => void>();
 let channel: BroadcastChannel | undefined;
-const changed = () => { listeners.forEach((listener) => listener()); channel?.postMessage("changed"); };
+let queued: TaskChange | undefined, broadcast: TaskChange | undefined;
+function queueChange(change: TaskChange, local = false) {
+    const scheduled = Boolean(queued); queued = queued ? mergeTaskChanges(queued, change) : change;
+    if (local) broadcast = broadcast ? mergeTaskChanges(broadcast, change) : change;
+    if (scheduled) return;
+    queueMicrotask(() => { const current = queued!, remote = broadcast; queued = broadcast = undefined; listeners.forEach(listener => listener(current)); if (remote) channel?.postMessage(remote); });
+}
+const changed = (change?: Omit<TaskChange, "version">) => queueChange(taskChange(change ? { ...change, version: 1 } : undefined), true);
 export const notifyStudioTasksChanged = changed;
 
-export function subscribeStudioTasks(listener: () => void) {
+export function subscribeStudioTasks(listener: (change: TaskChange) => void) {
     listeners.add(listener);
     if (!channel && globalThis.BroadcastChannel) {
         channel = new BroadcastChannel("comfy-studio-journal");
-        channel.onmessage = () => listeners.forEach((item) => item());
+        channel.onmessage = event => queueChange(taskChange(event.data));
     }
     return () => { listeners.delete(listener); if (!listeners.size) { channel?.close(); channel = undefined; } };
 }
@@ -79,11 +87,11 @@ export async function uploadReference(id: string, signal?: AbortSignal): Promise
             // A confirmed receipt is preserved even if stopping overlaps its atomic local commit.
             publish({ stage: "saving" });
             const result = await updateUpload(record, (current) => current.asset ? current : { ...current, asset, error: undefined });
-            changed(); return result;
+            changed({ uploads: [record.id] }); return result;
         } catch (error) {
             const message = activeSignal.aborted ? "本次上传已停止，服务端结果尚未确认。再次明确提交会复用原上传记录及原幂等键，不会撤销已收到的文件。" : error instanceof Error ? error.message : "上传结果未知";
             await updateUpload(record, (current) => current.asset ? current : { ...current, error: message });
-            changed(); throw error;
+            changed({ uploads: [record.id] }); throw error;
         }
     });
 }
@@ -110,7 +118,7 @@ export async function createIntentBatch(projectId: string, model: CatalogModel, 
         return { version: 1, id, identity, projectId, nodeId, body: freezeRequest({ ...request, client_request_id: id }), idempotencyKey: `studio-job-${id}`, releaseDigest: model.release.digest, stage: "prepared", activeNodeKey: `${identity.fingerprint}:${projectId}:${nodeId}`, output: { mediaTypes: model.usage.output.media_types, maxBytes: model.usage.output.max_bytes }, createdAt: Date.now(), updatedAt: Date.now(), canvas, ...(nodes.length > 1 ? { batch: { id: batchId!, index, total: nodes.length } } : {}) };
     });
     const saved = await prepareIntents(intents);
-    changed(); return saved;
+    changed({ intents: saved.map(item => item.id) }); return saved;
 }
 
 export async function submitPreparedBatch(batchId: string, projectId: string, identity: IdentityRef): Promise<number> {
@@ -145,7 +153,7 @@ function nextJobState(intent: Intent, result: ApiResult<RemoteJob>): Intent {
 
 async function applyJob(id: string, result: ApiResult<RemoteJob>): Promise<Intent> {
     const updated = await updateIntent(id, (intent) => nextJobState(intent, result));
-    changed(); return updated;
+    changed({ intents: [updated.id], revisions: { [updated.id]: updated.job?.updated_revision || 0 } }); return updated;
 }
 
 export async function taskAccessCandidates(): Promise<Intent[]> {
@@ -164,7 +172,7 @@ export async function associateKnownTask(original: Intent, signal?: AbortSignal)
         const next = nextJobState(current, response);
         return { ...next, readAccess: [...(current.readAccess || []).filter((item) => !sameTaskIdentity(item.identity, identity)), { version: 1, identity, jobId, submissionSha256: snapshot, verifiedAt: Date.now() }] };
     });
-    changed(); return updated;
+    changed({ intents: [updated.id], revisions: { [updated.id]: updated.job?.updated_revision || 0 } }); return updated;
 }
 
 export async function removeTaskAccess(original: Intent): Promise<void> {
@@ -174,7 +182,7 @@ export async function removeTaskAccess(original: Intent): Promise<void> {
         if (useStudioStore.getState().client !== client || submissionHash(current) !== snapshot || taskAccessReason(current, identity)) throw new Error("连接或原任务已变化，请重新确认解除");
         return { ...current, readAccess: (current.readAccess || []).filter((item) => !sameTaskIdentity(item.identity, identity)) };
     });
-    changed();
+    changed({ intents: [original.id] });
 }
 
 function singleFlight(id: string, run: (signal: AbortSignal) => Promise<Intent>, external?: AbortSignal): Promise<Intent> {
@@ -200,10 +208,10 @@ async function reconcileSubmission(id: string, signal: AbortSignal): Promise<Int
         const result = await client.lookupSubmission(intent.body, intent.idempotencyKey, intent.releaseDigest, signal);
         if (result.data.outcome === "found") return await applyJob(id, { ...result, data: result.data.job });
         const unchanged = await updateIntent(id, (value) => value.job ? value : ({ ...value, error: "本次未查到已提交记录；这不能证明任务从未执行，请保留原记录并稍后只读核对。", pollPaused: true, retryAt: undefined, updatedAt: Date.now() }));
-        changed(); return unchanged;
+        changed({ intents: [id] }); return unchanged;
     } catch (error) {
         await updateIntent(id, (value) => value.job ? value : ({ ...value, error: error instanceof Error ? error.message : "原提交暂时无法核对", pollPaused: true, retryAt: undefined, updatedAt: Date.now() }));
-        changed(); throw error;
+        changed({ intents: [id] }); throw error;
     }
 }
 
@@ -230,19 +238,19 @@ export function submitIntent(id: string, signal?: AbortSignal): Promise<Intent> 
             return { ...value, stage: "submitting", updatedAt: Date.now(), error: undefined };
         });
         if (!claimed) return reconcileSubmission(id, activeSignal);
-        changed();
+        changed({ intents: [id] });
         try {
             activeSignal.throwIfAborted();
             const current = connection(existing.identity);
             if (current.client !== client || !current.catalog?.releaseGuard) throw new Error("连接或发布校验声明已变化，原请求尚未发送");
         } catch (error) {
             await updateIntent(id, (value) => value.job || value.stage !== "submitting" ? value : { ...value, stage: "prepared", updatedAt: Date.now() });
-            changed(); throw error;
+            changed({ intents: [id] }); throw error;
         }
         try { return await applyJob(id, await client.createJob(intent.body, intent.idempotencyKey, intent.releaseDigest, activeSignal)); }
         catch (error) {
             await updateIntent(id, (value) => ({ ...value, stage: value.job ? value.stage : "unknown", error: error instanceof Error ? error.message : "提交结果未知，请核对原提交", retryAt: error instanceof GatewayError ? error.retryAt : undefined, updatedAt: Date.now() }));
-            changed(); throw error;
+            changed({ intents: [id] }); throw error;
         }
     }, signal);
 }
@@ -257,7 +265,7 @@ export function refreshIntent(id: string, signal?: AbortSignal): Promise<Intent>
             if (activeSignal.aborted) throw error;
             const retryAt = error instanceof GatewayError && [429, 503].includes(error.status) ? error.retryAt : undefined;
             await updateIntent(id, (value) => ({ ...value, error: error instanceof Error ? error.message : "查询暂不可用", retryAt, pollPaused: !retryAt }));
-            changed(); throw error;
+            changed({ intents: [id] }); throw error;
         }
     }, signal);
 }
@@ -272,7 +280,7 @@ export async function cancelIntent(id: string, signal?: AbortSignal): Promise<In
     if (!intent?.job) throw new Error("提交归属尚未确认，不能将浏览器中止当成远端取消；请先核对原提交");
     const { client } = knownTaskConnection(intent);
     await updateIntent(id, (value) => ({ ...value, cancelRequested: true, updatedAt: Date.now() }));
-    changed();
+    changed({ intents: [id] });
     return applyJob(id, await client.cancel(intent.job.id, signal));
 }
 
@@ -294,7 +302,7 @@ export async function saveResult(intentId: string, contentId: string, signal?: A
         const result: LocalResult = { version: 1, id, identity, intentId, jobId: intent.job!.id, metadata, blob, savedAt: Date.now() };
         if (useStudioStore.getState().client !== client) throw new Error("连接已变化，未载入其他身份的产物");
         await journalPut("results", result);
-        changed(); return result;
+        changed({ intents: [intentId], results: [id] }); return result;
     });
 }
 
@@ -322,6 +330,6 @@ export async function saveRemoteResult(jobId: string, contentId: string, signal?
         if (useStudioStore.getState().client !== client) throw new Error("连接已变化，未保存其他身份的产物");
         const result: LocalResult = { version: 1, id, identity, intentId: `remote:${job.id}`, jobId: job.id, metadata, blob, savedAt: Date.now() };
         await journalPut("results", result);
-        changed(); return result;
+        changed({ results: [id] }); return result;
     });
 }

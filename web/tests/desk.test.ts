@@ -6,12 +6,26 @@ import { blobHash } from "../src/services/api/aggregator/client";
 import { createZip, readZip } from "../src/lib/zip";
 import { callDeskWriter, writerEndpoint, writingRequest } from "../src/services/api/desk-writer";
 import { changeAppLocale } from "../src/i18n";
+import { s } from "../src/i18n/studio";
 import { studioMessages, studioResources } from "../src/i18n/studio-messages";
 import { localizedStudioExamples } from "../src/lib/studio-examples";
 import { deskPresetStyles } from "../src/lib/desk-presets";
 
 const plan = { title: "Title", format: "script" as const, body: "Full draft", coverText: "Cover", coverPrompt: "A green robot", images: [{ id: "image-1", caption: "Detail", prompt: "Robot detail" }], shots: [{ id: "shot-1", visual: "Wide", voice: "Hello", seconds: 5, prompt: "Wide robot shot" }] };
 const csvHeader = "idea_id,date,platform,views,likes,comments,shares,saves\n";
+
+test("CSV replacement counts interpolate in all interface languages without becoming translation options", async () => {
+    const key = "导入 {{count}} 条，替换 {{replace}} 条，口径未知 {{unknown}} 条";
+    try {
+        for (const language of ["zh-CN", "en-US", "ru-RU"] as const) {
+            await changeAppLocale(language);
+            const text = s(key, { count: 7, replace: 3, unknown: 2 });
+            for (const number of ["7", "3", "2"]) assert(text.includes(number), language + ": " + text);
+            assert(!text.includes("{{"));
+            assert(s(key, { count: 0, replace: 0, unknown: 0 }).includes("0"));
+        }
+    } finally { await changeAppLocale("zh-CN"); }
+});
 test("CSV accepts quoted values and preserves replacement identity without mutating content", () => {
     const idea = newDeskIdea("Автор", "ru-RU"), before = structuredClone(idea);
     const rows = readDeskCsv(csvHeader + `${idea.id},2026-12-01,"YouTube, channel",100,5,2,1,3`, [idea]);

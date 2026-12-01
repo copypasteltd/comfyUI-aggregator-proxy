@@ -3,9 +3,9 @@ import { nanoid } from "nanoid";
 import type { CanvasNodeData, Position } from "@/types/canvas";
 import type { JobRequest, TaskType } from "@/services/api/aggregator/types";
 
-type Draft = { id: string; position: Position; sourceIds: string[]; prompt: string; preferredModel?: string; media?: string; taskType?: TaskType; request?: JobRequest; exampleId?: string };
+export type ComposerDraft = { id: string; position: Position; sourceIds: string[]; prompt: string; preferredModel?: string; media?: string; taskType?: TaskType; request?: JobRequest; exampleId?: string };
 export const useStudioComposerStore = create<{
-    draft?: Draft;
+    draft?: ComposerDraft;
     open: (options: { position: Position; sources?: CanvasNodeData[]; prompt?: string; preferredModel?: string; media?: string; taskType?: TaskType; request?: JobRequest; exampleId?: string }) => void;
     close: () => void;
 }>(() => ({

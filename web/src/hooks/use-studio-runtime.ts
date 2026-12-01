@@ -1,3 +1,4 @@
+import { taskChangeAffects } from "@/services/studio-task-events";
 import { useEffect } from "react";
 import { localTasks, refreshIntent, subscribeStudioTasks } from "@/services/aggregator-engine";
 import { updateRequestBudget } from "@/services/aggregator-journal";
@@ -47,7 +48,7 @@ export function useStudioRuntime() {
                 }
             }
         };
-        const unsubscribe = subscribeStudioTasks(wake);
+        const unsubscribe = subscribeStudioTasks(change => { if (taskChangeAffects(change, "intents")) wake(); });
         document.addEventListener("visibilitychange", wake);
         window.addEventListener("online", wake);
         window.addEventListener("pageshow", wake);

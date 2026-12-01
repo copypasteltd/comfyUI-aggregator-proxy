@@ -1,8 +1,9 @@
+import { iterationStudioMessages } from "./studio-iteration-messages";
 import { legacyStudioMessages } from "./studio-legacy-messages";
 import { extraStudioMessages } from "./studio-extra-messages";
 // Canonical interface messages. User content and published API descriptions are never rewritten.
 export const studioMessages: Record<string, [string, string]> = {
-    ...legacyStudioMessages, ...extraStudioMessages,
+    ...legacyStudioMessages, ...extraStudioMessages, ...iterationStudioMessages,
     "灵感中心": ["Inspiration", "Идеи"], "内容": ["Content", "Контент"], "排期": ["Schedule", "План"], "复盘": ["Insights", "Аналитика"], "风格": ["Styles", "Стиль"],
     "让每个想法，都有下一步。": ["Give every idea a next step.", "Дайте каждой идее продолжение."],
     "记录、创作、安排，再从结果里找到新灵感。": ["Capture, create, schedule, and learn from what you publish.", "Сохраняйте идеи, создавайте, планируйте и учитесь на результатах."],

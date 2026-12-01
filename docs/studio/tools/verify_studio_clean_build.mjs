@@ -12,11 +12,11 @@ const label = new Date().toISOString().replaceAll(/[:.]/g, "-");
 const privateRoot = path.join(root, ".local/studio-isolated-builds", label);
 let cleanReceipt, cleanReceiptFile;
 if (process.argv[2]) {
-    if (process.argv[2] !== "--reuse-clean" || !process.argv[3]) throw new Error("Use --reuse-clean with an owned passing clean-install report");
+    if (!["--reuse-clean", "--reuse-install"].includes(process.argv[2]) || !process.argv[3]) throw new Error("Use --reuse-clean or --reuse-install with an owned clean-install stage receipt");
     cleanReceiptFile = path.resolve(root, process.argv[3]);
     if (!cleanReceiptFile.startsWith(path.join(root, "docs/research/studio-implementation") + path.sep)) throw new Error("Not an owned clean receipt");
     cleanReceipt = JSON.parse(await readFile(cleanReceiptFile, "utf8"));
-    if (!cleanReceipt.passed || cleanReceipt.install_scripts_disabled || cleanReceipt.force_or_peer_bypass || !cleanReceipt.stages.some((stage) => stage.name === "clean-install" && stage.exit_code === 0)) throw new Error("Receipt does not prove a full clean install");
+    if ((process.argv[2] === "--reuse-clean" && !cleanReceipt.passed) || cleanReceipt.install_scripts_disabled || cleanReceipt.force_or_peer_bypass || !cleanReceipt.stages.some((stage) => stage.name === "clean-install" && stage.exit_code === 0)) throw new Error("Receipt does not prove a full clean install");
 }
 const checkout = cleanReceipt ? path.resolve(root, cleanReceipt.private_logs, "repository") : path.join(privateRoot, "repository"), web = path.join(checkout, "web");
 if (!checkout.startsWith(path.join(root, ".local/studio-isolated-builds") + path.sep)) throw new Error("Not an owned isolated checkout");
@@ -48,7 +48,7 @@ try {
     report.source_before = await snapshot(canonicalWeb);
     if (cleanReceipt) {
         if (!(await lstat(checkout)).isDirectory() || (await lstat(checkout)).isSymbolicLink() || digest(await readFile(path.join(web, "package-lock.json"))) !== cleanReceipt.lock_sha256 || digest(await readFile(path.join(canonicalWeb, "package-lock.json"))) !== cleanReceipt.lock_sha256 || digest(await readFile(path.join(canonicalWeb, "package.json"))) !== cleanReceipt.package_sha256) throw new Error("Previously clean dependency lock/package changed");
-        report.clean_install_reused = { file: path.relative(root, cleanReceiptFile).replaceAll("\\", "/"), sha256: digest(await readFile(cleanReceiptFile)) };
+        report.clean_install_reused = { file: path.relative(root, cleanReceiptFile).replaceAll("\\", "/"), sha256: digest(await readFile(cleanReceiptFile)), install_stage_passed: true, referenced_full_pipeline_passed: cleanReceipt.passed };
         report.scope = "Final source units/type/build in an isolated tree using the exact unchanged dependency lock from the bound native empty-directory npm ci receipt; install not rerun, no canonical node_modules reuse or virtualization";
     }
     // Tailwind automatic source detection respects the repository ignore file.
@@ -62,19 +62,26 @@ try {
     }
     report.copied_source_files = new Set(files).size;
     if (await snapshot(web) !== report.source_before) throw new Error("Copied source differs from the original snapshot");
-    const npm = "D:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js";
+    const npm = process.env.STUDIO_NPM_CLI || process.env.npm_execpath || path.join(path.dirname(process.execPath), "node_modules/npm/bin/npm-cli.js");
     report.node = process.versions.node;
     report.npm = execFileSync(process.execPath, [npm, "--version"], { encoding: "utf8", windowsHide: true }).trim();
     report.package_sha256 = digest(await readFile(path.join(web, "package.json")));
     report.lock_sha256 = digest(await readFile(path.join(web, "package-lock.json")));
     if (!cleanReceipt) await run("clean-install", [npm, "ci", "--no-audit", "--no-fund", "--loglevel=error"]);
     const require = createRequire(path.join(web, "package.json"));
-    const units = await run("unit", ["scripts/test.mjs"]);
-    report.unit_tests = Number(units.match(/^# tests (\d+)$/m)?.[1]);
-    report.unit_failures = Number(units.match(/^# fail (\d+)$/m)?.[1]);
+    const outcomes = await Promise.allSettled([
+        run("unit", ["scripts/test.mjs"]),
+        run("messages", ["scripts/studio-messages-check.mjs"]),
+        run("typecheck", [require.resolve("typescript/bin/tsc"), "--noEmit", "--tsBuildInfoFile", path.join(privateRoot, "isolated.tsbuildinfo")]),
+        run("build", [path.join(path.dirname(require.resolve("vite/package.json")), "bin/vite.js"), "build"]),
+    ]);
+    if (outcomes[0].status === "fulfilled") {
+        report.unit_tests = Number(outcomes[0].value.match(/^# tests (\d+)$/m)?.[1]);
+        report.unit_failures = Number(outcomes[0].value.match(/^# fail (\d+)$/m)?.[1]);
+    }
+    const failures = outcomes.filter(value => value.status === "rejected");
+    if (failures.length) throw new Error(failures.map(value => value.reason.message).join("; "));
     if (!report.unit_tests || report.unit_failures !== 0) throw new Error("Unit summary is incomplete");
-    await run("typecheck", [require.resolve("typescript/bin/tsc"), "--noEmit", "--tsBuildInfoFile", path.join(privateRoot, "isolated.tsbuildinfo")]);
-    await run("build", [path.join(path.dirname(require.resolve("vite/package.json")), "bin/vite.js"), "build"]);
     const dist = path.join(web, "dist"), output = {};
     async function outputFiles(folder) { for (const entry of await readdir(folder, { withFileTypes: true })) { const file = path.join(folder, entry.name); if (entry.isDirectory()) await outputFiles(file); else output[path.relative(dist, file).replaceAll("\\", "/")] = digest(await readFile(file)); } }
     await outputFiles(dist); report.static_artifact_sha256 = output;

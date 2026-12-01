@@ -155,7 +155,7 @@ export class AggregatorClient {
         if (length !== null && Number(length) !== metadata.bytes) throw new Error("下载长度与产物记录不符");
         const reader = response.body.getReader();
         const hash = sha256.create();
-        const chunks: Uint8Array<ArrayBuffer>[] = [];
+        const chunks: BlobPart[] = [];
         let received = 0;
         onProgress?.(0, "download");
         try {
@@ -166,7 +166,9 @@ export class AggregatorClient {
                 received += value.byteLength;
                 if (received > metadata.bytes) throw new Error("下载文件超过产物声明长度");
                 hash.update(value);
-                chunks.push(new Uint8Array(value));
+                // Fetch stream chunks are owned, immutable input to Blob; retaining
+                // their views avoids one full-file copy before Blob construction.
+                chunks.push(value as Uint8Array<ArrayBuffer>);
                 onProgress?.(received, "download");
             }
             onProgress?.(received, "verify");

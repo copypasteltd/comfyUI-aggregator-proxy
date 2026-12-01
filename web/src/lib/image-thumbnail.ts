@@ -38,12 +38,12 @@ export async function createImageThumbnail(blob: Blob, maxEdge = CANVAS_IMAGE_PR
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
-    const context = canvas.getContext("2d");
-    if (!context) {
+    try {
+        const context = canvas.getContext("2d");
+        if (!context) return undefined;
+        context.drawImage(bitmap, 0, 0, width, height);
+    } finally {
         bitmap.close();
-        return undefined;
     }
-    context.drawImage(bitmap, 0, 0, width, height);
-    bitmap.close();
     return new Promise<Blob | undefined>((resolve) => canvas.toBlob((result) => resolve(result || undefined), "image/webp", 0.86));
 }

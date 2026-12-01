@@ -1,2 +1,2 @@
-export const STUDIO_VERSION = "159.1";
-export const STUDIO_RELEASE = `canvas-20261201.${STUDIO_VERSION}`;
+export const STUDIO_VERSION = "160.1";
+export const STUDIO_RELEASE = `canvas-20261202.${STUDIO_VERSION}`;

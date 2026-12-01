@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 160.1 · 可恢复创作与资源优化 / Recoverable creation and resource improvements
+
+按20261201规划完成22项工作包：未失焦/跨页文字草稿、生成表单恢复、文字AI分动作合同与完整审核、画布快照更新/单素材版本、原件引用管理、备份及CSV预览、日增量/累计/未知指标口径、后台ZIP与进度、共享派生预览、紧凑撤销、定向任务通知、列表分页、汇总托盘、焦点恢复、三语与首页引导、按需加载和原生验证入口。修复CSV替换数量与翻译组件选项同名导致数字消失。保留原媒体API、不可变请求、原件及日志v5；没有新增后端或物理回收。343项单元、原生浏览器/性能、公网静态文件、截图与MP4/GIF的准确结果及限制见[文档46](docs/studio/46-20261201迭代实现与交付.md)。真实文字供应商、实际手机及原API容量仍单独验收。
+
+Implement the 22 numbered iteration packages: recoverable field/generation drafts, action-specific writing contracts and complete review, explicit canvas snapshot updates and asset versions, captured-original references, verified backup/CSV previews, explicit metric basis, Worker ZIP/progress, shared previews, compact undo, targeted task notifications, paginated lists, transfer summary, focus return, three languages/onboarding, lazy loading and portable native checks. Fix missing CSV replacement counts caused by a translation-option name collision. Preserve existing API behavior, immutable requests, originals and journal v5, without a new backend or physical cleanup. See [document46](docs/studio/46-20261201迭代实现与交付.md) for actual 343-unit/browser/performance/public-static evidence, screenshots, MP4/GIF and limits. Real writing providers, physical devices and original API fleet capacity remain separate acceptance.
+
 ## 20261201 · 迭代规划（仅文档） / Iteration plan (documentation only)
 
 整理159.1已交付基线、22个优化工作包和3个独立验证专项，明确优先级、依据、依赖、验收、批次及16条开发约束；条件扩展与原API协同单列。规划不触发产品开发/构建/部署，产品仍159.1。见[20261201迭代文档](docs/studio/20261201迭代文档.md)。

@@ -260,3 +260,16 @@ html.dark [data-c="lime"] { --cv: #171914; --ink: #f2f1ec; --ink2: #b9bdb2; --in
     .studio-header .studio-navigation a span { font-size: 10px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
     .studio-header .studio-navigation a { padding-inline: 3px; }
 }
+
+.studio-transfer-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 10%, transparent); }
+.studio-transfer-summary > span { flex: 1; font-size: 12px; overflow-wrap: anywhere; }
+.studio-transfer-list { overflow: auto; max-height: 32dvh; overscroll-behavior: contain; }
+.studio-transfer-tray:focus-within { outline: 1px solid var(--ink2); outline-offset: 3px; }
+.studio-restore-draft { position: absolute; z-index: 40; bottom: 90px; right: 24px; max-width: calc(100% - 48px); white-space: normal; }
+@media (max-width: 767px) {
+    .studio-transfer-tray { width: min(380px, calc(100vw - 32px)); bottom: calc(86px + env(safe-area-inset-bottom)); }
+    .studio-transfer-summary .ant-btn { min-height: 44px; }
+    .studio-transfer-list { max-height: 28dvh; }
+    [data-c="lime"] .ant-drawer-content-wrapper { max-height: var(--studio-viewport-height, 100dvh); }
+    .studio-restore-draft { bottom: calc(100px + env(safe-area-inset-bottom)); right: 16px; }
+}

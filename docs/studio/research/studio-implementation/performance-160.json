@@ -1,0 +1,2390 @@
+{
+  "passed": true,
+  "baseline_ref": "20b2069311a41414d62f4193c3df47697f615488",
+  "node": "22.14.0",
+  "scope": "Owned synthetic 64 MiB transfers/ZIP and 1,000 local editorial records, native Node and Chromium. Measurements are individual samples, not product caps, fleet capacity or absolute peaks.",
+  "sources": {
+    "before:client": "8945f55df71bcb93e6850f77de2a111da914514ff59a31f10475d10e425f792e",
+    "before:zip": "8ed892dc82adc60d37bd82dd86a71b59e9ac9dea08ffe6aceb600bfd61156595",
+    "before:store": "1418b2ba07414069cdebc499c4274274d256ca666f5f20edc093ecabe7f3e46b",
+    "after:client": "f62ff54ade18d85ee322d789b9e8699f9926583b61d08130df0daea620c1c5ca",
+    "after:zip": "b48b68570b3e9e81472dffd3e777e5fefc24fd79ce8df562452cddc657f8e921",
+    "after:store": "969ee6625c134620369e124d0c5a4630eec02fa0a91240191ae4d21304a9bcc0"
+  },
+  "downloads": {
+    "before": {
+      "bytes": 67108864,
+      "sha256": "da70b06992c3535c4d9c94f86420611332c5d5b1502095bc3627456ed14c2aee",
+      "milliseconds": 594.0274999999999,
+      "memory_baseline": {
+        "rss": 105758720,
+        "heapTotal": 43700224,
+        "heapUsed": 9051760,
+        "external": 37175379,
+        "arrayBuffers": 31523470
+      },
+      "memory_after_verified_blob": {
+        "rss": 208519168,
+        "heapTotal": 44388352,
+        "heapUsed": 9447872,
+        "external": 70729915,
+        "arrayBuffers": 134283982
+      },
+      "sampled_memory_maximum": {
+        "rss": 162877440,
+        "heapTotal": 43962368,
+        "heapUsed": 11973200,
+        "external": 92750011,
+        "arrayBuffers": 89195214
+      },
+      "process": "22.14.0",
+      "observation": "Node process snapshots at stream progress callbacks and after verified Blob construction; not an absolute native peak or browser memory measurement. Extra hash verification allocation is excluded."
+    },
+    "after": {
+      "bytes": 67108864,
+      "sha256": "da70b06992c3535c4d9c94f86420611332c5d5b1502095bc3627456ed14c2aee",
+      "milliseconds": 574.0943,
+      "memory_baseline": {
+        "rss": 107819008,
+        "heapTotal": 43962368,
+        "heapUsed": 9051728,
+        "external": 37175379,
+        "arrayBuffers": 31523470
+      },
+      "memory_after_verified_blob": {
+        "rss": 211185664,
+        "heapTotal": 44126208,
+        "heapUsed": 9457176,
+        "external": 70729915,
+        "arrayBuffers": 134283982
+      },
+      "sampled_memory_maximum": {
+        "rss": 143486976,
+        "heapTotal": 43962368,
+        "heapUsed": 13371808,
+        "external": 70729915,
+        "arrayBuffers": 67175118
+      },
+      "process": "22.14.0",
+      "observation": "Node process snapshots at stream progress callbacks and after verified Blob construction; not an absolute native peak or browser memory measurement. Extra hash verification allocation is excluded."
+    }
+  },
+  "stores": {
+    "before": {
+      "records": 1000,
+      "saved_edits": 20,
+      "write_transaction_and_history_ms": [
+        42.19999980926514,
+        50.5,
+        49.39999985694885,
+        30.700000047683716,
+        31.40000009536743,
+        37.90000009536743,
+        63.799999952316284,
+        40.200000047683716,
+        26.700000047683716,
+        23.700000047683716,
+        43.90000009536743,
+        69.59999990463257,
+        56.700000047683716,
+        52.10000014305115,
+        66.5,
+        45.5,
+        55,
+        45,
+        26.200000047683716,
+        28.5
+      ],
+      "sampled_js_heap": [
+        20788425,
+        29681921,
+        29681921,
+        47304669,
+        47304669,
+        66550445,
+        73701021,
+        73701021,
+        90862189,
+        90862189,
+        109713565,
+        116864825,
+        126878041,
+        136001469,
+        143207217,
+        143207217,
+        162444841,
+        162444841,
+        179564325,
+        179564325
+      ],
+      "validation_ms": 1.2000000476837158,
+      "serialized_document_bytes": 4373167,
+      "json_serialization_ms": 8.200000047683716,
+      "undo_ms": 57.5,
+      "saved_revision": 22,
+      "list": {
+        "initial_dom_cards": 1000,
+        "opening_ms": 1908.4742999999999,
+        "feed_dom_cards": 1000,
+        "matching_records": 1
+      }
+    },
+    "after": {
+      "records": 1000,
+      "saved_edits": 20,
+      "write_transaction_and_history_ms": [
+        52.700000047683716,
+        49.299999952316284,
+        35.60000014305115,
+        21.899999856948853,
+        49.90000009536743,
+        28.90000009536743,
+        32.59999990463257,
+        29.300000190734863,
+        30.199999809265137,
+        24.700000047683716,
+        27.600000143051147,
+        25.200000047683716,
+        49.09999990463257,
+        38.5,
+        40,
+        24.799999952316284,
+        55.5,
+        23,
+        22.59999990463257,
+        61.5
+      ],
+      "sampled_js_heap": [
+        17150516,
+        17150516,
+        26181024,
+        26181024,
+        35819068,
+        35819068,
+        45603088,
+        45603088,
+        58166340,
+        58166340,
+        60685140,
+        60685140,
+        73184328,
+        73184328,
+        79756300,
+        79756300,
+        15234932,
+        15234932,
+        15234932,
+        33996480
+      ],
+      "validation_ms": 1.3999998569488525,
+      "serialized_document_bytes": 4373167,
+      "json_serialization_ms": 9.700000047683716,
+      "undo_ms": 69.89999985694885,
+      "saved_revision": 22,
+      "list": {
+        "initial_dom_cards": 1000,
+        "opening_ms": 1232.9748,
+        "feed_dom_cards": 12,
+        "last_page_records": 4,
+        "matching_records": 1
+      }
+    }
+  },
+  "zip": {
+    "before": {
+      "input_bytes": 67108864,
+      "archive_bytes": 67108986,
+      "original_sha256": "da70b06992c3535c4d9c94f86420611332c5d5b1502095bc3627456ed14c2aee",
+      "milliseconds": 230.20000004768372,
+      "animation_frames_during_pack": 9,
+      "largest_observed_frame_gap_ms": 165.39999999999998,
+      "background_worker": false
+    },
+    "after": {
+      "input_bytes": 67108864,
+      "archive_bytes": 67108986,
+      "original_sha256": "da70b06992c3535c4d9c94f86420611332c5d5b1502095bc3627456ed14c2aee",
+      "milliseconds": 233.29999995231628,
+      "animation_frames_during_pack": 33,
+      "largest_observed_frame_gap_ms": 8.200000000000045,
+      "background_worker": true
+    }
+  },
+  "routes": {
+    "before": [
+      {
+        "route": "desk",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 50.200000047683716
+          },
+          {
+            "path": "/studio/assets/index-DGY6qwTS.js",
+            "initiator": "script",
+            "transfer_bytes": 238366,
+            "encoded_bytes": 238066,
+            "decoded_bytes": 238066,
+            "milliseconds": 78.10000014305115
+          },
+          {
+            "path": "/studio/assets/studio-documents-CYb3k3Jt.js",
+            "initiator": "other",
+            "transfer_bytes": 1066912,
+            "encoded_bytes": 1066612,
+            "decoded_bytes": 1066612,
+            "milliseconds": 168.19999980926514
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 81.5
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 82
+          },
+          {
+            "path": "/studio/assets/studio-documents-XFBMZnY7.css",
+            "initiator": "link",
+            "transfer_bytes": 150424,
+            "encoded_bytes": 150124,
+            "decoded_bytes": 150124,
+            "milliseconds": 134.40000009536743
+          },
+          {
+            "path": "/studio/assets/index-B2syYMhV.js",
+            "initiator": "script",
+            "transfer_bytes": 192099,
+            "encoded_bytes": 191799,
+            "decoded_bytes": 191799,
+            "milliseconds": 78.20000004768372
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-xKFtapDg.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 93.70000004768372
+          },
+          {
+            "path": "/studio/assets/infinite-canvas-Ci_n0LdO.js",
+            "initiator": "script",
+            "transfer_bytes": 28457,
+            "encoded_bytes": 28157,
+            "decoded_bytes": 28157,
+            "milliseconds": 93.90000009536743
+          },
+          {
+            "path": "/studio/assets/copy-D8OxOwhl.js",
+            "initiator": "script",
+            "transfer_bytes": 1154,
+            "encoded_bytes": 854,
+            "decoded_bytes": 854,
+            "milliseconds": 93.59999990463257
+          },
+          {
+            "path": "/studio/assets/index-CdXysnCd.js",
+            "initiator": "script",
+            "transfer_bytes": 49684,
+            "encoded_bytes": 49384,
+            "decoded_bytes": 49384,
+            "milliseconds": 80.40000009536743
+          },
+          {
+            "path": "/studio/assets/canvas-theme-BzbkVGcp.js",
+            "initiator": "script",
+            "transfer_bytes": 841,
+            "encoded_bytes": 541,
+            "decoded_bytes": 541,
+            "milliseconds": 93.60000014305115
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-DdGBbcNT.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 226.20000004768372
+          },
+          {
+            "path": "/studio/assets/localforage-storage-D7t4xPvc.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 226.30000019073486
+          },
+          {
+            "path": "/studio/assets/zip-vQtl9jF_.js",
+            "initiator": "script",
+            "transfer_bytes": 13080,
+            "encoded_bytes": 12780,
+            "decoded_bytes": 12780,
+            "milliseconds": 226.79999995231628
+          },
+          {
+            "path": "/studio/assets/Drawer-CqZCerkb.js",
+            "initiator": "script",
+            "transfer_bytes": 14587,
+            "encoded_bytes": 14287,
+            "decoded_bytes": 14287,
+            "milliseconds": 226.90000009536743
+          },
+          {
+            "path": "/studio/assets/index-CKRBbgCa.js",
+            "initiator": "script",
+            "transfer_bytes": 8702,
+            "encoded_bytes": 8402,
+            "decoded_bytes": 8402,
+            "milliseconds": 241.69999980926514
+          },
+          {
+            "path": "/studio/assets/settings-2-C_5r4iL_.js",
+            "initiator": "script",
+            "transfer_bytes": 564,
+            "encoded_bytes": 264,
+            "decoded_bytes": 264,
+            "milliseconds": 243.5
+          },
+          {
+            "path": "/studio/assets/square-woBDy-KU.js",
+            "initiator": "script",
+            "transfer_bytes": 459,
+            "encoded_bytes": 159,
+            "decoded_bytes": 159,
+            "milliseconds": 243.5
+          },
+          {
+            "path": "/studio/assets/index-dfDZ1-40.js",
+            "initiator": "script",
+            "transfer_bytes": 7698,
+            "encoded_bytes": 7398,
+            "decoded_bytes": 7398,
+            "milliseconds": 243.5
+          },
+          {
+            "path": "/studio/assets/index-C3GHkgBw.js",
+            "initiator": "script",
+            "transfer_bytes": 9606,
+            "encoded_bytes": 9306,
+            "decoded_bytes": 9306,
+            "milliseconds": 243.59999990463257
+          },
+          {
+            "path": "/studio/assets/useForm-B7nQnsdy.js",
+            "initiator": "script",
+            "transfer_bytes": 5184,
+            "encoded_bytes": 4884,
+            "decoded_bytes": 4884,
+            "milliseconds": 245.09999990463257
+          },
+          {
+            "path": "/studio/assets/index-Cm_lfwe3.js",
+            "initiator": "script",
+            "transfer_bytes": 14896,
+            "encoded_bytes": 14596,
+            "decoded_bytes": 14596,
+            "milliseconds": 253.19999980926514
+          },
+          {
+            "path": "/studio/assets/index-bWYF5vzQ.js",
+            "initiator": "script",
+            "transfer_bytes": 1569,
+            "encoded_bytes": 1269,
+            "decoded_bytes": 1269,
+            "milliseconds": 252.90000009536743
+          },
+          {
+            "path": "/studio/assets/file-storage-DPd-MuK4.js",
+            "initiator": "script",
+            "transfer_bytes": 2118,
+            "encoded_bytes": 1818,
+            "decoded_bytes": 1818,
+            "milliseconds": 252.89999985694885
+          },
+          {
+            "path": "/studio/assets/image-storage-BcF2DQjv.js",
+            "initiator": "script",
+            "transfer_bytes": 7357,
+            "encoded_bytes": 7057,
+            "decoded_bytes": 7057,
+            "milliseconds": 253
+          },
+          {
+            "path": "/studio/assets/composer-BLspEk77.js",
+            "initiator": "script",
+            "transfer_bytes": 3270,
+            "encoded_bytes": 2970,
+            "decoded_bytes": 2970,
+            "milliseconds": 252.70000004768372
+          },
+          {
+            "path": "/studio/assets/plus-CBQlrUzs.js",
+            "initiator": "script",
+            "transfer_bytes": 465,
+            "encoded_bytes": 165,
+            "decoded_bytes": 165,
+            "milliseconds": 258.5
+          },
+          {
+            "path": "/studio/assets/arrow-up-right-DpMBG4P-.js",
+            "initiator": "script",
+            "transfer_bytes": 479,
+            "encoded_bytes": 179,
+            "decoded_bytes": 179,
+            "milliseconds": 264.59999990463257
+          },
+          {
+            "path": "/studio/assets/index-C5VMvEIj.js",
+            "initiator": "script",
+            "transfer_bytes": 3617,
+            "encoded_bytes": 3317,
+            "decoded_bytes": 3317,
+            "milliseconds": 259.7000000476837
+          },
+          {
+            "path": "/studio/assets/download-XMVVG5Om.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 260
+          },
+          {
+            "path": "/studio/assets/index-Ds41vAkD.js",
+            "initiator": "script",
+            "transfer_bytes": 4769,
+            "encoded_bytes": 4469,
+            "decoded_bytes": 4469,
+            "milliseconds": 260
+          },
+          {
+            "path": "/studio/assets/upload-BEf3ZG4w.js",
+            "initiator": "script",
+            "transfer_bytes": 537,
+            "encoded_bytes": 237,
+            "decoded_bytes": 237,
+            "milliseconds": 259.7000000476837
+          },
+          {
+            "path": "/studio/assets/arrow-up-B4bHWGQC.js",
+            "initiator": "script",
+            "transfer_bytes": 474,
+            "encoded_bytes": 174,
+            "decoded_bytes": 174,
+            "milliseconds": 265.7000000476837
+          },
+          {
+            "path": "/studio/assets/search-_c0OL7Bo.js",
+            "initiator": "script",
+            "transfer_bytes": 486,
+            "encoded_bytes": 186,
+            "decoded_bytes": 186,
+            "milliseconds": 268.09999990463257
+          },
+          {
+            "path": "/studio/assets/star-IbIETyDz.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 265.5
+          },
+          {
+            "path": "/studio/assets/index-ZiT2I84I.css",
+            "initiator": "link",
+            "transfer_bytes": 10224,
+            "encoded_bytes": 9924,
+            "decoded_bytes": 9924,
+            "milliseconds": 220.5
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 209.20000004768372
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 203.60000014305115
+          }
+        ],
+        "dom_content_loaded_ms": 257.89999985694885,
+        "load_ms": 258.2999999523163
+      },
+      {
+        "route": "canvas",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 26.5
+          },
+          {
+            "path": "/studio/assets/index-DGY6qwTS.js",
+            "initiator": "script",
+            "transfer_bytes": 238366,
+            "encoded_bytes": 238066,
+            "decoded_bytes": 238066,
+            "milliseconds": 63.69999980926514
+          },
+          {
+            "path": "/studio/assets/studio-documents-CYb3k3Jt.js",
+            "initiator": "other",
+            "transfer_bytes": 1066912,
+            "encoded_bytes": 1066612,
+            "decoded_bytes": 1066612,
+            "milliseconds": 176.09999990463257
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 69.40000009536743
+          },
+          {
+            "path": "/studio/assets/studio-documents-XFBMZnY7.css",
+            "initiator": "link",
+            "transfer_bytes": 150424,
+            "encoded_bytes": 150124,
+            "decoded_bytes": 150124,
+            "milliseconds": 138.40000009536743
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 69.70000004768372
+          },
+          {
+            "path": "/studio/assets/index-Bey6XqNW.js",
+            "initiator": "script",
+            "transfer_bytes": 13225,
+            "encoded_bytes": 12925,
+            "decoded_bytes": 12925,
+            "milliseconds": 65.79999995231628
+          },
+          {
+            "path": "/studio/assets/image-storage-BcF2DQjv.js",
+            "initiator": "script",
+            "transfer_bytes": 7357,
+            "encoded_bytes": 7057,
+            "decoded_bytes": 7057,
+            "milliseconds": 102.79999995231628
+          },
+          {
+            "path": "/studio/assets/zip-vQtl9jF_.js",
+            "initiator": "script",
+            "transfer_bytes": 13080,
+            "encoded_bytes": 12780,
+            "decoded_bytes": 12780,
+            "milliseconds": 99.40000009536743
+          },
+          {
+            "path": "/studio/assets/file-storage-DPd-MuK4.js",
+            "initiator": "script",
+            "transfer_bytes": 2118,
+            "encoded_bytes": 1818,
+            "decoded_bytes": 1818,
+            "milliseconds": 102.30000019073486
+          },
+          {
+            "path": "/studio/assets/localforage-storage-D7t4xPvc.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 102.20000004768372
+          },
+          {
+            "path": "/studio/assets/use-asset-store-VPYln_ue.js",
+            "initiator": "script",
+            "transfer_bytes": 2166,
+            "encoded_bytes": 1866,
+            "decoded_bytes": 1866,
+            "milliseconds": 102.39999985694885
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-DdGBbcNT.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 160.5
+          },
+          {
+            "path": "/studio/assets/index-bWYF5vzQ.js",
+            "initiator": "script",
+            "transfer_bytes": 1569,
+            "encoded_bytes": 1269,
+            "decoded_bytes": 1269,
+            "milliseconds": 160.70000004768372
+          },
+          {
+            "path": "/studio/assets/canvas-export-Co4inGCQ.js",
+            "initiator": "script",
+            "transfer_bytes": 2628,
+            "encoded_bytes": 2328,
+            "decoded_bytes": 2328,
+            "milliseconds": 160.69999980926514
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-xKFtapDg.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 160.70000004768372
+          },
+          {
+            "path": "/studio/assets/agent-url-bootstrap-DcZRvpiD.js",
+            "initiator": "script",
+            "transfer_bytes": 372,
+            "encoded_bytes": 72,
+            "decoded_bytes": 72,
+            "milliseconds": 161.30000019073486
+          },
+          {
+            "path": "/studio/assets/index-CdXysnCd.js",
+            "initiator": "script",
+            "transfer_bytes": 49684,
+            "encoded_bytes": 49384,
+            "decoded_bytes": 49384,
+            "milliseconds": 162.60000014305115
+          },
+          {
+            "path": "/studio/assets/check-DXskwDFA.js",
+            "initiator": "script",
+            "transfer_bytes": 705,
+            "encoded_bytes": 405,
+            "decoded_bytes": 405,
+            "milliseconds": 193.20000004768372
+          },
+          {
+            "path": "/studio/assets/x-BIM6Bito.js",
+            "initiator": "script",
+            "transfer_bytes": 466,
+            "encoded_bytes": 166,
+            "decoded_bytes": 166,
+            "milliseconds": 193
+          },
+          {
+            "path": "/studio/assets/star-IbIETyDz.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 197
+          },
+          {
+            "path": "/studio/assets/download-XMVVG5Om.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 197.20000004768372
+          },
+          {
+            "path": "/studio/assets/pencil-Cbh9c9Gk.js",
+            "initiator": "script",
+            "transfer_bytes": 583,
+            "encoded_bytes": 283,
+            "decoded_bytes": 283,
+            "milliseconds": 197.09999990463257
+          },
+          {
+            "path": "/studio/assets/trash-2-BVYp5VF2.js",
+            "initiator": "script",
+            "transfer_bytes": 635,
+            "encoded_bytes": 335,
+            "decoded_bytes": 335,
+            "milliseconds": 197.19999980926514
+          },
+          {
+            "path": "/studio/assets/studio-library-79LieBCf.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 202.19999980926514
+          },
+          {
+            "path": "/studio/assets/plus-CBQlrUzs.js",
+            "initiator": "script",
+            "transfer_bytes": 465,
+            "encoded_bytes": 165,
+            "decoded_bytes": 165,
+            "milliseconds": 202.20000004768372
+          },
+          {
+            "path": "/studio/assets/Pagination-AQvzplkq.js",
+            "initiator": "script",
+            "transfer_bytes": 24483,
+            "encoded_bytes": 24183,
+            "decoded_bytes": 24183,
+            "milliseconds": 204.40000009536743
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-zJPXQ0-d.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 204.20000004768372
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 139.60000014305115
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 148.20000004768372
+          }
+        ],
+        "dom_content_loaded_ms": 267.39999985694885,
+        "load_ms": 267.7000000476837
+      },
+      {
+        "route": "models",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 57.200000047683716
+          },
+          {
+            "path": "/studio/assets/index-DGY6qwTS.js",
+            "initiator": "script",
+            "transfer_bytes": 238366,
+            "encoded_bytes": 238066,
+            "decoded_bytes": 238066,
+            "milliseconds": 99.59999990463257
+          },
+          {
+            "path": "/studio/assets/studio-documents-XFBMZnY7.css",
+            "initiator": "link",
+            "transfer_bytes": 150424,
+            "encoded_bytes": 150124,
+            "decoded_bytes": 150124,
+            "milliseconds": 188.09999990463257
+          },
+          {
+            "path": "/studio/assets/studio-documents-CYb3k3Jt.js",
+            "initiator": "other",
+            "transfer_bytes": 1066912,
+            "encoded_bytes": 1066612,
+            "decoded_bytes": 1066612,
+            "milliseconds": 191.29999995231628
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 102.5
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 102.40000009536743
+          },
+          {
+            "path": "/studio/assets/models-BGyuY3D_.js",
+            "initiator": "script",
+            "transfer_bytes": 10770,
+            "encoded_bytes": 10470,
+            "decoded_bytes": 10470,
+            "milliseconds": 61.5
+          },
+          {
+            "path": "/studio/assets/composer-BLspEk77.js",
+            "initiator": "script",
+            "transfer_bytes": 3270,
+            "encoded_bytes": 2970,
+            "decoded_bytes": 2970,
+            "milliseconds": 61.200000047683716
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-DdGBbcNT.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 63.59999990463257
+          },
+          {
+            "path": "/studio/assets/localforage-storage-D7t4xPvc.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 63.700000047683716
+          },
+          {
+            "path": "/studio/assets/studio-library-79LieBCf.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 63.700000047683716
+          },
+          {
+            "path": "/studio/assets/arrow-up-right-DpMBG4P-.js",
+            "initiator": "script",
+            "transfer_bytes": 479,
+            "encoded_bytes": 179,
+            "decoded_bytes": 179,
+            "milliseconds": 63.700000047683716
+          },
+          {
+            "path": "/studio/assets/index-CdXysnCd.js",
+            "initiator": "script",
+            "transfer_bytes": 49684,
+            "encoded_bytes": 49384,
+            "decoded_bytes": 49384,
+            "milliseconds": 127.70000004768372
+          },
+          {
+            "path": "/studio/assets/index-dfDZ1-40.js",
+            "initiator": "script",
+            "transfer_bytes": 7698,
+            "encoded_bytes": 7398,
+            "decoded_bytes": 7398,
+            "milliseconds": 130.29999995231628
+          },
+          {
+            "path": "/studio/assets/refresh-cw-Ccwh4lKf.js",
+            "initiator": "script",
+            "transfer_bytes": 633,
+            "encoded_bytes": 333,
+            "decoded_bytes": 333,
+            "milliseconds": 129.5
+          },
+          {
+            "path": "/studio/assets/box-8qVkyHJC.js",
+            "initiator": "script",
+            "transfer_bytes": 617,
+            "encoded_bytes": 317,
+            "decoded_bytes": 317,
+            "milliseconds": 129.69999980926514
+          },
+          {
+            "path": "/studio/assets/music-2-QcwP1W6Q.js",
+            "initiator": "script",
+            "transfer_bytes": 482,
+            "encoded_bytes": 182,
+            "decoded_bytes": 182,
+            "milliseconds": 129.89999985694885
+          },
+          {
+            "path": "/studio/assets/video-DvELDzBY.js",
+            "initiator": "script",
+            "transfer_bytes": 560,
+            "encoded_bytes": 260,
+            "decoded_bytes": 260,
+            "milliseconds": 208
+          },
+          {
+            "path": "/studio/assets/image-C1vo1zFl.js",
+            "initiator": "script",
+            "transfer_bytes": 581,
+            "encoded_bytes": 281,
+            "decoded_bytes": 281,
+            "milliseconds": 208.20000004768372
+          },
+          {
+            "path": "/studio/assets/star-IbIETyDz.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 208
+          },
+          {
+            "path": "/studio/assets/Pagination-AQvzplkq.js",
+            "initiator": "script",
+            "transfer_bytes": 24483,
+            "encoded_bytes": 24183,
+            "decoded_bytes": 24183,
+            "milliseconds": 208.29999995231628
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-zJPXQ0-d.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 208.10000014305115
+          },
+          {
+            "path": "/studio/assets/Drawer-CqZCerkb.js",
+            "initiator": "script",
+            "transfer_bytes": 14587,
+            "encoded_bytes": 14287,
+            "decoded_bytes": 14287,
+            "milliseconds": 208.19999980926514
+          },
+          {
+            "path": "/studio/assets/index-CKRBbgCa.js",
+            "initiator": "script",
+            "transfer_bytes": 8702,
+            "encoded_bytes": 8402,
+            "decoded_bytes": 8402,
+            "milliseconds": 218.39999985694885
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 120.20000004768372
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 155.20000004768372
+          }
+        ],
+        "dom_content_loaded_ms": 288,
+        "load_ms": 288.5
+      },
+      {
+        "route": "assets",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 40.200000047683716
+          },
+          {
+            "path": "/studio/assets/index-DGY6qwTS.js",
+            "initiator": "script",
+            "transfer_bytes": 238366,
+            "encoded_bytes": 238066,
+            "decoded_bytes": 238066,
+            "milliseconds": 80.89999985694885
+          },
+          {
+            "path": "/studio/assets/studio-documents-CYb3k3Jt.js",
+            "initiator": "other",
+            "transfer_bytes": 1066912,
+            "encoded_bytes": 1066612,
+            "decoded_bytes": 1066612,
+            "milliseconds": 154
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 84.60000014305115
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 84.90000009536743
+          },
+          {
+            "path": "/studio/assets/studio-documents-XFBMZnY7.css",
+            "initiator": "link",
+            "transfer_bytes": 150424,
+            "encoded_bytes": 150124,
+            "decoded_bytes": 150124,
+            "milliseconds": 148.20000004768372
+          },
+          {
+            "path": "/studio/assets/assets-COvRpy7z.js",
+            "initiator": "script",
+            "transfer_bytes": 11935,
+            "encoded_bytes": 11635,
+            "decoded_bytes": 11635,
+            "milliseconds": 100.5
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-xKFtapDg.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 90.20000004768372
+          },
+          {
+            "path": "/studio/assets/image-storage-BcF2DQjv.js",
+            "initiator": "script",
+            "transfer_bytes": 7357,
+            "encoded_bytes": 7057,
+            "decoded_bytes": 7057,
+            "milliseconds": 91.10000014305115
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-DdGBbcNT.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 99.89999985694885
+          },
+          {
+            "path": "/studio/assets/localforage-storage-D7t4xPvc.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 99.79999995231628
+          },
+          {
+            "path": "/studio/assets/use-asset-store-VPYln_ue.js",
+            "initiator": "script",
+            "transfer_bytes": 2166,
+            "encoded_bytes": 1866,
+            "decoded_bytes": 1866,
+            "milliseconds": 99.79999995231628
+          },
+          {
+            "path": "/studio/assets/file-storage-DPd-MuK4.js",
+            "initiator": "script",
+            "transfer_bytes": 2118,
+            "encoded_bytes": 1818,
+            "decoded_bytes": 1818,
+            "milliseconds": 142.09999990463257
+          },
+          {
+            "path": "/studio/assets/studio-model3d-preview-Dh4EP-23.js",
+            "initiator": "script",
+            "transfer_bytes": 6234,
+            "encoded_bytes": 5934,
+            "decoded_bytes": 5934,
+            "milliseconds": 205.5
+          },
+          {
+            "path": "/studio/assets/index-bWYF5vzQ.js",
+            "initiator": "script",
+            "transfer_bytes": 1569,
+            "encoded_bytes": 1269,
+            "decoded_bytes": 1269,
+            "milliseconds": 149.40000009536743
+          },
+          {
+            "path": "/studio/assets/box-8qVkyHJC.js",
+            "initiator": "script",
+            "transfer_bytes": 617,
+            "encoded_bytes": 317,
+            "decoded_bytes": 317,
+            "milliseconds": 149.60000014305115
+          },
+          {
+            "path": "/studio/assets/index-Bfzad86q.js",
+            "initiator": "script",
+            "transfer_bytes": 7796,
+            "encoded_bytes": 7496,
+            "decoded_bytes": 7496,
+            "milliseconds": 204.70000004768372
+          },
+          {
+            "path": "/studio/assets/download-XMVVG5Om.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 207.59999990463257
+          },
+          {
+            "path": "/studio/assets/zip-vQtl9jF_.js",
+            "initiator": "script",
+            "transfer_bytes": 13080,
+            "encoded_bytes": 12780,
+            "decoded_bytes": 12780,
+            "milliseconds": 212.29999995231628
+          },
+          {
+            "path": "/studio/assets/studio-library-79LieBCf.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 237.59999990463257
+          },
+          {
+            "path": "/studio/assets/index-CdXysnCd.js",
+            "initiator": "script",
+            "transfer_bytes": 49684,
+            "encoded_bytes": 49384,
+            "decoded_bytes": 49384,
+            "milliseconds": 237.70000004768372
+          },
+          {
+            "path": "/studio/assets/refresh-cw-Ccwh4lKf.js",
+            "initiator": "script",
+            "transfer_bytes": 633,
+            "encoded_bytes": 333,
+            "decoded_bytes": 333,
+            "milliseconds": 240.59999990463257
+          },
+          {
+            "path": "/studio/assets/index-dfDZ1-40.js",
+            "initiator": "script",
+            "transfer_bytes": 7698,
+            "encoded_bytes": 7398,
+            "decoded_bytes": 7398,
+            "milliseconds": 241
+          },
+          {
+            "path": "/studio/assets/index-CKRBbgCa.js",
+            "initiator": "script",
+            "transfer_bytes": 8702,
+            "encoded_bytes": 8402,
+            "decoded_bytes": 8402,
+            "milliseconds": 241.29999995231628
+          },
+          {
+            "path": "/studio/assets/index-C5VMvEIj.js",
+            "initiator": "script",
+            "transfer_bytes": 3617,
+            "encoded_bytes": 3317,
+            "decoded_bytes": 3317,
+            "milliseconds": 240.90000009536743
+          },
+          {
+            "path": "/studio/assets/index-Ds41vAkD.js",
+            "initiator": "script",
+            "transfer_bytes": 4769,
+            "encoded_bytes": 4469,
+            "decoded_bytes": 4469,
+            "milliseconds": 247.10000014305115
+          },
+          {
+            "path": "/studio/assets/index-Cm_lfwe3.js",
+            "initiator": "script",
+            "transfer_bytes": 14896,
+            "encoded_bytes": 14596,
+            "decoded_bytes": 14596,
+            "milliseconds": 247.29999995231628
+          },
+          {
+            "path": "/studio/assets/pencil-Cbh9c9Gk.js",
+            "initiator": "script",
+            "transfer_bytes": 583,
+            "encoded_bytes": 283,
+            "decoded_bytes": 283,
+            "milliseconds": 251
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-zJPXQ0-d.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 251.09999990463257
+          },
+          {
+            "path": "/studio/assets/trash-2-BVYp5VF2.js",
+            "initiator": "script",
+            "transfer_bytes": 635,
+            "encoded_bytes": 335,
+            "decoded_bytes": 335,
+            "milliseconds": 251
+          },
+          {
+            "path": "/studio/assets/Pagination-AQvzplkq.js",
+            "initiator": "script",
+            "transfer_bytes": 24483,
+            "encoded_bytes": 24183,
+            "decoded_bytes": 24183,
+            "milliseconds": 251.40000009536743
+          },
+          {
+            "path": "/studio/assets/video-DvELDzBY.js",
+            "initiator": "script",
+            "transfer_bytes": 560,
+            "encoded_bytes": 260,
+            "decoded_bytes": 260,
+            "milliseconds": 255.29999995231628
+          },
+          {
+            "path": "/studio/assets/Drawer-CqZCerkb.js",
+            "initiator": "script",
+            "transfer_bytes": 14587,
+            "encoded_bytes": 14287,
+            "decoded_bytes": 14287,
+            "milliseconds": 255.39999985694885
+          },
+          {
+            "path": "/studio/assets/music-2-QcwP1W6Q.js",
+            "initiator": "script",
+            "transfer_bytes": 482,
+            "encoded_bytes": 182,
+            "decoded_bytes": 182,
+            "milliseconds": 257.7000000476837
+          },
+          {
+            "path": "/studio/assets/image-C1vo1zFl.js",
+            "initiator": "script",
+            "transfer_bytes": 581,
+            "encoded_bytes": 281,
+            "decoded_bytes": 281,
+            "milliseconds": 257.7999999523163
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 130.40000009536743
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 192.30000019073486
+          }
+        ],
+        "dom_content_loaded_ms": 244.10000014305115,
+        "load_ms": 244.5
+      }
+    ],
+    "after": [
+      {
+        "route": "desk",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 37.69999980926514
+          },
+          {
+            "path": "/studio/assets/index-DMZ2gdl8.js",
+            "initiator": "script",
+            "transfer_bytes": 242354,
+            "encoded_bytes": 242054,
+            "decoded_bytes": 242054,
+            "milliseconds": 67.79999995231628
+          },
+          {
+            "path": "/studio/assets/studio-documents-CKxUz7AD.js",
+            "initiator": "other",
+            "transfer_bytes": 1090201,
+            "encoded_bytes": 1089901,
+            "decoded_bytes": 1089901,
+            "milliseconds": 137.70000004768372
+          },
+          {
+            "path": "/studio/assets/studio-documents-IZetmlfa.css",
+            "initiator": "link",
+            "transfer_bytes": 151344,
+            "encoded_bytes": 151044,
+            "decoded_bytes": 151044,
+            "milliseconds": 134.70000004768372
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 71.29999995231628
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 71
+          },
+          {
+            "path": "/studio/assets/index-88Jb8lmB.js",
+            "initiator": "script",
+            "transfer_bytes": 66482,
+            "encoded_bytes": 66182,
+            "decoded_bytes": 66182,
+            "milliseconds": 73.5
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-C66YHBUI.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 72.70000004768372
+          },
+          {
+            "path": "/studio/assets/infinite-canvas-CpO54lHW.js",
+            "initiator": "script",
+            "transfer_bytes": 7108,
+            "encoded_bytes": 6808,
+            "decoded_bytes": 6808,
+            "milliseconds": 76.39999985694885
+          },
+          {
+            "path": "/studio/assets/canvas-theme-CYzAaBGW.js",
+            "initiator": "script",
+            "transfer_bytes": 841,
+            "encoded_bytes": 541,
+            "decoded_bytes": 541,
+            "milliseconds": 122.29999995231628
+          },
+          {
+            "path": "/studio/assets/localforage-storage-DSIRAqPJ.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 121.90000009536743
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-lt5mqBl4.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 122.10000014305115
+          },
+          {
+            "path": "/studio/assets/zip-CgDJTnID.js",
+            "initiator": "script",
+            "transfer_bytes": 2191,
+            "encoded_bytes": 1891,
+            "decoded_bytes": 1891,
+            "milliseconds": 190.29999995231628
+          },
+          {
+            "path": "/studio/assets/desk-preview-BD7udS8P.js",
+            "initiator": "script",
+            "transfer_bytes": 1763,
+            "encoded_bytes": 1463,
+            "decoded_bytes": 1463,
+            "milliseconds": 215
+          },
+          {
+            "path": "/studio/assets/image-thumbnail-CS9AMOKM.js",
+            "initiator": "script",
+            "transfer_bytes": 1107,
+            "encoded_bytes": 807,
+            "decoded_bytes": 807,
+            "milliseconds": 215.30000019073486
+          },
+          {
+            "path": "/studio/assets/index-CrvkHejd.js",
+            "initiator": "script",
+            "transfer_bytes": 49683,
+            "encoded_bytes": 49383,
+            "decoded_bytes": 49383,
+            "milliseconds": 215.29999995231628
+          },
+          {
+            "path": "/studio/assets/Drawer-DeoJWgSU.js",
+            "initiator": "script",
+            "transfer_bytes": 14586,
+            "encoded_bytes": 14286,
+            "decoded_bytes": 14286,
+            "milliseconds": 245.70000004768372
+          },
+          {
+            "path": "/studio/assets/index-CIK0lCnB.js",
+            "initiator": "script",
+            "transfer_bytes": 8701,
+            "encoded_bytes": 8401,
+            "decoded_bytes": 8401,
+            "milliseconds": 245.60000014305115
+          },
+          {
+            "path": "/studio/assets/studio-library-BZiS7psS.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 245.19999980926514
+          },
+          {
+            "path": "/studio/assets/settings-2-dcO2ICfR.js",
+            "initiator": "script",
+            "transfer_bytes": 564,
+            "encoded_bytes": 264,
+            "decoded_bytes": 264,
+            "milliseconds": 300.40000009536743
+          },
+          {
+            "path": "/studio/assets/plus-BJUpFN9t.js",
+            "initiator": "script",
+            "transfer_bytes": 465,
+            "encoded_bytes": 165,
+            "decoded_bytes": 165,
+            "milliseconds": 300.5
+          },
+          {
+            "path": "/studio/assets/download-b_d8MZHs.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 300.2999999523163
+          },
+          {
+            "path": "/studio/assets/index-BNg6Zlgq.js",
+            "initiator": "script",
+            "transfer_bytes": 1570,
+            "encoded_bytes": 1270,
+            "decoded_bytes": 1270,
+            "milliseconds": 304.5
+          },
+          {
+            "path": "/studio/assets/index-308Z90rK.js",
+            "initiator": "script",
+            "transfer_bytes": 7687,
+            "encoded_bytes": 7387,
+            "decoded_bytes": 7387,
+            "milliseconds": 304.89999985694885
+          },
+          {
+            "path": "/studio/assets/Pagination-TlHakoBp.js",
+            "initiator": "script",
+            "transfer_bytes": 24482,
+            "encoded_bytes": 24182,
+            "decoded_bytes": 24182,
+            "milliseconds": 304.90000009536743
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-BYzUSRf1.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 312.80000019073486
+          },
+          {
+            "path": "/studio/assets/upload-CREausFA.js",
+            "initiator": "script",
+            "transfer_bytes": 537,
+            "encoded_bytes": 237,
+            "decoded_bytes": 237,
+            "milliseconds": 312.5
+          },
+          {
+            "path": "/studio/assets/arrow-up-CnRhkEkE.js",
+            "initiator": "script",
+            "transfer_bytes": 474,
+            "encoded_bytes": 174,
+            "decoded_bytes": 174,
+            "milliseconds": 312.7000000476837
+          },
+          {
+            "path": "/studio/assets/search-BMsGh8ah.js",
+            "initiator": "script",
+            "transfer_bytes": 486,
+            "encoded_bytes": 186,
+            "decoded_bytes": 186,
+            "milliseconds": 316
+          },
+          {
+            "path": "/studio/assets/star-BGRN1R-b.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 316.2999999523163
+          },
+          {
+            "path": "/studio/assets/index-p9SDn1AM.css",
+            "initiator": "link",
+            "transfer_bytes": 11624,
+            "encoded_bytes": 11324,
+            "decoded_bytes": 11324,
+            "milliseconds": 188.60000014305115
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 177.29999995231628
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 254.59999990463257
+          }
+        ],
+        "dom_content_loaded_ms": 219.79999995231628,
+        "load_ms": 220.20000004768372
+      },
+      {
+        "route": "canvas",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 57.10000014305115
+          },
+          {
+            "path": "/studio/assets/index-DMZ2gdl8.js",
+            "initiator": "script",
+            "transfer_bytes": 242354,
+            "encoded_bytes": 242054,
+            "decoded_bytes": 242054,
+            "milliseconds": 87.90000009536743
+          },
+          {
+            "path": "/studio/assets/studio-documents-IZetmlfa.css",
+            "initiator": "link",
+            "transfer_bytes": 151344,
+            "encoded_bytes": 151044,
+            "decoded_bytes": 151044,
+            "milliseconds": 143.5
+          },
+          {
+            "path": "/studio/assets/studio-documents-CKxUz7AD.js",
+            "initiator": "other",
+            "transfer_bytes": 1090201,
+            "encoded_bytes": 1089901,
+            "decoded_bytes": 1089901,
+            "milliseconds": 147
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 91.70000004768372
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 91.90000009536743
+          },
+          {
+            "path": "/studio/assets/index-Ik7zaSl4.js",
+            "initiator": "script",
+            "transfer_bytes": 13263,
+            "encoded_bytes": 12963,
+            "decoded_bytes": 12963,
+            "milliseconds": 76.29999995231628
+          },
+          {
+            "path": "/studio/assets/image-storage-BSiH9njr.js",
+            "initiator": "script",
+            "transfer_bytes": 6610,
+            "encoded_bytes": 6310,
+            "decoded_bytes": 6310,
+            "milliseconds": 76
+          },
+          {
+            "path": "/studio/assets/image-thumbnail-CS9AMOKM.js",
+            "initiator": "script",
+            "transfer_bytes": 1107,
+            "encoded_bytes": 807,
+            "decoded_bytes": 807,
+            "milliseconds": 75.70000004768372
+          },
+          {
+            "path": "/studio/assets/zip-CgDJTnID.js",
+            "initiator": "script",
+            "transfer_bytes": 2191,
+            "encoded_bytes": 1891,
+            "decoded_bytes": 1891,
+            "milliseconds": 75.39999985694885
+          },
+          {
+            "path": "/studio/assets/file-storage-BVGu34wM.js",
+            "initiator": "script",
+            "transfer_bytes": 2118,
+            "encoded_bytes": 1818,
+            "decoded_bytes": 1818,
+            "milliseconds": 91.09999990463257
+          },
+          {
+            "path": "/studio/assets/use-asset-store-IeW7otHV.js",
+            "initiator": "script",
+            "transfer_bytes": 2166,
+            "encoded_bytes": 1866,
+            "decoded_bytes": 1866,
+            "milliseconds": 91.20000004768372
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-lt5mqBl4.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 133.59999990463257
+          },
+          {
+            "path": "/studio/assets/localforage-storage-DSIRAqPJ.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 133.59999990463257
+          },
+          {
+            "path": "/studio/assets/index-BNg6Zlgq.js",
+            "initiator": "script",
+            "transfer_bytes": 1570,
+            "encoded_bytes": 1270,
+            "decoded_bytes": 1270,
+            "milliseconds": 133.20000004768372
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-C66YHBUI.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 182.09999990463257
+          },
+          {
+            "path": "/studio/assets/canvas-export-CSmSCytS.js",
+            "initiator": "script",
+            "transfer_bytes": 2628,
+            "encoded_bytes": 2328,
+            "decoded_bytes": 2328,
+            "milliseconds": 182.20000004768372
+          },
+          {
+            "path": "/studio/assets/agent-url-bootstrap-DcZRvpiD.js",
+            "initiator": "script",
+            "transfer_bytes": 372,
+            "encoded_bytes": 72,
+            "decoded_bytes": 72,
+            "milliseconds": 218
+          },
+          {
+            "path": "/studio/assets/index-CrvkHejd.js",
+            "initiator": "script",
+            "transfer_bytes": 49683,
+            "encoded_bytes": 49383,
+            "decoded_bytes": 49383,
+            "milliseconds": 218.20000004768372
+          },
+          {
+            "path": "/studio/assets/check-DiWW0Le8.js",
+            "initiator": "script",
+            "transfer_bytes": 705,
+            "encoded_bytes": 405,
+            "decoded_bytes": 405,
+            "milliseconds": 217.79999995231628
+          },
+          {
+            "path": "/studio/assets/x-D-cyeQeM.js",
+            "initiator": "script",
+            "transfer_bytes": 466,
+            "encoded_bytes": 166,
+            "decoded_bytes": 166,
+            "milliseconds": 217.79999995231628
+          },
+          {
+            "path": "/studio/assets/star-BGRN1R-b.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 225
+          },
+          {
+            "path": "/studio/assets/download-b_d8MZHs.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 224.70000004768372
+          },
+          {
+            "path": "/studio/assets/trash-2-C_33QsrG.js",
+            "initiator": "script",
+            "transfer_bytes": 635,
+            "encoded_bytes": 335,
+            "decoded_bytes": 335,
+            "milliseconds": 228
+          },
+          {
+            "path": "/studio/assets/pencil-CfL_fWNk.js",
+            "initiator": "script",
+            "transfer_bytes": 583,
+            "encoded_bytes": 283,
+            "decoded_bytes": 283,
+            "milliseconds": 228
+          },
+          {
+            "path": "/studio/assets/studio-library-BZiS7psS.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 227.70000004768372
+          },
+          {
+            "path": "/studio/assets/plus-BJUpFN9t.js",
+            "initiator": "script",
+            "transfer_bytes": 465,
+            "encoded_bytes": 165,
+            "decoded_bytes": 165,
+            "milliseconds": 227.79999995231628
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-BYzUSRf1.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 231.70000004768372
+          },
+          {
+            "path": "/studio/assets/Pagination-TlHakoBp.js",
+            "initiator": "script",
+            "transfer_bytes": 24482,
+            "encoded_bytes": 24182,
+            "decoded_bytes": 24182,
+            "milliseconds": 231.60000014305115
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 120.20000004768372
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 167.40000009536743
+          }
+        ],
+        "dom_content_loaded_ms": 244.89999985694885,
+        "load_ms": 245.39999985694885
+      },
+      {
+        "route": "models",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 31.5
+          },
+          {
+            "path": "/studio/assets/index-DMZ2gdl8.js",
+            "initiator": "script",
+            "transfer_bytes": 242354,
+            "encoded_bytes": 242054,
+            "decoded_bytes": 242054,
+            "milliseconds": 87
+          },
+          {
+            "path": "/studio/assets/studio-documents-CKxUz7AD.js",
+            "initiator": "other",
+            "transfer_bytes": 1090201,
+            "encoded_bytes": 1089901,
+            "decoded_bytes": 1089901,
+            "milliseconds": 143.29999995231628
+          },
+          {
+            "path": "/studio/assets/studio-documents-IZetmlfa.css",
+            "initiator": "link",
+            "transfer_bytes": 151344,
+            "encoded_bytes": 151044,
+            "decoded_bytes": 151044,
+            "milliseconds": 138.20000004768372
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 101.70000004768372
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 91.70000004768372
+          },
+          {
+            "path": "/studio/assets/models-DZEAZTBw.js",
+            "initiator": "script",
+            "transfer_bytes": 10770,
+            "encoded_bytes": 10470,
+            "decoded_bytes": 10470,
+            "milliseconds": 64.59999990463257
+          },
+          {
+            "path": "/studio/assets/composer-BaoPhiEL.js",
+            "initiator": "script",
+            "transfer_bytes": 3275,
+            "encoded_bytes": 2975,
+            "decoded_bytes": 2975,
+            "milliseconds": 65.19999980926514
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-lt5mqBl4.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 110.19999980926514
+          },
+          {
+            "path": "/studio/assets/studio-library-BZiS7psS.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 106.90000009536743
+          },
+          {
+            "path": "/studio/assets/localforage-storage-DSIRAqPJ.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 109.90000009536743
+          },
+          {
+            "path": "/studio/assets/arrow-up-right-BZBBXXVB.js",
+            "initiator": "script",
+            "transfer_bytes": 479,
+            "encoded_bytes": 179,
+            "decoded_bytes": 179,
+            "milliseconds": 110.20000004768372
+          },
+          {
+            "path": "/studio/assets/index-CrvkHejd.js",
+            "initiator": "script",
+            "transfer_bytes": 49683,
+            "encoded_bytes": 49383,
+            "decoded_bytes": 49383,
+            "milliseconds": 111.30000019073486
+          },
+          {
+            "path": "/studio/assets/index-308Z90rK.js",
+            "initiator": "script",
+            "transfer_bytes": 7687,
+            "encoded_bytes": 7387,
+            "decoded_bytes": 7387,
+            "milliseconds": 193.60000014305115
+          },
+          {
+            "path": "/studio/assets/refresh-cw-BgB8JHNh.js",
+            "initiator": "script",
+            "transfer_bytes": 633,
+            "encoded_bytes": 333,
+            "decoded_bytes": 333,
+            "milliseconds": 227
+          },
+          {
+            "path": "/studio/assets/music-2-Vg6csrXb.js",
+            "initiator": "script",
+            "transfer_bytes": 482,
+            "encoded_bytes": 182,
+            "decoded_bytes": 182,
+            "milliseconds": 227.09999990463257
+          },
+          {
+            "path": "/studio/assets/box-V2eizpk_.js",
+            "initiator": "script",
+            "transfer_bytes": 617,
+            "encoded_bytes": 317,
+            "decoded_bytes": 317,
+            "milliseconds": 227.09999990463257
+          },
+          {
+            "path": "/studio/assets/video-Dn_9OOiF.js",
+            "initiator": "script",
+            "transfer_bytes": 560,
+            "encoded_bytes": 260,
+            "decoded_bytes": 260,
+            "milliseconds": 227
+          },
+          {
+            "path": "/studio/assets/image-Bdaszmx8.js",
+            "initiator": "script",
+            "transfer_bytes": 581,
+            "encoded_bytes": 281,
+            "decoded_bytes": 281,
+            "milliseconds": 227
+          },
+          {
+            "path": "/studio/assets/star-BGRN1R-b.js",
+            "initiator": "script",
+            "transfer_bytes": 779,
+            "encoded_bytes": 479,
+            "decoded_bytes": 479,
+            "milliseconds": 304.2000000476837
+          },
+          {
+            "path": "/studio/assets/Pagination-TlHakoBp.js",
+            "initiator": "script",
+            "transfer_bytes": 24482,
+            "encoded_bytes": 24182,
+            "decoded_bytes": 24182,
+            "milliseconds": 306.2999999523163
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-BYzUSRf1.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 305.90000009536743
+          },
+          {
+            "path": "/studio/assets/index-CIK0lCnB.js",
+            "initiator": "script",
+            "transfer_bytes": 8701,
+            "encoded_bytes": 8401,
+            "decoded_bytes": 8401,
+            "milliseconds": 305.89999985694885
+          },
+          {
+            "path": "/studio/assets/Drawer-DeoJWgSU.js",
+            "initiator": "script",
+            "transfer_bytes": 14586,
+            "encoded_bytes": 14286,
+            "decoded_bytes": 14286,
+            "milliseconds": 306
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 117.5
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 241.70000004768372
+          }
+        ],
+        "dom_content_loaded_ms": 262.5,
+        "load_ms": 263.2000000476837
+      },
+      {
+        "route": "assets",
+        "resources": [
+          {
+            "path": "/studio/theme-init-v1.js",
+            "initiator": "script",
+            "transfer_bytes": 740,
+            "encoded_bytes": 440,
+            "decoded_bytes": 440,
+            "milliseconds": 29.800000190734863
+          },
+          {
+            "path": "/studio/assets/index-DMZ2gdl8.js",
+            "initiator": "script",
+            "transfer_bytes": 242354,
+            "encoded_bytes": 242054,
+            "decoded_bytes": 242054,
+            "milliseconds": 30.5
+          },
+          {
+            "path": "/studio/assets/index-ejD8IIpT.css",
+            "initiator": "link",
+            "transfer_bytes": 856,
+            "encoded_bytes": 556,
+            "decoded_bytes": 556,
+            "milliseconds": 61.60000014305115
+          },
+          {
+            "path": "/studio/assets/studio-documents-IZetmlfa.css",
+            "initiator": "link",
+            "transfer_bytes": 151344,
+            "encoded_bytes": 151044,
+            "decoded_bytes": 151044,
+            "milliseconds": 158.20000004768372
+          },
+          {
+            "path": "/studio/assets/studio-documents-CKxUz7AD.js",
+            "initiator": "other",
+            "transfer_bytes": 1090201,
+            "encoded_bytes": 1089901,
+            "decoded_bytes": 1089901,
+            "milliseconds": 163
+          },
+          {
+            "path": "/studio/config.js",
+            "initiator": "script",
+            "transfer_bytes": 588,
+            "encoded_bytes": 288,
+            "decoded_bytes": 288,
+            "milliseconds": 61.299999952316284
+          },
+          {
+            "path": "/studio/assets/assets-Bbmo_ZfN.js",
+            "initiator": "script",
+            "transfer_bytes": 12039,
+            "encoded_bytes": 11739,
+            "decoded_bytes": 11739,
+            "milliseconds": 85.19999980926514
+          },
+          {
+            "path": "/studio/assets/FileSaver.min-C66YHBUI.js",
+            "initiator": "script",
+            "transfer_bytes": 2949,
+            "encoded_bytes": 2649,
+            "decoded_bytes": 2649,
+            "milliseconds": 83.59999990463257
+          },
+          {
+            "path": "/studio/assets/image-thumbnail-CS9AMOKM.js",
+            "initiator": "script",
+            "transfer_bytes": 1107,
+            "encoded_bytes": 807,
+            "decoded_bytes": 807,
+            "milliseconds": 84.5
+          },
+          {
+            "path": "/studio/assets/image-storage-BSiH9njr.js",
+            "initiator": "script",
+            "transfer_bytes": 6610,
+            "encoded_bytes": 6310,
+            "decoded_bytes": 6310,
+            "milliseconds": 84.90000009536743
+          },
+          {
+            "path": "/studio/assets/use-canvas-store-lt5mqBl4.js",
+            "initiator": "script",
+            "transfer_bytes": 2425,
+            "encoded_bytes": 2125,
+            "decoded_bytes": 2125,
+            "milliseconds": 143.80000019073486
+          },
+          {
+            "path": "/studio/assets/localforage-storage-DSIRAqPJ.js",
+            "initiator": "script",
+            "transfer_bytes": 876,
+            "encoded_bytes": 576,
+            "decoded_bytes": 576,
+            "milliseconds": 143.5
+          },
+          {
+            "path": "/studio/assets/use-asset-store-IeW7otHV.js",
+            "initiator": "script",
+            "transfer_bytes": 2166,
+            "encoded_bytes": 1866,
+            "decoded_bytes": 1866,
+            "milliseconds": 211.70000004768372
+          },
+          {
+            "path": "/studio/assets/file-storage-BVGu34wM.js",
+            "initiator": "script",
+            "transfer_bytes": 2118,
+            "encoded_bytes": 1818,
+            "decoded_bytes": 1818,
+            "milliseconds": 211.5
+          },
+          {
+            "path": "/studio/assets/studio-model3d-preview-CRJkbcbu.js",
+            "initiator": "script",
+            "transfer_bytes": 6273,
+            "encoded_bytes": 5973,
+            "decoded_bytes": 5973,
+            "milliseconds": 211.70000004768372
+          },
+          {
+            "path": "/studio/assets/box-V2eizpk_.js",
+            "initiator": "script",
+            "transfer_bytes": 617,
+            "encoded_bytes": 317,
+            "decoded_bytes": 317,
+            "milliseconds": 259.30000019073486
+          },
+          {
+            "path": "/studio/assets/index-BNg6Zlgq.js",
+            "initiator": "script",
+            "transfer_bytes": 1570,
+            "encoded_bytes": 1270,
+            "decoded_bytes": 1270,
+            "milliseconds": 259.09999990463257
+          },
+          {
+            "path": "/studio/assets/desk-preview-BD7udS8P.js",
+            "initiator": "script",
+            "transfer_bytes": 1763,
+            "encoded_bytes": 1463,
+            "decoded_bytes": 1463,
+            "milliseconds": 321.2999999523163
+          },
+          {
+            "path": "/studio/assets/download-b_d8MZHs.js",
+            "initiator": "script",
+            "transfer_bytes": 544,
+            "encoded_bytes": 244,
+            "decoded_bytes": 244,
+            "milliseconds": 321.10000014305115
+          },
+          {
+            "path": "/studio/assets/index-BDgJ4jL-.js",
+            "initiator": "script",
+            "transfer_bytes": 7796,
+            "encoded_bytes": 7496,
+            "decoded_bytes": 7496,
+            "milliseconds": 321.2999999523163
+          },
+          {
+            "path": "/studio/assets/zip-CgDJTnID.js",
+            "initiator": "script",
+            "transfer_bytes": 2191,
+            "encoded_bytes": 1891,
+            "decoded_bytes": 1891,
+            "milliseconds": 320.7999999523163
+          },
+          {
+            "path": "/studio/assets/studio-library-BZiS7psS.js",
+            "initiator": "script",
+            "transfer_bytes": 1224,
+            "encoded_bytes": 924,
+            "decoded_bytes": 924,
+            "milliseconds": 388.90000009536743
+          },
+          {
+            "path": "/studio/assets/index-CrvkHejd.js",
+            "initiator": "script",
+            "transfer_bytes": 49683,
+            "encoded_bytes": 49383,
+            "decoded_bytes": 49383,
+            "milliseconds": 389.30000019073486
+          },
+          {
+            "path": "/studio/assets/refresh-cw-BgB8JHNh.js",
+            "initiator": "script",
+            "transfer_bytes": 633,
+            "encoded_bytes": 333,
+            "decoded_bytes": 333,
+            "milliseconds": 392.30000019073486
+          },
+          {
+            "path": "/studio/assets/index-308Z90rK.js",
+            "initiator": "script",
+            "transfer_bytes": 7687,
+            "encoded_bytes": 7387,
+            "decoded_bytes": 7387,
+            "milliseconds": 392.5
+          },
+          {
+            "path": "/studio/assets/index-C-XiNYPC.js",
+            "initiator": "script",
+            "transfer_bytes": 3617,
+            "encoded_bytes": 3317,
+            "decoded_bytes": 3317,
+            "milliseconds": 392.09999990463257
+          },
+          {
+            "path": "/studio/assets/index-CIK0lCnB.js",
+            "initiator": "script",
+            "transfer_bytes": 8701,
+            "encoded_bytes": 8401,
+            "decoded_bytes": 8401,
+            "milliseconds": 392.2999999523163
+          },
+          {
+            "path": "/studio/assets/index-rkIEnOR0.js",
+            "initiator": "script",
+            "transfer_bytes": 4809,
+            "encoded_bytes": 4509,
+            "decoded_bytes": 4509,
+            "milliseconds": 454.5
+          },
+          {
+            "path": "/studio/assets/roundedArrow-aHe5q_vv.js",
+            "initiator": "script",
+            "transfer_bytes": 1505,
+            "encoded_bytes": 1205,
+            "decoded_bytes": 1205,
+            "milliseconds": 454.69999980926514
+          },
+          {
+            "path": "/studio/assets/index-dW1EPXAn.js",
+            "initiator": "script",
+            "transfer_bytes": 13802,
+            "encoded_bytes": 13502,
+            "decoded_bytes": 13502,
+            "milliseconds": 454.59999990463257
+          },
+          {
+            "path": "/studio/assets/pencil-CfL_fWNk.js",
+            "initiator": "script",
+            "transfer_bytes": 583,
+            "encoded_bytes": 283,
+            "decoded_bytes": 283,
+            "milliseconds": 458.7000000476837
+          },
+          {
+            "path": "/studio/assets/trash-2-C_33QsrG.js",
+            "initiator": "script",
+            "transfer_bytes": 635,
+            "encoded_bytes": 335,
+            "decoded_bytes": 335,
+            "milliseconds": 458.80000019073486
+          },
+          {
+            "path": "/studio/assets/Pagination-TlHakoBp.js",
+            "initiator": "script",
+            "transfer_bytes": 24482,
+            "encoded_bytes": 24182,
+            "decoded_bytes": 24182,
+            "milliseconds": 458.90000009536743
+          },
+          {
+            "path": "/studio/assets/LeftOutlined-BYzUSRf1.js",
+            "initiator": "script",
+            "transfer_bytes": 1629,
+            "encoded_bytes": 1329,
+            "decoded_bytes": 1329,
+            "milliseconds": 463.60000014305115
+          },
+          {
+            "path": "/studio/assets/Drawer-DeoJWgSU.js",
+            "initiator": "script",
+            "transfer_bytes": 14586,
+            "encoded_bytes": 14286,
+            "decoded_bytes": 14286,
+            "milliseconds": 464
+          },
+          {
+            "path": "/studio/assets/image-Bdaszmx8.js",
+            "initiator": "script",
+            "transfer_bytes": 581,
+            "encoded_bytes": 281,
+            "decoded_bytes": 281,
+            "milliseconds": 463.69999980926514
+          },
+          {
+            "path": "/studio/assets/video-Dn_9OOiF.js",
+            "initiator": "script",
+            "transfer_bytes": 560,
+            "encoded_bytes": 260,
+            "decoded_bytes": 260,
+            "milliseconds": 463.5
+          },
+          {
+            "path": "/studio/assets/music-2-Vg6csrXb.js",
+            "initiator": "script",
+            "transfer_bytes": 482,
+            "encoded_bytes": 182,
+            "decoded_bytes": 182,
+            "milliseconds": 463.5
+          },
+          {
+            "path": "/studio/fonts/Manrope-Reference.woff",
+            "initiator": "css",
+            "transfer_bytes": 17432,
+            "encoded_bytes": 17132,
+            "decoded_bytes": 17132,
+            "milliseconds": 198.89999985694885
+          },
+          {
+            "path": "/studio/logo.svg",
+            "initiator": "other",
+            "transfer_bytes": 533,
+            "encoded_bytes": 233,
+            "decoded_bytes": 233,
+            "milliseconds": 399.39999985694885
+          }
+        ],
+        "dom_content_loaded_ms": 263.39999985694885,
+        "load_ms": 263.89999985694885
+      }
+    ]
+  },
+  "cleanup": {
+    "browser_closed": true,
+    "servers_closed": true
+  },
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "node": "22.14.0",
+    "sdk_version": "1.63.0",
+    "sdk_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:\\Users\\carzy\\AppData\\Local\\ms-playwright\\chromium-1243\\chrome-win64\\chrome.exe",
+    "isolated_profiles": 10,
+    "runtime_alias_verified": true,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false
+  },
+  "browser_version": "153.0.8010.12",
+  "resource_close_errors": []
+}
