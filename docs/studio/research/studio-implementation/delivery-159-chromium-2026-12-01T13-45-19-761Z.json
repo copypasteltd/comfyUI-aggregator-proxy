@@ -1,0 +1,57 @@
+{
+  "passed": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T13-41-13-780Z.json",
+  "source_sha256": "ee7806d92cd67e62fc72d1ba9262fe44b3ae3d9162c58529b9cc854bde5fad09",
+  "scope": "Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.",
+  "checks": [
+    {
+      "name": "manual capture with binary original, editable script, illustration and storyboard works without text AI",
+      "detail": true
+    },
+    {
+      "name": "frontend writer settings use a separate memory-only key; malformed and aborted responses preserve the original",
+      "detail": true
+    }
+  ],
+  "submissions": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-159/chromium-2026-12-01T13-45-19-761Z/desktop-editor-ai-review.png",
+      "sha256": "96ff8261af0274ec06288e95db0d57de4c1ea78c37ca25ea6460f4a037e48b07"
+    },
+    {
+      "file": "docs/media/studio-159/chromium-2026-12-01T13-45-19-761Z/failure.png",
+      "sha256": "b3dc48b6e8cb0a46bd393a92cad85aad1cbb3843aab4bbf038f5548b49c5e986"
+    }
+  ],
+  "layout_checks": [],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "writing_server_closed": true,
+    "media_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '应用建议', exact: true })\u001b[22m\n\n    at E:\\dev\\sandbox\\无限画布\\docs\\tools\\verify_studio_delivery_159.mjs:84:323",
+  "resource_close_errors": [],
+  "private_video": ".local/studio159/chromium-2026-12-01T13-45-19-761Z/page@ca063d052c6bfd1e8c3d401c398d00b9.webm"
+}

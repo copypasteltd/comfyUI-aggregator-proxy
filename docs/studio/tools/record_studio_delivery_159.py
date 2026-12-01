@@ -1,0 +1,93 @@
+"""Verify frozen public bytes and record the independent creator-desk delivery."""
+import argparse
+import hashlib
+import json
+import tarfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[2]
+EVIDENCE = ROOT / 'docs/research/studio-implementation'
+RELEASE = 'canvas-20261201.159.1'
+ORIGIN = 'http://43.165.167.179:39445'
+
+
+def sha(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('evidence_plan')
+    args = parser.parse_args()
+    plan_path = (ROOT / args.evidence_plan).resolve()
+    assert plan_path.is_relative_to((ROOT / '.local').resolve())
+    plan = json.loads(plan_path.read_text(encoding='utf-8'))
+    rows, evidence = {}, {}
+    for key, name in plan.items():
+        path = (ROOT / name).resolve()
+        assert path.is_relative_to(EVIDENCE.resolve())
+        rows[key] = json.loads(path.read_text(encoding='utf-8'))
+        assert rows[key]['passed'], name
+        if 'cleanup' in rows[key]:
+            assert all(rows[key]['cleanup'].values())
+        evidence[key] = {'file': path.relative_to(ROOT).as_posix(), 'sha256': sha(path.read_bytes())}
+    package, build = rows['package'], rows['build']
+    assert package['release_id'] == RELEASE and build['unit_failures'] == 0 and build['unit_tests'] >= 324
+    for key in ['chromium', 'firefox', 'public_chromium']:
+        item = rows[key]
+        assert item['source_sha256'] == package['source_sha256'] == build['source_after']
+        assert len(item['layout_checks']) == 288 and len(item['checks']) >= 12
+        assert item['api']['created_jobs'] == len(item['submissions']) == 5
+        assert item['writing']['real_llm_posts'] == item['api']['real_gpu_posts'] == 0
+        assert not item['page_errors'] and not item['forbidden_requests']
+    assert rows['public_chromium']['public_static_site']
+    archive = ROOT / '.local/independent-canvas-package' / RELEASE / (RELEASE + '.tar.gz')
+    assert sha(archive.read_bytes()) == package['archive_sha256']
+    with tarfile.open(archive) as source:
+        raw = source.extractfile('canvas-deployment.json').read()
+    manifest = json.loads(raw)
+    assert manifest['source_revision'] == package['source_revision']
+    promotion = json.loads(json.loads((ROOT / '.local/studio159-release/static-promote.json').read_text())['stdout'])
+    assert promotion['passed'] and promotion['api_unchanged'] and promotion['target_manifest_sha256'] == sha(raw)
+    assert promotion['before']['api'] == promotion['after']['api']
+    assert not promotion['configuration_written'] and not promotion['static_service_restarted'] and not promotion['browser_database_touched_by_host']
+    routes = {}
+    with httpx.Client(trust_env=False, timeout=20, follow_redirects=False) as client:
+        def inspect(entry):
+            response = client.get(ORIGIN + '/' + entry['path'])
+            assert response.status_code == 200 and len(response.content) == entry['bytes'] and sha(response.content) == entry['sha256'], entry['path']
+            if entry['path'].endswith('.js'):
+                assert response.headers['content-type'].split(';')[0] == 'application/javascript'
+            return entry['path']
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            checked = list(executor.map(inspect, manifest['files']))
+        html_sha = next(row['sha256'] for row in manifest['files'] if row['path'] == 'studio/index.html')
+        for route in ['/studio/', '/studio/desk', '/studio/desk/', '/studio/desk?view=content', '/studio/desk?view=schedule', '/studio/desk?view=insights', '/studio/desk?view=styles', '/studio/canvas', '/studio/models', '/studio/models/', '/studio/tasks', '/studio/assets', '/studio/library', '/studio/config', '/studio/storage']:
+            response = client.get(ORIGIN + route)
+            assert response.status_code == 200 and sha(response.content) == html_sha, route
+            routes[route] = 200
+        for route in ['/v1/models', '/admin/', '/internal/v1/register', '/api/agents']:
+            response = client.get(ORIGIN + route)
+            assert response.status_code == 404, route
+            routes[route] = 404
+    result = {'passed': True, 'release_id': RELEASE, 'at': datetime.now(UTC).isoformat(), 'origin': ORIGIN,
+              'api_origin': 'https://gen.sub2share.xyz', 'source_revision': package['source_revision'], 'source_sha256': package['source_sha256'],
+              'manifest_sha256': sha(raw), 'package_sha256': package['archive_sha256'], 'static_files_verified': len(checked),
+              'storage_contract': manifest['storage_contract'], 'unit_tests': build['unit_tests'], 'layouts_per_engine': 288,
+              'synthetic_jobs_per_engine': 5, 'real_llm_posts': 0, 'real_gpu_posts': 0, 'dependency_audit_remaining': rows['dependencies']['vulnerabilities']['total'],
+              'api_unchanged_during_static_publication': True, 'configuration_written': False, 'services_restarted': False,
+              'browser_resources_closed': True, 'virtualization_used': False, 'recovery_release': 'canvas-20261201.159.0', 'recovery_performed': False,
+              'routes': routes, 'evidence': evidence,
+              'scope': 'Independent Web creator desk. Real native stores and public static files; synthetic writing/media APIs only. Not user sign-off, real configured LLM, all-model GPU/fleet or physical iOS/Android/Safari acceptance. Existing Blob-based memory behavior is retained.'}
+    target = EVIDENCE / 'independent-delivery-1591.json'
+    with target.open('x', encoding='utf-8') as output:
+        output.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({'passed': True, 'report': target.relative_to(ROOT).as_posix(), 'static_files_verified': len(checked)}))
+
+
+if __name__ == '__main__':
+    main()

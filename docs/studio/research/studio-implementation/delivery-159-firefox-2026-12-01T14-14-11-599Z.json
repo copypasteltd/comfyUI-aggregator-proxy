@@ -1,0 +1,55 @@
+{
+  "passed": false,
+  "public_static_site": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T13-57-46-611Z.json",
+  "source_sha256": "4e844efe37392176c1caed88829b9fd2eaec9dbcbd92e878a55e5a114727e29f",
+  "scope": "Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.",
+  "checks": [
+    {
+      "name": "existing infinite-canvas view supports accessible card movement, pinning and feed switching",
+      "detail": true
+    },
+    {
+      "name": "manual capture with binary original, editable script, illustration and storyboard works without text AI",
+      "detail": true
+    }
+  ],
+  "submissions": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-159/firefox-2026-12-01T14-14-11-599Z/failure.png",
+      "sha256": "26320656aabc97f76ed9ed20e2e3829b8d8fd671d857a7939b7b455dce874cfb"
+    }
+  ],
+  "layout_checks": [],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "writing_server_closed": true,
+    "media_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "firefox",
+  "native_browser": {
+    "engine": "firefox",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1543",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/firefox-1543/firefox/firefox.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "155.0",
+  "failure": "AssertionError [ERR_ASSERTION]: {\"values\":[],\"wanted\":\"智能成稿\"}\n    at choose (file:///E:/dev/sandbox/%E6%97%A0%E9%99%90%E7%94%BB%E5%B8%83/docs/tools/verify_studio_delivery_159.mjs:41:178)\n    at async file:///E:/dev/sandbox/%E6%97%A0%E9%99%90%E7%94%BB%E5%B8%83/docs/tools/verify_studio_delivery_159.mjs:105:174",
+  "overflow_diagnostic": [],
+  "resource_close_errors": [],
+  "private_video": ".local/studio159/firefox-2026-12-01T14-14-11-599Z/page@d049e6ba0483cad9363f4fd5474c43ee.webm"
+}

@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "public_static_site": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T13-57-46-611Z.json",
+  "source_sha256": "4e844efe37392176c1caed88829b9fd2eaec9dbcbd92e878a55e5a114727e29f",
+  "scope": "Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.",
+  "checks": [
+    {
+      "name": "existing infinite-canvas view supports accessible card movement, pinning and feed switching",
+      "detail": true
+    },
+    {
+      "name": "manual capture with binary original, editable script, illustration and storyboard works without text AI",
+      "detail": true
+    }
+  ],
+  "submissions": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-159/chromium-2026-12-01T13-59-51-249Z/desktop-editor-ai-review.png",
+      "sha256": "8970713a07f924193cc7aba0c26c51aa1b4addc84477053f6f57d284721cd6d4"
+    },
+    {
+      "file": "docs/media/studio-159/chromium-2026-12-01T13-59-51-249Z/failure.png",
+      "sha256": "76291243e49b3fd6446d55c4f29c173d6c7ebb1f52d2c3ef98b4c7e3d7bc6466"
+    }
+  ],
+  "layout_checks": [],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "writing_server_closed": true,
+    "media_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "locator.waitFor: Error: strict mode violation: getByText('原内容已修改，请保留建议并重新核对', { exact: true }) resolved to 2 elements:\n    1) <div class=\"ant-alert-description\">原内容已修改，请保留建议并重新核对</div> aka locator('#studio-content').getByText('原内容已修改，请保留建议并重新核对')\n    2) <div class=\"ant-alert-title\">原内容已修改，请保留建议并重新核对</div> aka getByText('原内容已修改，请保留建议并重新核对').nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByText('原内容已修改，请保留建议并重新核对', { exact: true }) to be visible\u001b[22m\n\n    at E:\\dev\\sandbox\\无限画布\\docs\\tools\\verify_studio_delivery_159.mjs:102:183",
+  "overflow_diagnostic": [],
+  "resource_close_errors": [],
+  "private_video": ".local/studio159/chromium-2026-12-01T13-59-51-249Z/page@efb8c938232945f888681a50987fff49.webm"
+}
