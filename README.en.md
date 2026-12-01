@@ -2,6 +2,8 @@
 
 All pages share the first-view sidebar and workspace: inspiration, canvas, models, tasks, assets, examples and media/writing/appearance/backup settings use one light/dark design. See the [integration record](docs/studio/48-全站工作区一体化修复.md).
 
+162.2 is live. 349 unit checks, desktop/mobile-width layout checks in three languages and both themes, and all 109 public release files passed verification.
+
 [Source-layout alignment](docs/studio/47-原仓库布局样式对齐.md) · [中文](README.md) · [Open desk](http://43.165.167.179:39445/studio/) · [Iteration, usage and evidence](docs/studio/46-20261201迭代实现与交付.md)
 
 [20261201 iteration requirements and development constraints](docs/studio/20261201迭代文档.md): implementation follows all 22 numbered work packages. See [document46](docs/studio/46-20261201迭代实现与交付.md) for behavior, measured tradeoffs and delivery evidence.

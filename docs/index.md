@@ -1,5 +1,7 @@
 # Infinite Canvas Documentation Index
 
+当前全站结构/样式约束及162.2交付：[文档48](studio/48-全站工作区一体化修复.md)。所有模块复用首屏侧栏，不再保留媒体页独立青柠布局。
+
 ## Independent ComfyUI canvas
 
 - [161.1 upstream visual alignment](studio/47-原仓库布局样式对齐.md): direct reuse of the five reference views, unchanged CSS, official host tokens and bounded visual/function evidence.
