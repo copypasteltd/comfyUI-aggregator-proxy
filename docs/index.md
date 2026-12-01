@@ -2,6 +2,8 @@
 
 ## Independent ComfyUI canvas
 
+- [158.1 current engineering delivery](studio/43-交付复核与剩余升级闭环.md): model comparison, upload recovery, catalog acknowledgement and mobile cross-browser evidence. Business API defaults to `https://gen.sub2share.xyz`.
+
 - [Current independent documentation](studio/README.md): static canvas39445 directly calls the existing API39443. API repositories and running services are read-only; no forwarding changes.
 - [Current core scope and specific limits](studio/37-交付范围纠正与核心适配现状.md) · [Deployment and usage](studio/21-独立画布部署与使用.md) · [Boundaries](studio/20-独立画布与既有API融合最终边界.md) · [Current progress](studio/10-开发进度与交付记录.md). The historical46-row assessment is not a development backlog or a mandatory all-item release gate.
 - [139.2 actual GPU-response recovery and offline originals](studio/24-真实故障恢复与离线素材验收.md): one real image-edit job, seven actual saved-image UI checks, retained failures and MP4/GIF; physical phones and fleet acceptance remain pending.

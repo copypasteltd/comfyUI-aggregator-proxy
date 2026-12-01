@@ -1,0 +1,44 @@
+{
+  "passed": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T11-17-09-076Z.json",
+  "source_sha256": "3aaa94c78f96dfb2a42cf2ab50c9ac4e9368b0ec122954d17eec82e993873cf2",
+  "scope": "Native browser; synthetic HTTP API and jobs; actual v5 IndexedDB, uploads, cancellation and byte-verified streaming. Not GPU or physical-device acceptance.",
+  "checks": [],
+  "submissions": [],
+  "performance": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-24-00-653Z/failure.png",
+      "sha256": "8c0fdee206f84295e77d3c250401052f60ed2b2a5f8198d4e572b4fcb27e8765"
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "synthetic_api_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "firefox",
+  "native_browser": {
+    "engine": "firefox",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1543",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/firefox-1543/firefox/firefox.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "155.0",
+  "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.studio-model-card').first() to be visible\u001b[22m\n\n    at E:\\dev\\sandbox\\无限画布\\docs\\tools\\verify_studio_delivery_158.mjs:74:110",
+  "api_failures": [],
+  "resource_close_errors": [],
+  "private_video": ".local/studio158/firefox-2026-12-01T11-24-00-653Z/page@ca873f2423dd2d173bb33905f18a3829.webm"
+}

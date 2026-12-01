@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T11-17-09-076Z.json",
+  "source_sha256": "3aaa94c78f96dfb2a42cf2ab50c9ac4e9368b0ec122954d17eec82e993873cf2",
+  "scope": "Native browser; synthetic HTTP API and jobs; actual v5 IndexedDB, uploads, cancellation and byte-verified streaming. Not GPU or physical-device acceptance.",
+  "checks": [
+    {
+      "name": "real UI favorite isolation: Key A → Key B → Key A on the same service",
+      "detail": true
+    },
+    {
+      "name": "combined task/reference/tag/search/exact-preset filters",
+      "detail": true
+    },
+    {
+      "name": "explicit two-model capability comparison remains contained at 320/390/768px",
+      "detail": true
+    },
+    {
+      "name": "slow catalog refresh preserves complete preset value and prompt; explicit acknowledgement and removed-preset reselection required",
+      "detail": true
+    },
+    {
+      "name": "stopped unknown upload keeps original record/blob/key; explicit resumption confirms same asset and creates exactly one job",
+      "detail": true
+    },
+    {
+      "name": "catalog changes during upload retain confirmed receipt, block new job, then explicit acknowledgement reuses asset",
+      "detail": true
+    },
+    {
+      "name": "service-level release guard prevents first POST without rewriting original; known-job refresh and read-only unknown lookup remain available",
+      "detail": true
+    },
+    {
+      "name": "100/1000/5000 records measured in actual v5 storage; 13 batch groups paginate 12+1; task grouping/search render bounded pages",
+      "detail": [
+        {
+          "count": 100,
+          "seed_ms": 67,
+          "read_ms": 53,
+          "filter_ms": 4,
+          "matches": 1,
+          "navigate_and_render_ms": 2836,
+          "scroll_and_frame_ms": 22
+        },
+        {
+          "count": 1000,
+          "seed_ms": 641,
+          "read_ms": 407,
+          "filter_ms": 0,
+          "matches": 11,
+          "navigate_and_render_ms": 2883,
+          "scroll_and_frame_ms": 33
+        },
+        {
+          "count": 5000,
+          "seed_ms": 3145,
+          "read_ms": 482,
+          "filter_ms": 6,
+          "matches": 11,
+          "navigate_and_render_ms": 2891,
+          "scroll_and_frame_ms": 30
+        }
+      ]
+    },
+    {
+      "name": "long-record interactions preserve every uploaded original, receipt and idempotency key",
+      "detail": true
+    },
+    {
+      "name": "failed-refresh and failed-connect diagnostic exports retain status/code/request ID without key or private error body",
+      "detail": true
+    }
+  ],
+  "submissions": [
+    {
+      "job_id": "job_00000000000000000000000000000001",
+      "model": "comfy-3080-30-noctq-40cd42",
+      "body_sha256": "a29d1f73cafe10cd956e8955762acbac7177a475ea82daf7a720a190a71638ea",
+      "release_digest": "b91d65bbc2b122b82bc4dfb90bcacb10e04fcda98fd5ebb86457540653dea1fa"
+    },
+    {
+      "job_id": "job_00000000000000000000000000000002",
+      "model": "comfy-3080-30-noctq-40cd42",
+      "body_sha256": "61f733678daafb5af9c8c0c58f5b14e5994052f8e683ab7f086e19811ce787da",
+      "release_digest": "8f4e35afdca4b969be19adc0e65e142ef00afc1db752368b4803db513d43db48"
+    }
+  ],
+  "performance": [
+    {
+      "count": 100,
+      "seed_ms": 67,
+      "read_ms": 53,
+      "filter_ms": 4,
+      "matches": 1,
+      "navigate_and_render_ms": 2836,
+      "scroll_and_frame_ms": 22
+    },
+    {
+      "count": 1000,
+      "seed_ms": 641,
+      "read_ms": 407,
+      "filter_ms": 0,
+      "matches": 11,
+      "navigate_and_render_ms": 2883,
+      "scroll_and_frame_ms": 33
+    },
+    {
+      "count": 5000,
+      "seed_ms": 3145,
+      "read_ms": 482,
+      "filter_ms": 6,
+      "matches": 11,
+      "navigate_and_render_ms": 2891,
+      "scroll_and_frame_ms": 30
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-35-47-598Z/phone-model-comparison.png",
+      "sha256": "19f0908f39001c4b4b3139e2b516f060abf50b9e33d71b5a3a99f6e4633e696b"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-35-47-598Z/phone-model-comparison-dark.png",
+      "sha256": "cdec3f2089e07409881ba9226d777711e24f2a146639a1bf65f82d153288b5dc"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-35-47-598Z/phone-catalog-change.png",
+      "sha256": "929cdffc304f9adfb36e13a8981a391759b60690fedfb72231fd1ca099f71052"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-35-47-598Z/phone-upload-stopped.png",
+      "sha256": "1e0f4fa063fa700f585d5163291f251728e982aa7ef4d09e2ef10b35cf0681a0"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-35-47-598Z/phone-task-groups.png",
+      "sha256": "3b29536a2c395bfd637e658f0048c563859034e11d84da2f70067890a705032d"
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "synthetic_api_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "firefox",
+  "native_browser": {
+    "engine": "firefox",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1543",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/firefox-1543/firefox/firefox.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "155.0",
+  "api": {
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/assets",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/assets",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/jobs",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/assets",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/jobs",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/jobs/job_dddddddddddddddddddddddddddddddd",
+        "cookie": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/jobs/lookup",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/capabilities",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      },
+      {
+        "method": "GET",
+        "path": "/v1/access-policy",
+        "cookie": false
+      }
+    ],
+    "uploads": [
+      {
+        "key_sha256": "f8bc36ed47bb805e0e17f352feec3d5d0a6a0c7a186aab044567c2b0fe73f720",
+        "bytes": 81,
+        "sha256": "67eb6d1989e58c249254c7e817488e0b75c031eb8bf3ee5ff3e13d3f7ee344bf",
+        "asset_id": "asset_acceptance_000001"
+      },
+      {
+        "key_sha256": "f8bc36ed47bb805e0e17f352feec3d5d0a6a0c7a186aab044567c2b0fe73f720",
+        "bytes": 81,
+        "sha256": "67eb6d1989e58c249254c7e817488e0b75c031eb8bf3ee5ff3e13d3f7ee344bf",
+        "asset_id": "asset_acceptance_000001"
+      },
+      {
+        "key_sha256": "8d3657cba810205cabc401238e83121d61b8d520b1476d0c2de627cdefb08a38",
+        "bytes": 81,
+        "sha256": "67eb6d1989e58c249254c7e817488e0b75c031eb8bf3ee5ff3e13d3f7ee344bf",
+        "asset_id": "asset_acceptance_000002"
+      }
+    ],
+    "created_jobs": 2,
+    "assertion_failures": []
+  },
+  "static_bytes_unchanged": true,
+  "resource_close_errors": [],
+  "private_video": ".local/studio158/firefox-2026-12-01T11-35-47-598Z/page@8cf8ea2d0dfb3a2d05920af2011d34f2.webm"
+}

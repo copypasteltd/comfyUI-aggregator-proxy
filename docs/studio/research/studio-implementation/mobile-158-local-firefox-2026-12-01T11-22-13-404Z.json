@@ -1,0 +1,3532 @@
+{
+  "passed": true,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T11-17-09-076Z.json",
+  "source_sha256": "3aaa94c78f96dfb2a42cf2ab50c9ac4e9368b0ec122954d17eec82e993873cf2",
+  "public_static_site": false,
+  "touch_emulation": false,
+  "real_business_api": false,
+  "scope": "Frozen static frontend, actual IndexedDB originals/records, native browser responsive layout; multi-touch emulation is tested on Chromium only. Business responses and jobs are synthetic. Not physical iOS/Android, actual Safari or GPU acceptance.",
+  "checks": [
+    {
+      "name": "current v5 journal preserves 1000 terminal requests and 16 byte-verified originals",
+      "detail": true
+    },
+    {
+      "name": "connection rename and diagnostic export retain a secret-free report",
+      "detail": true
+    },
+    {
+      "name": "favorite is scoped to the connection and survives reload",
+      "detail": true
+    },
+    {
+      "name": "audio task summary and actual server failure are visible and searchable",
+      "detail": true
+    },
+    {
+      "name": "success reuse opens an editable new draft without submitting or changing the original request",
+      "detail": true
+    },
+    {
+      "name": "thumbnail, display rename, two-image comparison and exact-original ZIP export",
+      "detail": true
+    },
+    {
+      "name": "project search, pin and reversible archive preserve the actual project",
+      "detail": true
+    },
+    {
+      "name": "8 portrait/landscape/tablet/desktop sizes × 2 themes × 8 pages have no horizontal overflow",
+      "detail": 144
+    },
+    {
+      "name": "all interactions preserve request bodies, idempotency keys and every original SHA256",
+      "detail": true
+    },
+    {
+      "name": "removing a connection disconnects without deleting tasks or originals",
+      "detail": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 1756,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 2581,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 4425,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 2780,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 1925,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 1697,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 1831,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 1745,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 1610,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 1579,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 1591,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 1807,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 1777,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 1637,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 1595,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 1629,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 1613,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 1813,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 1689,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 1868,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 2195,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 2345,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 1985,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 1655,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 1706,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 2074,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 1966,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 2695,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 2024,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 1626,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 2229,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 1764,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 19092,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 16849,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 3119,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 3275,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 1622,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 1582,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 1653,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 1593,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 1729,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 1602,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 1615,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 1706,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 1693,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 1849,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 1792,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 1106,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 4209,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 3142,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 3228,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 1707,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 2347,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 1609,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 1699,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 1647,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 2222,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 7354,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 1648,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 2292,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 3167,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 4084,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 1638,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 2140,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 4251,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 11491,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 5142,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 4198,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 6202,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 4100,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 2592,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 3626,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 4133,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 3600,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 2649,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 2622,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 1735,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 1627,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 1664,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 1892,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 1741,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 1617,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 2623,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 3678,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 2677,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 1796,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 2265,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 2287,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 1756,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 2546,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 1913,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 3343,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 1790,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 2917,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 3631,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 3089,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 1596,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 1629,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 1639,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 1739,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 2783,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 1914,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 1672,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 2650,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 3656,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 3244,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 3226,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 2937,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 3753,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 2372,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 3471,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 3674,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "config",
+      "elapsed_ms": 3213,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "models",
+      "elapsed_ms": 2452,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "tasks",
+      "elapsed_ms": 2367,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "assets",
+      "elapsed_ms": 2810,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "canvas",
+      "elapsed_ms": 4919,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "library",
+      "elapsed_ms": 3315,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "storage",
+      "elapsed_ms": 8699,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "task-access",
+      "elapsed_ms": 7184,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "config",
+      "elapsed_ms": 3207,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "models",
+      "elapsed_ms": 3286,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "tasks",
+      "elapsed_ms": 3037,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "assets",
+      "elapsed_ms": 2081,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "canvas",
+      "elapsed_ms": 3684,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "library",
+      "elapsed_ms": 4100,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "storage",
+      "elapsed_ms": 2921,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "task-access",
+      "elapsed_ms": 3242,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "route": "composer-named-audio",
+      "no_horizontal_overflow": true,
+      "actual_system_keyboard_tested": false
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/phone-task-error.png",
+      "sha256": "486a588a95d7dc0284ba67be03dd20a00dc2c27fc9944b2c419f34e54898d5fe"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/phone-reuse-composer.png",
+      "sha256": "7da2773d215988ba7e5202e368eae4ac90f99aa172a6f40b70b09352a957d6e0"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/phone-image-comparison.png",
+      "sha256": "bcd22dda1db54b0cc0559881cdf737f8e23c5bda70b6014416f58b9dfd794164"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/390-light-models.png",
+      "sha256": "e2165b463e477b78dd74d11d54e1c04aa38e77e129dff9b4a266dd9b7f9d403d"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/390-light-library.png",
+      "sha256": "cc100ab7b7239fe78663822bcf13d65b7e0a77445a51045b217f3d6d910f839b"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/390-dark-models.png",
+      "sha256": "cb7f5ea083831ac356a53ed6125658b0e771775e46772b3550c15b265d6db020"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/390-dark-library.png",
+      "sha256": "86b5579bfa7d2b4553b79a4c95c95bb79ced6a5ed2c8d2e930a6ac5fa8c20347"
+    },
+    {
+      "file": "docs/media/studio-158/firefox-2026-12-01T11-22-13-404Z/1440-light-canvas.png",
+      "sha256": "5a8e3a8e411d5af4717297932ed48e10852bc4c0ca052168a2637f61716fd19c"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "firefox",
+  "native_browser": {
+    "engine": "firefox",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1543",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/firefox-1543/firefox/firefox.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "155.0",
+  "static_bytes_unchanged": true,
+  "resource_close_errors": []
+}

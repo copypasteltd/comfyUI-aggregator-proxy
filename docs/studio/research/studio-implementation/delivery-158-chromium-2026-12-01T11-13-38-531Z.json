@@ -1,0 +1,49 @@
+{
+  "passed": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T11-03-40-489Z.json",
+  "source_sha256": "fafdde75c6152805a9c367e381f673bd698d18edd96daed357d10bf3cda6c5ed",
+  "scope": "Native browser; synthetic HTTP API and jobs; actual v5 IndexedDB, uploads, cancellation and byte-verified streaming. Not GPU or physical-device acceptance.",
+  "checks": [
+    {
+      "name": "real UI favorite isolation: Key A → Key B → Key A on the same service",
+      "detail": true
+    }
+  ],
+  "submissions": [],
+  "performance": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-158/chromium-2026-12-01T11-13-38-531Z/failure.png",
+      "sha256": "39ab1b147c8d2d010a3b3f432ee783093600566c82d30e70ebda760344e38e35"
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true,
+    "synthetic_api_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ant-select-dropdown:visible .ant-select-item-option').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <div title=\"yue2\" aria-disabled=\"false\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active ant-select-item-option-selected\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    38 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at E:\\dev\\sandbox\\无限画布\\docs\\tools\\verify_studio_delivery_158.mjs:82:162",
+  "api_failures": [],
+  "resource_close_errors": [],
+  "private_video": ".local/studio158/chromium-2026-12-01T11-13-38-531Z/page@cabd876153bd6a59a65c524d75654eba.webm"
+}

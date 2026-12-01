@@ -1,4 +1,4 @@
-/** Native Web layout and actual emulated touch acceptance. Fixtures are explicitly synthetic. */
+/** Native Web layout and actual emulated touch acceptance. Pass --series=N for a new evidence namespace. Fixtures are explicitly synthetic. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -15,15 +15,16 @@ const buildFile = path.resolve(root, process.argv[2]), build = JSON.parse(await 
 assert(build.passed && build.source_before === build.source_after);
 const clean = build.clean_install_reused ? JSON.parse(await readFile(path.resolve(root, build.clean_install_reused.file), 'utf8')) : build;
 const web = path.join(root, clean.private_logs, 'repository/web'), dist = path.join(web, 'dist'), require = createRequire(path.join(web, 'package.json'));
+const series = process.argv.find((value) => value.startsWith('--series='))?.slice(9) || '157'; assert(/^\d+$/.test(series));
 const stamp = webEngine + '-' + new Date().toISOString().replaceAll(/[:.]/g, '-');
-const temporary = path.join(root, '.local/studio157', stamp), media = path.join(root, 'docs/media/studio-157', stamp);
+const temporary = path.join(root, '.local/studio' + series, stamp), media = path.join(root, 'docs/media/studio-' + series, stamp);
 await mkdir(temporary, { recursive: true }); await mkdir(media, { recursive: true });
 const publicMode = process.argv.includes('--public');
-const report = { passed: false, build_report: relative(buildFile), source_sha256: build.source_after, public_static_site: publicMode, real_business_api: false, scope: 'Frozen static frontend, actual IndexedDB originals/records, native Chromium touch emulation and responsive layout. Business responses and jobs are synthetic. Not physical iOS/Android, actual Safari or GPU acceptance.', checks: [], layouts: [], screenshots: [], requests: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
+const report = { passed: false, build_report: relative(buildFile), source_sha256: build.source_after, public_static_site: publicMode, touch_emulation: webEngine === 'chromium', real_business_api: false, scope: 'Frozen static frontend, actual IndexedDB originals/records, native browser responsive layout; multi-touch emulation is tested on Chromium only. Business responses and jobs are synthetic. Not physical iOS/Android, actual Safari or GPU acceptance.', checks: [], layouts: [], screenshots: [], requests: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
 const check = (name, detail = true) => { report.checks.push({ name, detail }); console.log(JSON.stringify({ check: name })); };
 const fixture = JSON.parse(await readFile(path.join(source, 'tests/fixtures/catalog-154.json'), 'utf8'));
 const policy = JSON.parse(await readFile(path.join(root, '.local/review-20261201/policy.json'), 'utf8'));
-const api = 'https://mobile-fixture.invalid', key = 'synthetic-mobile-157-key', profileId = 'mobile157';
+const api = 'https://mobile-fixture.invalid', key = `synthetic-mobile-${series}-key`, profileId = 'mobile' + series;
 const originals = JSON.parse(await readFile(path.join(root, 'docs/research/studio-implementation/Web-migration-fixtures-148.json'), 'utf8')).fixtures;
 const files = [];
 for (const mime of ['image/png', 'audio/flac', 'video/mp4', 'model/gltf-binary']) {
@@ -104,7 +105,7 @@ try {
     await goto('tasks'); await page.getByLabel('搜索任务', { exact: true }).fill('移动验收音乐摘要'); await page.getByText('合成验收：设备缺少文件，请保留原任务编号', { exact: true }).waitFor(); assert.equal(await page.locator('.studio-task-card').count(), 1); assert(!(await page.locator('.studio-task-card').innerText()).includes('图片生 3D')); check('audio task summary and actual server failure are visible and searchable'); await shot('phone-task-error');
     await page.getByLabel('搜索任务', { exact: true }).fill('分页创作 998'); await page.getByRole('button', { name: '复用参数到新草稿', exact: true }).click(); await page.getByRole('textbox', { name: '创作描述', exact: true }).waitFor(); assert.equal(await page.getByRole('textbox', { name: '创作描述', exact: true }).inputValue(), '分页创作 998'); assert.equal(report.requests.filter((item) => item.method === 'POST').length, 0); check('success reuse opens an editable new draft without submitting or changing the original request'); await shot('phone-reuse-composer'); await page.getByRole('button', { name: '关闭', exact: true }).last().click();
     await goto('assets'); await choose('素材类型', '图片'); await page.locator('.studio-asset-cover img').first().waitFor();
-    await page.getByRole('button', { name: /^重命名/ }).first().click(); await page.getByRole('textbox', { name: '作品名称', exact: true }).fill('青柠作品 A'); await page.locator('.ant-modal').getByRole('button', { name: /确.*定/ }).click(); await page.getByLabel('搜索素材', { exact: true }).fill('青柠作品 A'); assert.equal(await page.locator('.studio-model-card').count(), 1); await page.getByLabel('搜索素材', { exact: true }).fill('');
+    await page.getByRole('button', { name: /^重命名/ }).first().click(); await page.getByRole('textbox', { name: '作品名称', exact: true }).fill('青柠作品 A'); await page.locator('.ant-modal').getByRole('button', { name: /确.*定/ }).click(); await page.locator('.ant-modal:visible').waitFor({state:'hidden'}); await page.getByLabel('搜索素材', { exact: true }).fill('青柠作品 A'); await page.waitForFunction(() => document.querySelectorAll('.studio-model-card').length === 1); assert.equal(await page.locator('.studio-model-card').count(), 1); await page.getByLabel('搜索素材', { exact: true }).fill('');
     await page.locator('.studio-filter-heading input[type=checkbox]').nth(0).check(); await page.locator('.studio-filter-heading input[type=checkbox]').nth(1).check(); await page.getByRole('button', { name: '对比两张图片', exact: true }).click(); await page.locator('.studio-compare img').first().waitFor(); assert.equal(await page.locator('.studio-compare img').count(), 2); await shot('phone-image-comparison'); await page.getByRole('button', { name: '关闭', exact: true }).last().click();
     const archiveDownload = page.waitForEvent('download'); await page.getByRole('button', { name: '打包所选原件', exact: true }).click(); await page.locator('.ant-popconfirm').getByRole('button', { name: /确.*定/ }).click(); const archive = await archiveDownload; const zip = new Uint8Array(await readFile(await archive.path())); const entries = require('fflate').unzipSync(zip); assert.equal(Object.keys(entries).length, 2); assert(Object.values(entries).every((bytes) => files.some((file) => file.hash === sha(bytes)))); check('thumbnail, display rename, two-image comparison and exact-original ZIP export');
     await goto('canvas'); await page.getByRole('button', { name: '置顶测试项目 01', exact: true }).click(); await page.getByRole('button', { name: '归档测试项目 01', exact: true }).click(); await choose('画布归档筛选', '已归档'); assert.equal(await page.locator('.studio-project-card').count(), 1); await page.getByRole('button', { name: '恢复测试项目 01', exact: true }).click(); await choose('画布归档筛选', '正在创作'); await page.getByLabel('搜索画布', { exact: true }).fill('移动验收画布'); assert.equal(await page.locator('.studio-project-card').count(), 1); check('project search, pin and reversible archive preserve the actual project');
@@ -149,6 +150,7 @@ try {
             await goto('library'); await page.getByRole('button', { name: '打开双人参考对话案例', exact: true }).click();
             await page.locator('[data-studio-slot]').first().waitFor(); assert.equal(await page.locator('[data-studio-slot]').count(), 2); assert.equal(await page.locator('[data-studio-text]').count(), 3);
             const drawer = await page.locator('.ant-drawer-content-wrapper:has(.studio-composer)').boundingBox(); assert(drawer.width <= width + 1);
+            assert(await page.locator('.studio-composer .ant-drawer-body').evaluate((element) => element.scrollWidth <= element.clientWidth + 1), 'composer fields must not overflow the drawer body');
             await page.getByText('高级参数与随机种子', { exact: true }).click();
             if (width < 768) {
                 assert.equal(await page.locator('[data-studio-text]').first().evaluate((element) => getComputedStyle(element).fontSize), '16px');
@@ -173,7 +175,7 @@ finally {
     if (server) await new Promise((resolve) => server.close(resolve));
     report.cleanup = { pages_closed: pages.every((item) => item.isClosed()), contexts_closed: closed.every((item) => item.status === 'fulfilled'), browser_closed: !browser?.isConnected(), static_server_closed: !server?.listening };
 }
-const target = path.join(root, 'docs/research/studio-implementation/mobile-157-' + (publicMode ? 'public-' : 'local-') + stamp + '.json');
+const target = path.join(root, 'docs/research/studio-implementation/mobile-' + series + '-' + (publicMode ? 'public-' : 'local-') + stamp + '.json');
 await writeFile(target, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ passed: report.passed, report: relative(target), checks: report.checks.length, layouts: report.layouts.length, failure: report.failure, cleanup: report.cleanup }));
 if (!report.passed || !Object.values(report.cleanup).every(Boolean)) process.exitCode = 1;

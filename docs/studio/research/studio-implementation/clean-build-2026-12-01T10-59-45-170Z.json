@@ -1,0 +1,42 @@
+{
+  "passed": false,
+  "scope": "Native Windows empty-directory npm ci followed by units, typecheck and managed production build of the copied current source; not another OS, public deployment or GPU acceptance",
+  "stages": [
+    {
+      "name": "clean-install",
+      "exit_code": 0,
+      "seconds": 136.495,
+      "log_sha256": "6cd7bec1cb7f79929f98c13e8c1f5bc7cfbd3c40b9d12b961fe02c7bacdf248b"
+    },
+    {
+      "name": "unit",
+      "exit_code": 0,
+      "seconds": 2.664,
+      "log_sha256": "d219af1afeb66ee0ed16e9584c3d735cfaa87f39531cac6bb36529e63b42cc4f"
+    },
+    {
+      "name": "typecheck",
+      "exit_code": 2,
+      "seconds": 5.114,
+      "log_sha256": "ba9fda4ff01aa2e0f71b1a7ac7f8103afc5f316a38659b109468634acdc619ec"
+    }
+  ],
+  "virtualization_used": false,
+  "force_or_peer_bypass": false,
+  "install_scripts_disabled": false,
+  "build_environment": {
+    "base": "/studio/",
+    "studio_mode": "managed",
+    "aggregator_origin": "https://gen.sub2share.xyz"
+  },
+  "source_before": "73c8eca8a0db3d386571f4090d2b5aa0633e15e8ea5d7293bf3d74eadb726c96",
+  "copied_source_files": 304,
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "package_sha256": "bcb98113a81ac0c568ab36fadc61155aacaa893cc16344f902fe2290ade2f900",
+  "lock_sha256": "8231606c3cdc9eede1d3dcc7989e17075ab0c086d9201337cad193819928ee2e",
+  "unit_tests": 314,
+  "unit_failures": 0,
+  "failure": "typecheck failed; inspect the retained private log",
+  "private_logs": ".local/studio-isolated-builds/2026-12-01T10-59-45-170Z"
+}
