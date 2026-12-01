@@ -1,7 +1,7 @@
 # 独立创作画布文档
 
 
-在已有开源画布上适配现有聚合API，只交付独立Web应用。当前入口：[中文README](../README.md) · [English README](../README.en.md)。
+在已有开源画布上适配现有聚合API，只交付独立Web应用。当前入口：[中文README](../../README.md) · [English README](../../README.en.md)。
 
 ## 先读这些
 
@@ -37,3 +37,5 @@
 开发仅修改`infinite-canvas/`与本目录；原API两个工作区只读。禁止本地Docker/WSL/虚拟机。浏览器自动化结束必须关闭自建标签和临时服务。当前源码/边界核对见[范围修正记录](research/studio-implementation/scope-repair-review.json)。
 
 - [默认 HTTPS 接口地址与验证](40-默认HTTPS接口地址.md)
+
+- [41 · 画布系统升级评估（2026-12-01，未实施）](41-画布系统升级评估.md)

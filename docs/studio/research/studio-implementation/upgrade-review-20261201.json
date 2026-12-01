@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "review_date": "2026-12-01",
+  "observed_at": "2026-12-01T08:08:45.248683+00:00",
+  "scope": "Assessment only: current source, live read-only catalog/UI, isolated synthetic task display and upstream metadata. No implementation, deployment, GPU job or API writes.",
+  "product_source_sha256": "d20e0e285116012eba205e22583e265ac1228a48c3fd0bcf0aa4bce243dc489f",
+  "product_source_changed": false,
+  "live_static_release": "canvas-20261113.156.1",
+  "live_index_sha256": "b36b162408084ab0a3413638852df1f25da9f3a6f3b987ded3f5ef7af88a7904",
+  "live_index_matches_release": true,
+  "api_origin": "https://gen.sub2share.xyz",
+  "models": 45,
+  "model_usage_versions": {
+    "1.1": 34,
+    "1.0": 11
+  },
+  "task_type_counts": {
+    "text_to_audio": 10,
+    "text_to_image": 4,
+    "image_to_image": 6,
+    "references_to_image": 5,
+    "image_to_3d": 14,
+    "text_to_video": 2,
+    "references_to_video": 4
+  },
+  "catalog_incompatible_model_cards": 0,
+  "matched_examples": 8,
+  "browser_engine": "chromium",
+  "browser_revision": "1243",
+  "browser_page_errors": [],
+  "browser_failed_requests": [],
+  "viewport_simulations": [
+    {
+      "route": "config",
+      "viewport": "390px simulation",
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "route": "library",
+      "viewport": "390px simulation",
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "route": "canvas",
+      "viewport": "390px simulation",
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  ],
+  "synthetic_display_findings": {
+    "audio_prompt_fallback_incorrect": true,
+    "server_job_error_not_rendered_on_task_page": true,
+    "remote_job_created": false
+  },
+  "dependency_audit_scope": "npm audit --omit=dev; affected dependency groups, not confirmed exploitable public-site vulnerabilities",
+  "dependency_audit": {
+    "info": 0,
+    "low": 2,
+    "moderate": 9,
+    "high": 18,
+    "critical": 2,
+    "total": 31
+  },
+  "dependency_reachability_fully_audited": false,
+  "upstream": {
+    "version": "v1.0.0",
+    "head": "a848b4694c81409992bff6950a188a8c97ec6e1b",
+    "committed_at": "2026-11-27T11:20:36Z",
+    "base": "9cd3deacbcc598361807afc16c059a80dd18b6f9",
+    "commits_ahead": 3,
+    "breaking_old_data_compatibility_declared": true,
+    "comparison_file_list_limited_to_300": true
+  },
+  "historical_unit_tests_not_rerun": 279,
+  "product_upgrade_candidates": 18,
+  "confirmed_frontend_defect_group": 1,
+  "real_generation_posts": 0,
+  "remote_mutations": 0,
+  "virtualization_used": false,
+  "all_owned_browser_resources_closed": true,
+  "media": [
+    {
+      "file": "docs/media/studio-review-20261201/canvas-390.png",
+      "sha256": "60a2575466a86ec01819a5ace0e6d3b4929706f0f8eef6ab3843ee02056233b0"
+    },
+    {
+      "file": "docs/media/studio-review-20261201/library.png",
+      "sha256": "6011adde4235f4279c4043198fb7656c65a81d093657a28cc3d08b534d5dfeed"
+    },
+    {
+      "file": "docs/media/studio-review-20261201/models.png",
+      "sha256": "3921f77f5e0a013133affe46213bb34841494136204eae1613a36188ef98b405"
+    },
+    {
+      "file": "docs/media/studio-review-20261201/task-detail-synthetic.png",
+      "sha256": "b8447c12fe140de3117a42277565a8d7ac6e139bc50f40d354af69d9a21bc339"
+    }
+  ],
+  "private_observation_digests": {
+    "snapshot.json": "e65c245205aed689f5a0cb439acc16a4c54d20118732772fec60de4193399274",
+    "browser-review.json": "d301c133e5a323f53deab56b55fe9ffa9277f0f546750a9f7ddd789b55e34549",
+    "task-detail-review.json": "68ff96bb43170334e7cd58fa120230e5871d4520630f3adae1dbc66a8917ceaf",
+    "dependency-audit.json": "9e41634c41ca44e6509ed2dfc5eb4e63ab3744d0c7cae420f8ac4fd68294ce61"
+  }
+}

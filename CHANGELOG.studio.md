@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 评估 · 2026-12-01 / Upgrade assessment (not implemented)
+
+只读核对156.1线上页面、45模型/八案例及上游1.0；复现任务页音频摘要和错误详情展示问题，整理18个升级评估主题。仅更新评估文档，不改产品、部署或原API。详见[文档41](docs/studio/41-画布系统升级评估.md)。
+
+Reviewed the live 156.1 canvas, 45 models/eight examples and upstream 1.0. Reproduced task-page summary/error display issues and documented 18 upgrade candidates. Assessment only; no application, deployment or API changes. See [document 41](docs/studio/41-画布系统升级评估.md).
+
 ## 156.1 · HTTPS 默认接口 / HTTPS default endpoint
 
 默认 API 调整为 `https://gen.sub2share.xyz`，构建未配置地址时同样使用该 HTTPS 默认值。已保存的连接和任务身份保留；不修改原 API 转发、Worker、反代或 CORS。验证结果见[文档40](docs/studio/40-默认HTTPS接口地址.md)。
