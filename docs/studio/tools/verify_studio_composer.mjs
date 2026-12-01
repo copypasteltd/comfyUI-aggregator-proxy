@@ -16,7 +16,7 @@ const publicMode = process.argv.includes('--public'), baseline = process.argv.in
 assert(!baseline || publicMode);
 const buildFile = path.resolve(root, process.argv[2]), build = JSON.parse(await readFile(buildFile, 'utf8'));
 assert(build.passed && build.source_before === build.source_after);
-const clean = JSON.parse(await readFile(path.join(root, build.clean_install_reused.file), 'utf8'));
+const clean = build.clean_install_reused ? JSON.parse(await readFile(path.join(root, build.clean_install_reused.file), 'utf8')) : build;
 const dist = path.join(root, clean.private_logs, 'repository/web/dist');
 const stamp = webEngine + '-' + new Date().toISOString().replaceAll(/[:.]/g, '-');
 const temporary = path.join(root, '.local/studio150/composer-' + stamp), media = path.join(root, 'docs/media/studio-150/composer-' + stamp);
@@ -149,7 +149,7 @@ try {
     page.on('request', (req) => { const url = new URL(req.url()); if (['http:', 'https:'].includes(url.protocol) && ![origin, apiOrigin].includes(url.origin)) report.forbidden_requests.push(url.origin + url.pathname); });
     await page.goto(origin + '/blank');
     await page.evaluate(async ({ projects, inputFiles }) => { const p = await import('/probe.mjs'); await p.initializeDocuments({ [p.documentNames[0]]: null, [p.documentNames[1]]: null }); for (const file of inputFiles) await p.addManagedMedia(file.key, new Blob([new Uint8Array(file.data)], { type: file.mime_type })); const doc = await p.journalGet('documents', p.documentNames[0]); await p.saveDocument(doc.id, JSON.stringify({ version: 0, state: { projects, deletedProjects: [] } }), doc.revision); }, { projects: [...projects, initialProject], inputFiles });
-    await page.goto(origin + '/studio/config'); await page.getByPlaceholder('http://服务器:端口').fill(apiOrigin); await page.getByPlaceholder('输入管理员提供的 API Key').fill('synthetic-composer-key'); await page.getByRole('checkbox').check(); await page.getByRole('button', { name: '连接并读取模型', exact: true }).click(); await page.getByRole('button', { name: '刷新目录', exact: true }).waitFor();
+    await page.goto(origin + '/studio/config'); await page.getByPlaceholder('https://gen.sub2share.xyz').fill(apiOrigin); await page.getByPlaceholder('输入管理员提供的 API Key').fill('synthetic-composer-key'); await page.getByRole('checkbox').check(); await page.getByRole('button', { name: '连接并读取模型', exact: true }).click(); await page.getByRole('button', { name: '刷新目录', exact: true }).waitFor();
     check('existing API catalog and standard-only policy load through actual connection UI');
     if (!baseline) holdRestoringCatalog = true;
     await openFromSelection(initialProject);
@@ -169,7 +169,7 @@ try {
         assert.equal(assetPosts().length, 0); assert.equal(report.submissions.length, 0); assert.equal((await records()).uploads.length, 0); check('invalid prompt is rejected before local staging or remote upload');
         await page.getByRole('textbox', { name: '创作描述', exact: true }).fill('Synthetic UI contract check: preserve the two references in their published order.');
         const missing = inputFiles[1]; await page.evaluate(async (id) => { const p = await import('/probe.mjs'); await p.rawJournalTransaction(['local_media'], 'readwrite', (tx, done) => { tx.objectStore('local_media').delete(id); done(); }); }, missing.key);
-        await page.getByRole('button', { name: '提交 1 项生成任务', exact: true }).click(); await page.getByText('所选画布图片的本机原件不可读取，请重新选择', { exact: true }).waitFor(); assert.equal(assetPosts().length, 0); assert.equal(report.submissions.length, 0); check('unreadable second original sends neither the first upload nor a generation request');
+        await page.getByRole('button', { name: '提交 1 项生成任务', exact: true }).click(); await page.getByText('所选画布素材的本机原件不可读取，请重新选择', { exact: true }).waitFor(); assert.equal(assetPosts().length, 0); assert.equal(report.submissions.length, 0); check('unreadable second original sends neither the first upload nor a generation request');
         await page.evaluate(async (file) => { const p = await import('/probe.mjs'); await p.addManagedMedia(file.key, new Blob([new Uint8Array(file.data)], { type: file.mime_type })); }, missing);
         failNextUpload = true; await page.getByRole('button', { name: '提交 1 项生成任务', exact: true }).click(); await page.getByText('合成夹具：原上传结果暂未确认', { exact: true }).first().waitFor(); assert.equal(assetPosts().length, 1); assert.equal(report.submissions.length, 0); check('unconfirmed upload retains staged references and sends no generation');
         await page.getByRole('button', { name: '提交 1 项生成任务', exact: true }).click(); await page.getByRole('button', { name: '载入产物', exact: true }).waitFor(); assert.equal(assetPosts().length, 3); assert.equal(assetPosts()[0].idempotency_sha256, assetPosts()[1].idempotency_sha256); assert.equal(assetPosts()[0].asset_id, assetPosts()[1].asset_id);
@@ -215,7 +215,7 @@ try {
         await shot('390-reference-composer'); check('390px Web drawer keeps reference choices and submission controls inside the viewport');
         await page.setViewportSize({ width: 1440, height: 1000 }); await page.getByRole('button', { name: '关闭', exact: true }).last().click();
         denySpecifications = true; await page.goto(origin + '/studio/config'); await page.getByRole('button', { name: '刷新目录', exact: true }).click(); await page.getByRole('button', { name: '刷新目录', exact: true }).waitFor({ state: 'visible' });
-        await page.goto(origin + '/studio/models'); await page.locator('.studio-model-card').first().click(); assert(await page.getByRole('button', { name: '用此模型新建画布', exact: true }).isDisabled()); await page.getByText('当前 Key 没有可用规格，请选择其他模型或联系管理员调整权限。', { exact: true }).waitFor(); check('model detail refuses creation when the current Key has no allowed specifications');
+        await page.goto(origin + '/studio/models'); await page.locator('.studio-card-open').first().click(); assert(await page.getByRole('button', { name: '用此模型新建画布', exact: true }).isDisabled()); await page.getByText('当前 Key 没有可用规格，请选择其他模型或联系管理员调整权限。', { exact: true }).waitFor(); check('model detail refuses creation when the current Key has no allowed specifications');
         assert.deepEqual(report.server_errors, []); assert.deepEqual(report.page_errors, []); assert.deepEqual(report.forbidden_requests, []); check('all business calls stay within the configured existing v1 protocol; no Admin, Worker, ComfyUI or agent requests'); report.passed = true;
     }
 } catch (error) { report.failure = error.stack; if (page && !page.isClosed()) {

@@ -1,0 +1,148 @@
+{
+  "passed": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T09-01-07-082Z.json",
+  "source_sha256": "c772eda35eccabbfcdd271d6afd73e1e1a18896b859873c2aecfe0a8df4de5cb",
+  "public_static_site": false,
+  "real_business_api": false,
+  "scope": "Frozen static frontend, actual IndexedDB originals/records, native Chromium touch emulation and responsive layout. Business responses and jobs are synthetic. Not physical iOS/Android, actual Safari or GPU acceptance.",
+  "checks": [
+    {
+      "name": "current v5 journal preserves 1000 terminal requests and 16 byte-verified originals",
+      "detail": true
+    },
+    {
+      "name": "connection rename and diagnostic export retain a secret-free report",
+      "detail": true
+    },
+    {
+      "name": "favorite is scoped to the connection and survives reload",
+      "detail": true
+    },
+    {
+      "name": "audio task summary and actual server failure are visible and searchable",
+      "detail": true
+    },
+    {
+      "name": "success reuse opens an editable new draft without submitting or changing the original request",
+      "detail": true
+    }
+  ],
+  "layouts": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-157/chromium-2026-12-01T09-09-12-307Z/phone-task-error.png",
+      "sha256": "9561525773bd07a5051d95a8b4b7d7872e462af62889ff900ebdbff3fe8f1ef0"
+    },
+    {
+      "file": "docs/media/studio-157/chromium-2026-12-01T09-09-12-307Z/phone-reuse-composer.png",
+      "sha256": "8ad490100e0ec23bc5f4d620bd2fd96a9df024e7b6ccc152e47ef111c8611333"
+    },
+    {
+      "file": "docs/media/studio-157/chromium-2026-12-01T09-09-12-307Z/failure.png",
+      "sha256": "448a0b4efad15abc460e6fbc7abdd5505fad78f1bba49764d7800faf358f2d72"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at file:///E:/dev/sandbox/%E6%97%A0%E9%99%90%E7%94%BB%E5%B8%83/docs/tools/verify_studio_mobile_157.mjs:108:249\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:459:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)",
+  "resource_close_errors": []
+}

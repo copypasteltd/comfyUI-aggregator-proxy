@@ -1,0 +1,152 @@
+{
+  "passed": false,
+  "at": "2026-12-01T09:07:35.047Z",
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T09-01-07-082Z.json",
+  "public_static_site": false,
+  "baseline_reproduction": false,
+  "scope": "Actual frozen Web UI, native owned profiles, canvas selection and form/request/result binding for 11 published examples. All API responses and media are synthetic; not GPU generation, physical touch, production authorization or complete browser acceptance.",
+  "api_transport": "Two real native non-loopback HTTP origins; no business route interception",
+  "checks": [
+    {
+      "name": "existing API catalog and standard-only policy load through actual connection UI",
+      "detail": true
+    },
+    {
+      "name": "a creation opened during native catalog restoration initializes once after the original catalog arrives",
+      "detail": true
+    },
+    {
+      "name": "selected canvas images suggest the published two-reference model and populate ordered visible previews",
+      "detail": true
+    },
+    {
+      "name": "invalid prompt is rejected before local staging or remote upload",
+      "detail": true
+    }
+  ],
+  "api_requests": [
+    {
+      "method": "OPTIONS",
+      "path": "/v1/access-policy",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "bearer_present": true,
+      "cookie_present": false
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/v1/models",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "bearer_present": true,
+      "cookie_present": false
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/v1/capabilities",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "bearer_present": true,
+      "cookie_present": false
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/v1/access-policy",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "bearer_present": true,
+      "cookie_present": false
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/v1/models",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "bearer_present": true,
+      "cookie_present": false
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/v1/capabilities",
+      "bearer_present": false,
+      "cookie_present": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "bearer_present": true,
+      "cookie_present": false
+    }
+  ],
+  "submissions": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-150/composer-chromium-2026-12-01T09-07-34-939Z/selected-canvas-references.png",
+      "bytes": 110080,
+      "sha256": "1630948763f49739f15908ac00cab5046b9bda92083ffb691df3021b7307f365"
+    },
+    {
+      "file": "docs/media/studio-150/composer-chromium-2026-12-01T09-07-34-939Z/failure.png",
+      "bytes": 117160,
+      "sha256": "adaabd0571869b6035dd58ddfd62724819d15fc0e0e03492cb69d8b40341112c"
+    }
+  ],
+  "server_errors": [],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "page_closed": true,
+    "context_closed": true,
+    "browser_closed": true,
+    "fixture_servers_closed": true
+  },
+  "product_timeouts_changed": false,
+  "origins": {
+    "canvas": "http://192.168.31.95:7288",
+    "synthetic_api": "http://192.168.31.95:7287"
+  },
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('所选画布图片的本机原件不可读取，请重新选择', { exact: true }) to be visible\u001b[22m\n\n    at E:\\dev\\sandbox\\无限画布\\docs\\tools\\verify_studio_composer.mjs:172:149",
+  "failure_state": {
+    "intents": [],
+    "results": [],
+    "text": "跳到主要内容\n青柠画布\nCOMFY STUDIO\n画布\n模型\n任务\n素材\n案例\n已连接\n画布\n资产\n提示词库\n画布元素\n2\n选择\n全部\n参考 A · 主体与构图\n图片\n参考 B · 光线与配色\n图片\n参考创作 · 预检与恢复\n新建创作\n参考 A · 主体与构图\n参考 B · 光线与配色\n打组\n80%\n新建创作\n操作尚未完成\n所选画布素材的本机原件不可读取，请重新选择\n模型\n多参考生图 · WAI · 双参考图生图 · RTX 3080\n\n通过已验证 ComfyUI Workflow 生成双参考图生图产物。输入和输出规格以本模型 usage 中冻结的参数、参考槽位与 preset 组合为准；提交后返回任务 ID，可异步查询并下载。\n\n完整规格\n标准 · 720x1080\n任务数量\n创作描述\n避免出现的内容\n\n所选素材按类型和顺序填入槽位，请检查每项用途。\n\n参考图 1 · 必填\n\n第 1 张参考图，数组顺序与 Workflow 槽位一致；role 为语义标签，不改变槽位顺序。\n\n图片 · image/png、image/jpeg、image/webp · 最大 20 MiB\n\n参考 A · 主体与构图 · 已保存在本机\n参考 A · 主体与构图 · 已选用\n选择本机图片\n参考图 2 · 必填\n\n第 2 张参考图，数组顺序与 Workflow 槽位一致；role 为语义标签，不改变槽位顺序。\n\n图片 · image/png、image/jpeg、image/webp · 最大 20 MiB\n\n参考 B · 光线与配色\n参考 B · 光线与配色 · 已选用\n选择本机图片\n高级参数与随机种子\n\n仅接受公布的 preset 组合，不支持任意指定分辨率或时长。\n\n生成结果从成功开始保留 8 小时；请使用同一业务 Key 查询和下载。\n\n参考图按声明的位置和数量传入，须先通过 /v1/assets 上传。\n\n生成完成后的云端素材保留 8 小时；存入本机的副本独立保留。每项使用相同输入与完整规格，结果独立保留。\n\n关 闭\n提交 1 项生成任务"
+  },
+  "resource_close_errors": [],
+  "full_selected_page_recording": ".local/studio150/composer-chromium-2026-12-01T09-07-34-939Z/complete-page.webm",
+  "static_bytes_unchanged": true
+}

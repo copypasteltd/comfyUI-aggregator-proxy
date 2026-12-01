@@ -4,7 +4,7 @@
 
 基于 [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas) 二次开发的独立 Web 创作画布。复用原有拖拽、缩放、节点、连线和项目管理，适配现有 ComfyUI 聚合 API 的模型、参考输入、异步任务与产物。浏览器直接调用原 API，无须新增生成后端、队列或 GPU 代理。
 
-当前已部署 **156.1**，默认业务 API 为 **`https://gen.sub2share.xyz`**，新建连接无需填写 HTTP IP。已有连接及本机任务保持原地址；旧连接要使用 HTTPS 时，请在连接页新建或选择连接并明确填写新地址和业务 Key。已适配实时目录的45个模型、50组规格及usage 1.0/1.1命名素材、文本和兼容父任务。设备恢复后，文生图、命名参考编辑、Workflow音乐、首帧视频、双参考视频五项真实生成及画布取件均已通过；旧失败记录保留。当前结果见[恢复与真实验收](docs/studio/39-设备恢复与真实生成补充验收.md)，实现细节见[文档38](docs/studio/38-现有API新版输入适配与整轮验收.md)。
+当前创作版 **157.1**：补齐手机/平板 Web 的底部导航、安全区、窄屏表单和画布触摸操作，并增加任务筛选、参数复用、模型收藏、素材整理与项目归档。默认业务 API 为 **`https://gen.sub2share.xyz`**；已有连接、日志 v5、项目和原件保留。完整变更、验收、截图与限制见[系统升级与移动端适配](docs/studio/42-系统升级与移动端适配.md)。
 
 | 画布 | 原业务 API | 管理后台 |
 | --- | --- | --- |
@@ -28,7 +28,11 @@ flowchart LR
 | 音频与3D | 音频是ComfyUI Workflow产物；支持GLB结果卡、按需预览和原件保存，不把音频默认当TTS |
 | 异步任务 | 上传参考 → 显式提交 → 查询原job → 载入/另存；刷新恢复原记录，不盲目新建替代任务 |
 | 项目与素材 | 继续使用原画布编辑/项目能力，保留本机保存、ZIP/任务清单和已有引用保护 |
-| 青柠与案例 | 全面复用04·青柠；浅色/深色切换持久保存；八个可编辑案例在确认前不会生成 |
+| 青柠与案例 | 全面复用04·青柠；浅色/深色切换持久保存；13 类可编辑案例在确认前不会生成 |
+
+手机浏览器使用底部五项导航。画布单指拖空白平移、双指缩放；点击节点后可拖动、拉角点缩放或连接，文本有独立编辑弹层。表单按模型显示参考素材/台词/转写/歌词/曲谱，手机使用全宽抽屉。明暗色调沿用「04·青柠」。
+
+任务页支持状态、模型、画布和日期筛选；成功任务可“复用参数到新草稿”，仍需明确提交。模型可收藏并按最近创作排序；本机素材可命名、比较两张图片、多选导出完整原件；项目可搜索、置顶与可逆归档。13 类案例中，参考声音和四视图需要自行提供有效原件，不会用示意图或空转写代替。
 
 所有业务请求使用Bearer Key与`credentials: omit`，不借用Admin会话。画布只调用现有`/v1/`，不修改原转发、调度、Worker、数据库或Admin；管理仍到原后台完成。可选助手、云同步、新格式及容量工程不自动纳入本轮适配。
 
@@ -51,6 +55,18 @@ flowchart LR
 
 ## 页面与演示
 
+| 手机 · 浅色 | 手机 · 深色 |
+| --- | --- |
+| ![手机模型浅色](docs/studio/media/studio-157/mobile-models-light.png) | ![手机模型深色](docs/studio/media/studio-157/mobile-models-dark.png) |
+
+![移动画布触摸操作](docs/studio/media/studio-157/mobile-canvas.png)
+
+![移动端演示](docs/studio/media/studio-157/mobile-demo.gif)
+
+[本轮页面录像 MP4](docs/studio/media/studio-157/mobile-demo.mp4) · [完整实测矩阵](docs/studio/42-系统升级与移动端适配.md)。演示使用模拟 API 和输入，触摸由浏览器模拟，不是 GPU 生成或真机 Safari 录像。
+
+以下保留历史适配与明暗案例演示。
+
 | 命名图片输入 · 浅色 | 命名图片输入 · 深色 |
 | --- | --- |
 | ![浅色命名输入](docs/studio/media/studio-154/synthetic-chromium-2026-11-05T22-06-19-914Z/named-edit-light.png) | ![深色命名输入](docs/studio/media/studio-154/synthetic-chromium-2026-11-05T22-06-19-914Z/named-edit-dark.png) |
@@ -66,7 +82,7 @@ flowchart LR
 
 [历史明暗主题与可编辑案例GIF](docs/studio/media/studio-151/themes-and-examples-public.gif)
 
-[完整MP4](docs/studio/media/studio-151/themes-and-examples-public.mp4) · [主题/案例细节、3D与390px对比](docs/studio/36-明暗主题与预设创作案例.md) · [历史真实媒体图集](docs/studio/media/studio-131/README.md)。主题/案例演示使用合成API，不代表GPU生成。历史真实图集记录八类API调用与浏览器取件，当前版本没有重新全量生成；近期双参考视频准备失败原样保留。
+[完整MP4](docs/studio/media/studio-151/themes-and-examples-public.mp4) · [主题/案例细节、3D与390px对比](docs/studio/36-明暗主题与预设创作案例.md) · [历史真实媒体图集](docs/studio/media/studio-131/README.md)。主题/案例演示使用合成API，不代表GPU生成。历史真实图集记录八类API调用与浏览器取件，当前版本没有重新全量生成；历史双参考准备失败保留，恢复后的成功记录见文档39。
 
 ## 本地开发与静态部署
 
@@ -81,11 +97,11 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-打开`http://localhost:3000/studio/`。生产构建保留这些环境变量，执行`npm run typecheck`和`npm run build`，只部署`web/dist/`。API默认值只含公开地址，不含Key；也可以不设置，让用户自行填写。
+打开`http://localhost:3000/studio/`。生产构建保留这些环境变量，执行`npm test`、`npm run typecheck`和`npm run build`，只部署`web/dist/`。API默认值只含公开地址，不含Key；省略时仍使用默认HTTPS地址，用户可在连接页修改。
 
 `managed`表示使用既有聚合API并禁用上游任意脚本/插件/本地Agent，仍是独立静态部署。用户禁止本地Docker、WSL和虚拟机。沿用高位HTTP端口，域名反代由用户处理；不增加HTTPS门槛，不修改原API任意源CORS。静态更新只切画布目录，保留数据与旧页面资源，不重启原API。详细操作及兼容恢复限制见[部署文档](docs/studio/21-独立画布部署与使用.md)。
 
-## 本次真实生成
+## 已验证的历史真实生成
 
 | 文生图 | 命名素材参考编辑 |
 | --- | --- |
@@ -97,16 +113,16 @@ npm run dev
 
 ## 当前验证与限制
 
-- 冻结154.1源码的279单元、类型检查和生产构建通过；45模型/50规格映射和八类旧案例已验证。本次更严格的Chromium、Firefox检查各完成12次明暗表单与回填，逐件核对已提交Blob的长度、MIME和SHA。混合命名视频/GLB输入及续拍的组合仍明确使用合成模型。
-- 156.1静态文件、原存储v5、04·青柠和原API源码/云端配置保留。经用户授权仅对3080做一次普通主机重启，并通过原Admin恢复3080的39个和5070的3个已批准绑定；不是发布新模型或修改调度。
-- 五类真实生成、实际画布回填、独立下载和原profile刷新均通过。旧排队到期任务和历史视频准备失败保持原记录；旧未知执行以execution_host_restarted安全失败收口，不冒充生成成功。详见文档39。
-- 本次不是45个模型全部重新执行，也不是10～20台容量验收。尚未发布的命名视频/续拍需要原API提供对应模型；Windows WebKit诊断失败、实际Safari及真机触摸未验。390px是视口模拟；这些验证边界不等于新增前端开发项。
-
+- 157.1最终源码通过304项原生Node单元、类型检查和生产构建；依赖复查零告警。
+- 本地及公网各通过144项响应式布局/表单组合；覆盖320～1440px、横竖屏和青柠明暗。Chromium原生触摸事件模拟通过平移、双指缩放、节点移动、编辑、缩放及连线；1000任务/16原件的正文、幂等键与SHA保持。
+- 最终构建通过23组创作回归和12次合成API提交，图片/视频/音频/GLB原件校验与回填正常。本轮未创建真实GPU任务；五类历史真实生成见文档39。
+- 仅发布独立静态157.1，保留日志v5；原API/Worker/部署配置未修改，服务未重启。当前证据、恢复包和约216秒录像见[文档42](docs/studio/42-系统升级与移动端适配.md)。
+- 实际Safari、Android/iOS真机与系统软键盘未验；本轮不是全模型GPU或10～20台容量验收。浏览器模拟和本机分页不等于这些能力已签收。
 
 [核心清单及具体问题](docs/studio/37-交付范围纠正与核心适配现状.md) · [当前进度](docs/studio/10-开发进度与交付记录.md) · [历史交付明细](docs/studio/history/10-历史交付与46项评估.md)。后续只处理明确需求与实际缺陷，相关说明同步到授权远端`feat/independent-canvas`；不推上游、不修改main或原API分支。
 
 保留原作者与[MIT许可](LICENSE)。04·青柠参考样式/字体及来源声明随静态包保留。
 
-默认 HTTPS 地址已通过本机、线上目录验证，读取到45个模型；见[地址调整与截图](docs/studio/40-默认HTTPS接口地址.md)。
+默认HTTPS地址沿用156.1，历史调整见[文档40](docs/studio/40-默认HTTPS接口地址.md)；当前验证见文档42。
 
-[当前升级评估与优先级（2026-12-01，未实施）](docs/studio/41-画布系统升级评估.md)。
+[升级前评估快照（实施见文档42）](docs/studio/41-画布系统升级评估.md)。

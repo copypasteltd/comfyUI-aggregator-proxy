@@ -22,7 +22,7 @@ def digest(data):
 def source_digest():
     web = SOURCE / 'web'
     files = ['package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'index.html', 'maintenance.html', '../VERSION', '../CHANGELOG.md']
-    for directory in ('src', 'tests', 'public'):
+    for directory in ('src', 'tests', 'public', 'scripts'):
         files.extend(file.relative_to(web).as_posix() for file in (web / directory).rglob('*') if file.is_file())
     value = hashlib.sha256()
     for name in sorted(files):
@@ -75,7 +75,8 @@ def main():
         assert len(browser['submissions']) == 12 and {row['kind'] for row in browser['uploads']} == {'image', 'video', 'audio', 'model'}
         assert not browser['errors'] and not browser['page_errors']
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
-    clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8'))
+    clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
+    assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])
     dist = ROOT / clean['private_logs'] / 'repository/web/dist'
     assert dist.resolve().is_relative_to((ROOT / '.local').resolve())
     subprocess.run(['git', 'diff', '--exit-code', '--', 'web', 'VERSION', 'CHANGELOG.md'], cwd=SOURCE, check=True, stdout=subprocess.DEVNULL)
@@ -94,7 +95,7 @@ def main():
                 'api_modified': False, 'api_origin': build['build_environment']['aggregator_origin'] or 'https://gen.sub2share.xyz', 'mode': 'managed', 'base': '/studio/',
                 'application_backend': False, 'virtualization_used': False,
                 'files': [{'path': name, 'bytes': len(data), 'sha256': digest(data)} for name, data in sorted(contents.items())]}
-    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1'}:
+    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1'}:
         from studio_release_guard import CONTRACT
         contract = json.loads((SOURCE / 'web/src/services/studio-storage-contract.json').read_text(encoding='utf-8'))
         assert contract == CONTRACT

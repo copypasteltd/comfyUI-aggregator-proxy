@@ -4,7 +4,7 @@
 
 An independent Web canvas adapted from [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas). It reuses the existing pan/zoom, nodes, connections and projects, and connects them to the existing ComfyUI Aggregator models, reference inputs, asynchronous jobs and artifacts. The browser calls that API directly; no new generation backend, queue or GPU proxy is required.
 
-Static **156.1** uses **`https://gen.sub2share.xyz`** as the default business API. Existing saved endpoints and local task identities stay intact; explicitly select or create an HTTPS connection to switch an older HTTP profile. The 45 published models/50 presets and usage 1.0/1.1 named media, workflow text and compatible-parent contract are adapted. Following device recovery, five selected real modes pass generation and canvas retrieval: text-to-image, named-reference editing, workflow music, first-frame video and two-reference video. Earlier failures remain recorded. See [recovery and real acceptance](docs/studio/39-设备恢复与真实生成补充验收.md) and [implementation details](docs/studio/38-现有API新版输入适配与整轮验收.md).
+Creative release **157.1** adds mobile/tablet Web navigation, safe areas, responsive forms and touch canvas editing, together with task filters, explicit parameter reuse, model favorites, media organization and project archives. The default business API remains **`https://gen.sub2share.xyz`**. Existing connections, journal v5, projects and originals are preserved. See [upgrade and mobile acceptance](docs/studio/42-系统升级与移动端适配.md) for changes, evidence and limits.
 
 | Canvas | Existing business API | Management |
 | --- | --- | --- |
@@ -28,9 +28,13 @@ flowchart LR
 | Audio and 3D | Audio is a ComfyUI Workflow output; GLB has a result card, on-demand preview and original download. Workflow audio is not assumed to be TTS |
 | Asynchronous jobs | Upload → explicit submission → query the original job → load/save artifacts; restore existing records instead of blindly creating replacement jobs |
 | Projects and media | Reuse canvas editing and projects; retain local persistence, project ZIP/task exports and existing reference protections |
-| Lime themes and examples | Reuse the downloaded 04·Lime style, persist light/dark preference and offer eight editable examples with no generation before confirmation |
+| Lime themes and examples | Reuse the downloaded 04·Lime style, persist light/dark preference and offer 13 editable example types with no generation before confirmation |
 
 Business requests use a Bearer Key and `credentials: omit`, without an Admin session. Only the existing `/v1/` API is called. Forwarding, scheduling, Workers, databases and Admin remain unchanged. Management stays in the original Admin. Optional assistants, cloud sync, new formats and fleet capacity work do not automatically become canvas tasks.
+
+Mobile browsers use five labeled bottom navigation items. One finger pans empty canvas space; two fingers zoom. Select a node to move, resize or connect it, and use the text-edit dialog on touch screens. Forms expose the exact published media/text slots in a full-width mobile drawer, in both Lime themes.
+
+Filter tasks by status, model, canvas or date; reuse successful parameters only as a new draft requiring explicit submission. Favorite models, sort recent creations, rename/compare/export local originals, and search/pin/archive projects. Thirteen example types include scores, reference audio and four-view 3D; supply your own valid originals and transcripts where required.
 
 ## How to use
 
@@ -50,6 +54,18 @@ Cloud artifacts normally expire **eight hours after completion**, as stated by A
 Usage 1.0 and 1.1 are supported. Follow `input_slots` for exact role, file kind, MIME and size; uploads keep the kind with their original idempotency key. `text_slots` expose dialogue, transcripts, lyrics, scores or other published fields. A continuation passes only a successful, compatible, unexpired parent job ID owned by the connected Key. The API performs final media and admission validation. [Implementation and verification status](docs/studio/38-现有API新版输入适配与整轮验收.md).
 
 ## Pages and recordings
+
+| Mobile · light | Mobile · dark |
+| --- | --- |
+| ![Mobile models light](docs/studio/media/studio-157/mobile-models-light.png) | ![Mobile models dark](docs/studio/media/studio-157/mobile-models-dark.png) |
+
+![Touch canvas](docs/studio/media/studio-157/mobile-canvas.png)
+
+![Mobile demonstration](docs/studio/media/studio-157/mobile-demo.gif)
+
+[Current page recording MP4](docs/studio/media/studio-157/mobile-demo.mp4) · [Acceptance matrix](docs/studio/42-系统升级与移动端适配.md). The recording uses synthetic API/media and browser touch emulation, not real GPU output or physical Safari.
+
+Historical adapter and theme demonstrations follow.
 
 | Named image input · light | Named image input · dark |
 | --- | --- |
@@ -81,11 +97,11 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-Open `http://localhost:3000/studio/`. Keep these variables for production, run `npm run typecheck` and `npm run build`, and deploy only `web/dist/`. The default API value contains a public origin, never a Key. Omit it to let users enter their own origin.
+Open `http://localhost:3000/studio/`. Keep these variables for production, run `npm test`, `npm run typecheck` and `npm run build`, and deploy only `web/dist/`. The default API value contains a public origin, never a Key. When omitted, the HTTPS default still applies; users can edit the connection origin.
 
 `managed` selects the existing Aggregator integration and disables upstream custom scripts, plugins and local Agents; it still deploys independently. Local Docker, WSL and virtual machines are prohibited. Keep the existing high HTTP port; the user handles domain proxying. No HTTPS gate is added and the API's existing any-origin CORS is unchanged. Static updates switch only the canvas directory, preserve data/older-page assets and do not restart the API. See [deployment instructions](docs/studio/21-独立画布部署与使用.md), including compatible-recovery limitations.
 
-## Fresh real-generation examples
+## Previously verified real-generation examples
 
 | Text-to-image | Named-reference editing |
 | --- | --- |
@@ -97,16 +113,16 @@ Open `http://localhost:3000/studio/`. Keep these variables for production, run `
 
 ## Verification and current limits
 
-- The unchanged 154.1 source has 279 passed units, type checking and production build; 45 models/50 presets and eight legacy examples were checked. The stronger Chromium/Firefox runs each complete 12 light/dark form submissions and returned artifacts, verifying every committed Blob's length, MIME and SHA. Mixed named-video/GLB-input and continuation combinations remain explicitly synthetic fixtures.
-- Static 154.1, journal v5, 04·Lime and original API sources/cloud configuration are retained. The user authorised one normal 3080 host restart; existing Admin operations restore 39 approved 3080 bindings and 3 approved 5070 bindings. No new model publication or scheduler change is implied.
-- Five real modes pass generation, rendered-canvas delivery, independent download and original-profile reload. Earlier expired/failed jobs remain unchanged. The old unknown execution closes safely with execution_host_restarted; that is not a successful old generation. See document 39.
-- This is not an execution run of all 45 models or a 10–20-node capacity result. Unpublished named-video/continuation modes still need an actual original-API release. Windows WebKit diagnostics failed; actual Safari and physical touch remain untested. The 390px checks use viewport emulation. These validation boundaries do not create additional frontend features.
-
+- Final157.1 passes304 native Node tests, type checking and production build; the dependency audit has zero remaining advisories.
+- Local and public UI each pass144 responsive page/form combinations across320–1440px, portrait/landscape and both Lime themes. Native Chromium touch emulation verifies pan, pinch, node movement/text editing/resize/connections. Original request bodies, idempotency keys and hashes remain intact across1000 tasks and16 originals.
+- The final build passes23 creation groups and12 synthetic submissions covering image/video/audio/GLB verification and canvas return. No real GPU job was created this round; document39 retains the five historical real modes.
+- Only independent static157.1 is published; journalv5 and original API/Worker/configuration remain unchanged, with no service restart. See [document42](docs/studio/42-系统升级与移动端适配.md) for evidence, recovery provenance and the216-second recording.
+- Actual Safari, physical Android/iOS and the system keyboard remain untested. This is not all-model GPU or10–20-device capacity acceptance; browser emulation/local pagination does not establish those claims.
 
 [Core checklist and specific issues](docs/studio/37-交付范围纠正与核心适配现状.md) · [Current progress](docs/studio/10-开发进度与交付记录.md) · [Historical delivery details](docs/studio/history/10-历史交付与46项评估.md). Follow-up work addresses explicit requirements and actual defects. Documentation and release notes stay synchronized on the authorized `feat/independent-canvas` branch; no upstream, main or original API branch push.
 
 Original authorship and the [MIT license](LICENSE) are retained. Downloaded 04·Lime reference styles/fonts and source notices remain with static delivery.
 
-The HTTPS default passes local and public browser checks and discovers 45 models; see [endpoint change and screenshots](docs/studio/40-默认HTTPS接口地址.md).
+The HTTPS default is retained from156.1. See [document40](docs/studio/40-默认HTTPS接口地址.md) for that historical change and document42 for current validation.
 
-[Upgrade assessment and priorities (2026-12-01; not implemented)](docs/studio/41-画布系统升级评估.md).
+[Pre-upgrade assessment snapshot (implementation in document42)](docs/studio/41-画布系统升级评估.md).

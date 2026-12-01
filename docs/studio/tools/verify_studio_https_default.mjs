@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const buildFile = path.resolve(root, process.argv[2]);
 const build = JSON.parse(await readFile(buildFile, 'utf8'));
 assert(build.passed && build.source_before === build.source_after);
-const clean = JSON.parse(await readFile(path.resolve(root, build.clean_install_reused.file), 'utf8'));
+const clean = build.clean_install_reused ? JSON.parse(await readFile(path.resolve(root, build.clean_install_reused.file), 'utf8')) : build;
 const dist = path.resolve(root, clean.private_logs, 'repository/web/dist');
 assert(dist.startsWith(path.join(root, '.local') + path.sep));
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -62,7 +62,7 @@ try {
         return page;
     }
     const page = await open();
-    assert.equal(await page.getByPlaceholder('http://服务器:端口').inputValue(), api);
+    assert.equal(await page.getByPlaceholder('https://gen.sub2share.xyz').inputValue(), api);
     assert.equal(report.requests.length, 0);
     report.checks.push('Fresh connection defaults to HTTPS without automatic business requests.');
     for (const theme of ['light', 'dark']) {
@@ -95,7 +95,7 @@ try {
     const before = report.requests.length; await saved.reload();
     await saved.getByRole('combobox', { name: '已保存的连接', exact: true }).click();
     await saved.getByText('已有连接 · aaaaaaaa', { exact: true }).last().click();
-    assert.equal(await saved.getByPlaceholder('http://服务器:端口').inputValue(), 'http://43.165.167.179:39443');
+    assert.equal(await saved.getByPlaceholder('https://gen.sub2share.xyz').inputValue(), 'http://43.165.167.179:39443');
     assert.equal(report.requests.length, before);
     report.checks.push('Saved legacy endpoint stays intact and is not contacted or silently migrated.');
     assert.deepEqual(forbidden, []); assert.deepEqual(report.page_errors, []);

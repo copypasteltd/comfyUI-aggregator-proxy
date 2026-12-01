@@ -1,29 +1,14 @@
 ---
-title: Pending Tests
-description: Implemented canvas behavior for user acceptance
+title: Pending tests
+description: Implemented behavior for user acceptance
 ---
 
-# Pending Tests
+# Pending tests
 
-Release 154.1 remains deployed. The unchanged source retains its 279-unit/type/build evidence; stronger Chromium/Firefox runs each pass 12 committed-original checks. Five selected real-generation modes, canvas delivery and original-profile reload pass. [Document 39](../../../studio/39-设备恢复与真实生成补充验收.md) records current evidence; document38 retains earlier failures. This is not user sign-off or an execution run of all 45 models.
+See [document42](../../../studio/42-系统升级与移动端适配.md) for release157.1 implementation, current automated evidence and publication status. User acceptance is separate.
 
-These capabilities are implemented, with the evidence below. User acceptance is still distinct from implementation and automated verification; this page does not declare user sign-off. It is not another development backlog or a requirement to complete every historical fault/browser combination.
+Try mobile/tablet bottom navigation, both Lime themes, portrait/landscape forms, one-finger pan/node movement, two-finger pinch, corner resize, connections, text-edit dialogs and sidebars. Also try model favorites/recent ordering, task search/filters/server errors/explicit draft reuse, media thumbnails/names/comparison/original ZIP, project search/pin/archive, thirteen input examples, transfer stages and connection diagnostics/removal.
 
-| Implemented flow | What to try | Existing evidence |
-| --- | --- | --- |
-| Connection and model discovery | Enter the original API origin/business Key, inspect the permitted models, descriptions and presets | Adapter tests and existing authenticated catalog evidence |
-| Canvas reference creation | Select images, open “新建创作”, confirm model/preset/reference order and submit explicitly | [Document 35](../../../studio/35-画布参考创作与生成表单.md): 69 synthetic form groups; historical real image/reference outputs |
-| Async tasks and artifacts | Query the original job, restore a saved record, confirm cancellation, load/download successful artifacts | [Real image recovery](../../../studio/24-真实故障恢复与离线素材验收.md), [real batches](../../../studio/25-轮询取消与真实批次验收.md), historical four-media originals |
-| Existing projects and media | Save/reopen a project; export/import required originals; playback errors should preserve an original-download action | Existing ZIP/reference/download evidence in independent docs 26–34 |
-| Lime light/dark | Toggle theme, reload, check canvas and forms | [Document 36](../../../studio/36-明暗主题与预设创作案例.md): 218 frozen-source units, 69 synthetic theme/example groups, 43 screenshots |
-| Eight editable examples | Open `/library`, edit a case, verify no upload/job before explicit submit, save and continue editing | Same document36; no actual GPU request in that theme/example run |
+Original hashes, request bodies and idempotency keys are retained in journalv5. Removing a connection does not delete its records. Reference audio and four-view examples require valid user-provided originals/transcripts. No example submits automatically.
 
-The 153.1 counts in the table are historical evidence; document 38 records the current checks. The latest real multiple-reference video preparation failure, Windows WebKit failures and untested actual Safari remain explicit limits. Current all-model GPU execution is not claimed.
-
-Existing local persistence, backups and safe-release protections remain. Additional platforms, extreme faults and optional enhancements stay separate in [TODO](todo.mdx). [Historical pending tests](../../../studio/history/原待测试-en.md) retain older release details and upstream standalone checks without making them current requirements. Earlier receipts are unchanged.
-
-The default API is now `https://gen.sub2share.xyz`. Saved endpoints and local data are preserved; this change is tracked in [document 40](../../../studio/40-默认HTTPS接口地址.md).
-
-156.1 passes local and public browser checks: the unedited HTTPS default discovers 45 models. See document 40.
-
-See [document 41](../../../studio/41-画布系统升级评估.md) for the upgrade assessment. Newly observed task display issues remain unfixed; this review adds no product feature or GPU acceptance claim.
+Documents38/39 retain historical adapter and five-mode real-generation evidence, including earlier failures. Synthetic UI checks do not establish fresh GPU execution, all-model/fleet capacity, physical iOS/Android, actual Safari or the real system keyboard. Formal feature sign-off remains the user's decision.

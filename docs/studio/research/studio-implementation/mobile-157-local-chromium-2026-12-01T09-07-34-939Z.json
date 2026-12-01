@@ -1,0 +1,83 @@
+{
+  "passed": false,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T09-01-07-082Z.json",
+  "source_sha256": "c772eda35eccabbfcdd271d6afd73e1e1a18896b859873c2aecfe0a8df4de5cb",
+  "public_static_site": false,
+  "real_business_api": false,
+  "scope": "Frozen static frontend, actual IndexedDB originals/records, native Chromium touch emulation and responsive layout. Business responses and jobs are synthetic. Not physical iOS/Android, actual Safari or GPU acceptance.",
+  "checks": [
+    {
+      "name": "current v5 journal preserves 1000 terminal requests and 16 byte-verified originals",
+      "detail": true
+    },
+    {
+      "name": "connection rename and diagnostic export retain a secret-free report",
+      "detail": true
+    }
+  ],
+  "layouts": [],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-157/chromium-2026-12-01T09-07-34-939Z/failure.png",
+      "sha256": "0865298e34e15533a7459240e2c527325306e84ec8a040a8855b1ad960c6d26b"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/access-policy",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "cookie": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "cookie": false
+    }
+  ],
+  "page_errors": [],
+  "forbidden_requests": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 1,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 12\n\n    at file:///E:/dev/sandbox/%E6%97%A0%E9%99%90%E7%94%BB%E5%B8%83/docs/tools/verify_studio_mobile_157.mjs:101:34\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:459:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)",
+  "resource_close_errors": []
+}

@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "scope": "Default HTTPS connection, actual read-only business catalog and unchanged saved connection metadata; no generation or API configuration change",
+  "public_static_site": true,
+  "build_report": "docs/research/studio-implementation/clean-build-2026-12-01T09-15-58-914Z.json",
+  "source_sha256": "0c4ff8a7a7ba1de4fff6c478ed1785f9530d922d01dad6b81803898615d9dad3",
+  "default_api_origin": "https://gen.sub2share.xyz",
+  "requests": [
+    {
+      "url": "https://gen.sub2share.xyz/v1/access-policy",
+      "method": "GET",
+      "cookie_present": false
+    },
+    {
+      "url": "https://gen.sub2share.xyz/v1/models",
+      "method": "GET",
+      "cookie_present": false
+    },
+    {
+      "url": "https://gen.sub2share.xyz/v1/capabilities",
+      "method": "GET",
+      "cookie_present": false
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/media/studio-156/2026-12-01T09-29-34-475Z/https-default-light.png",
+      "sha256": "7a292af4f7438d2954ccae871ffc9f4b363e13b6d4685f73f3e65b756874d22d"
+    },
+    {
+      "file": "docs/media/studio-156/2026-12-01T09-29-34-475Z/https-default-dark.png",
+      "sha256": "64ac145308261e693b856a08bf6fe4f81569a9ffc26d959f8e8989ca9500d407"
+    },
+    {
+      "file": "docs/media/studio-156/2026-12-01T09-29-34-475Z/https-models.png",
+      "sha256": "adee1ed2ad0330de284bafd8643cb2d2726d0bab0cc26825c8e57a37d918b4f1"
+    }
+  ],
+  "checks": [
+    "Fresh connection defaults to HTTPS without automatic business requests.",
+    "Unedited default connects to the real HTTPS catalog; all business requests omit cookies and use /v1/.",
+    "Saved legacy endpoint stays intact and is not contacted or silently migrated."
+  ],
+  "page_errors": [],
+  "cleanup": {
+    "pages_closed": true,
+    "contexts_closed": true,
+    "browser_closed": true,
+    "static_server_closed": true
+  },
+  "virtualization_used": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "playwright_version": "1.63.0",
+    "sdk_browser_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:/Users/carzy/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe",
+    "persistent_owned_profiles": true,
+    "ascii_runtime_verified": true,
+    "isolated_profiles": 2,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false,
+    "reused_owned_profile": false
+  },
+  "browser_version": "153.0.8010.12",
+  "models_visible": 12,
+  "static_bytes_unchanged": true,
+  "resource_close_errors": []
+}

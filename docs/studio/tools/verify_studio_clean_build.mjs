@@ -28,7 +28,7 @@ report.build_environment = { base: "/studio/", studio_mode: "managed", aggregato
 async function snapshot(base) {
     const files = ["package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "index.html", "maintenance.html", "../VERSION", "../CHANGELOG.md"];
     async function visit(folder) { for (const entry of await readdir(path.join(base, folder), { withFileTypes: true })) { if (entry.isDirectory()) await visit(`${folder}/${entry.name}`); else if (entry.isFile()) files.push(`${folder}/${entry.name}`); } }
-    for (const directory of ["src", "tests", "public"]) await visit(directory);
+    for (const directory of ["src", "tests", "public", "scripts"]) await visit(directory);
     const hash = createHash("sha256"); for (const file of files.sort()) { hash.update(file); hash.update("\0"); hash.update(await readFile(path.join(base, file))); }
     return hash.digest("hex");
 }
@@ -69,9 +69,7 @@ try {
     report.lock_sha256 = digest(await readFile(path.join(web, "package-lock.json")));
     if (!cleanReceipt) await run("clean-install", [npm, "ci", "--no-audit", "--no-fund", "--loglevel=error"]);
     const require = createRequire(path.join(web, "package.json"));
-    const bundle = path.join(privateRoot, "unit.mjs");
-    await require("esbuild").build({ entryPoints: [path.join(web, "tests/aggregator.test.ts")], bundle: true, platform: "node", format: "esm", banner: { js: 'import { createRequire as createNodeRequire } from "node:module"; const require = createNodeRequire(import.meta.url);' }, outfile: bundle, logLevel: "warning" });
-    const units = await run("unit", ["--test", bundle]);
+    const units = await run("unit", ["scripts/test.mjs"]);
     report.unit_tests = Number(units.match(/^# tests (\d+)$/m)?.[1]);
     report.unit_failures = Number(units.match(/^# fail (\d+)$/m)?.[1]);
     if (!report.unit_tests || report.unit_failures !== 0) throw new Error("Unit summary is incomplete");
