@@ -1,79 +1,211 @@
 # 青柠创作工作台 · 无限画布
 
-全部页面共用首屏侧栏与工作区：灵感、画布、模型、任务、素材、案例，以及媒体/文字/外观/备份设置使用同一套明暗样式。详见 [一体化修复](docs/studio/48-全站工作区一体化修复.md)。
+[English](README.en.md) · [打开工作台](http://43.165.167.179:39445/studio/desk) · [完整使用手册与截图索引](docs/studio/49-当前系统使用手册与完整截图.md)
 
-162.2已上线。349项检查、桌面与移动宽度的三语/明暗回归及109个公网文件校验通过。
+在开源 **infinite-canvas** 上二次改造的独立 Web 创作工作台，复用 **dsh-media-desk** 的灵感、内容、排期、复盘和风格界面，将画布、模型、任务、素材、案例与设置融入同一侧栏和工作区。支持中文、English、Русский及明暗主题。
 
-[布局样式对齐记录](docs/studio/47-原仓库布局样式对齐.md) · [English](README.en.md) · [打开工作台](http://43.165.167.179:39445/studio/) · [迭代实现、使用与验收](docs/studio/46-20261201迭代实现与交付.md)
+**当前线上版本为162.2。** 本次更新仅整理文档与截图，没有发布产品代码。已有验收记录包括349项单元检查、1080组浏览器布局检查及109个当前版本公网文件核对；准确范围见[交付记录](docs/studio/48-全站工作区一体化修复.md)。
 
-[20261201迭代规划与开发约束](docs/studio/20261201迭代文档.md)：22个优化工作包已按编号推进，具体实现、性能取舍和交付证据见[文档46](docs/studio/46-20261201迭代实现与交付.md)。
+## 页面预览
 
-在开源 infinite-canvas 上二次改造的独立 Web 前端：首页是可定制灵感中心，串起内容编辑、风格、排期、复盘和媒体画布。全站复用 dsh-media-desk 首屏的侧栏、布局和宿主样式；画布编辑器与全部媒体模块也融入同一工作区。支持明暗主题与中文、English、Русский。媒体生成继续调用既有 ComfyUI 聚合 API，默认地址 `https://gen.sub2share.xyz`。
+| 灵感中心 | 画布编辑 |
+| --- | --- |
+| ![灵感中心](docs/studio/media/readme-1622/01-inspiration-desktop.png) | ![画布编辑](docs/studio/media/readme-1622/07-canvas-editor-desktop.png) |
 
-```text
-灵感 / 来源链接 / 本机素材
-          ↓
-手工编辑 ←→ 用户配置的文字 AI → 先审核再应用
-          ↓
-脚本 / 文章 / 封面 / 配图 / 分镜
-          ↓
-已有媒体 API → 原任务日志 → 关联画布 / 原件
-          ↓
-本机排期 → 手工 / CSV 指标 → 复盘与写作规则
+| 模型目录 | 文字 AI 设置 |
+| --- | --- |
+| ![模型目录](docs/studio/media/readme-1622/08-models-desktop.png) | ![文字AI设置](docs/studio/media/readme-1622/13-writing-settings-desktop.png) |
+
+## 方案与边界
+
+```mermaid
+flowchart TD
+    U[用户浏览器] --> W[统一创作工作区]
+    W --> D[灵感·内容·排期·复盘·风格]
+    W --> C[画布·模型·任务·素材·案例]
+    D -->|可选：用户独立配置| T[OpenAI兼容文字服务]
+    C -->|业务Key与既有 /v1/ 接口| M[ComfyUI聚合媒体API]
+    M --> J[图片·视频·音频·3D异步任务]
+    J -->|查询、下载、校验| L[当前浏览器的本机副本]
+    D --> L
+    C --> L
 ```
 
-| 工作区 | 能力与使用逻辑 |
-| --- | --- |
-| 灵感首页 | 捕捉文字、金句、来源链接及图片/视频/音频/GLB原件；散落墙/信息流、搜索、标签、关键词关联、置顶；自定义标题、简介和散落／信息流 |
-| 内容 | 可恢复的未失焦文字草稿、同字段冲突核对；五阶段看板与分页列表；完整编辑脚本/文章、封面文字/描述、配图、分镜/旁白/时长；平台、创作语言、风格；撤销、复制和内容包 |
-| 文字 AI | 用户在前端配置 OpenAI 兼容地址、模型名和独立 Key；成稿、改稿、风格提炼、复盘和助理；按动作检查返回、完整字段对照后明确应用，保留原文与依据版本；可明确测试连接，未配置仍可手工工作 |
-| 媒体画布 | 首次复制保留快照，后续预览并选择更新；素材可明确创建独立新版本；生成表单可恢复未提交草稿；封面/配图/分镜示意图通过原文生图模型生成；原画布继续支持已发布的生图、参考图、视频、音频及3D，按实时 Schema/完整规格/槽位填参 |
-| 排期 | 月历、时间、平台和下一条发布；拖动与显式选择并存；排期只保存计划，不自动发布到社交平台 |
-| 复盘 | 手工/CSV录入、平台/日期筛选、趋势和明细、账号资料；CSV预览确认，同内容/平台/日期替换；日增量、累计快照和未知口径分开，复盘带筛选范围；建议审核后转成规则 |
-| 风格 | 15个三语预设、自定义风格、样文和启用规则；可编辑、复制、提炼和导出 |
-| 原有页面 | 模型用法、任务查询、原件素材、13类案例及画布项目继续使用；手机底部六项导航、全宽编辑抽屉 |
+- **画布地址**：当前入口是 `http://43.165.167.179:39445/studio/`。这是独立静态前端，后续域名和反向代理由部署者配置。
+- **媒体 API**：默认 `https://gen.sub2share.xyz`。浏览器直接调用原服务，不通过画布后端转发；渠道、Workflow、设备队列和业务 Key 的管理仍由原 Admin 完成。
+- **文字 AI**：用户自行填写兼容服务地址、模型和独立 Key。保存配置不会自动调用；明确请求成稿、改稿、提炼或复盘时才发送内容，建议须审核后应用。
+- **本机数据**：作品、项目和下载原件保存在当前浏览器。当前没有账户云同步、跨设备自动同步或社交平台自动发布。
+- **媒体能力**：图片、参考图编辑、视频、音频和GLB/3D产物按当前 Key 的实时模型目录、输入槽、完整规格与权限提供。音频同样是ComfyUI工作流产物；具体歌词、台词、参考声音等要求以模型说明为准。
+
+## 工作区与使用逻辑
+
+| 模块 | 当前能力 | 入口 |
+| --- | --- | --- |
+| 灵感首页 | 捕捉文字、金句、链接和本机素材；散落墙/信息流、置顶、搜索、标签与首页自定义 | `desk?view=home` |
+| 内容 | 五阶段管理；脚本/文章、封面、配图、分镜、旁白和时长编辑；草稿、冲突核对、撤销与内容包 | `desk?view=content` |
+| 排期 | 月历、平台、时间与发布计划；支持拖动和明确选择 | `desk?view=schedule` |
+| 复盘 | 手工/CSV指标、导入预览、平台/日期范围及日增量/累计/未知口径 | `desk?view=insights` |
+| 风格 | 15个三语预设、自定义风格、样文、启用规则、复制和导出 | `desk?view=styles` |
+| 画布 | 项目创建、导入导出、归档、置顶；原有拖拽、缩放、节点、连线及素材编排 | `canvas`、`canvas/:id` |
+| 模型 | 当前授权模型、工作流注释、输入角色、合法规格、参数说明、示例请求与对比 | `models` |
+| 任务 | 当前连接在本浏览器的提交记录、进度、查询、对账、产物及返回画布 | `tasks` |
+| 素材 | 已下载原件的查看、预览、选择、打包导出及引用保护 | `assets` |
+| 案例 | 13类创作方向；打开带描述/参考资料的画布，按当前目录匹配模型 | `library` |
+| 设置与维护 | 媒体连接、文字AI、语言/主题、数据备份、本机存储、已知任务接管和安全清理 | `config`、`storage`、`task-access`、`maintenance.html` |
+
+以上模块共用当前首屏侧栏与顶栏。画布编辑工具位于同一工作区顶栏；手机网页继续使用侧栏和相应响应式面板。
 
 ## 开始使用
 
-1. 打开灵感中心，直接记录与编辑内容，无需 Key。在「设置 → 数据与备份 → 自定义首页」调整标题、简介和展示方式；「内容」管理创作阶段。
-2. 需要文字智能时，打开「设置 → 文字 AI 设置」。填写自己的服务源站、带前缀的 `/v1` 或完整 `/chat/completions` 地址、模型和文字 Key。浏览器直接调用该地址；服务需允许此网页跨源请求。HTTPS 网页使用浏览器可访问的 HTTPS 文字接口。
-3. 文字 Key 默认只在本页内存中，刷新后重新填写；明确勾选记住才保存在本机。保存设置不会自动调用；点击成稿/改稿等按钮才发请求，完整审核正文、配图、分镜等全部字段后再「应用建议」。测试连接会先说明固定确认消息和可能计费。文字连接与媒体连接、Key均分离。
-4. 媒体生成前在[连接页](http://43.165.167.179:39445/studio/config)填写原媒体 API 地址和业务 Key，到[模型页](http://43.165.167.179:39445/studio/models)阅读当前可调度模型及注释。不要填画布端口、Admin路径或 ComfyUI 8188。
-5. 点击卡片进入原仓库的左侧对话／右侧成稿面板。主视觉右上齿轮「详细编辑」提供扩展字段与媒体入口；在这里填写封面/配图/分镜描述，点击「生成素材」，选原模型及完整规格并明确提交；或「送到画布」继续自由创作。已有关联任务保持原请求和幂等键；重做素材需明确创建新版本并占用额度。工作台改稿不会自动覆盖画布，先预览并选择更新文字节点；人工修改保留。未知发送先核对，停止本页等待不等于远端取消。
-6. 视频、音频、参考编辑与3D在原画布按实际模型的输入槽和完整规格使用。专用歌词、台词、转写、曲谱不猜填；参考声音和四视图案例需提供有效原件。
-7. 用排期组织发布计划，手工录入或导入指标做复盘。账号资料与来源链接只作记录，不冒充已抓取平台内容或已自动发布。
+1. **先记录与编辑**：打开工作台，无需 Key 即可整理灵感和手工写作。进入“设置 → 数据与备份”可自定义首页、管理捕捉原件及备份。
+2. **连接媒体服务**：在“设置 → 媒体服务”填写原服务源站和业务 API Key。默认源站是 `https://gen.sub2share.xyz`；不要填写画布端口、`/admin` 或 ComfyUI 的8188地址。
+3. **选择可用能力**：在“模型”查看当前授权、输入要求和规格，或从“案例”打开画布。尺寸、时长、参考角色、歌词/台词及其他参数按发布的 Schema 填写，不按模型名称猜能力。
+4. **明确提交**：在画布右上角“新建创作”或内容编辑中的媒体入口填写参数，确认后创建任务。参考素材先校验上传；正文、身份、模型发布摘要与幂等键会在首次提交前保存。
+5. **异步继续工作**：提交后可继续编辑，从“任务”查询和获取结果。未知提交须先核对；已有任务按原ID恢复，停止本页等待不等于取消远端任务。
+6. **保留产物**：下载结果后可在“素材”和画布使用本机副本。云端到期按服务元数据处理，当前方案通常为完成后8小时；本机副本独立保留，重要作品请导出备份。
+7. **按需启用文字 AI**：在“设置 → 文字 AI 设置”填写服务源站、带前缀的 `/v1` 或完整 `/chat/completions` 地址、模型和文字Key。服务须允许浏览器跨源调用；文字Key与媒体Key分开。测试连接会先说明固定确认消息及可能计费，生成的正文、配图与分镜建议需逐项审核再应用。
+8. **整理与复盘**：用排期管理计划，录入或导入指标后复盘。送到画布的快照后续更新需要预览与明确选择；新增素材版本也需要明确操作。
 
-## 保存与备份
+## 保存、Key与备份
 
-工作台、项目和素材主要保存在**当前浏览器**，没有云同步。工作台「完整备份」包含首页、内容、风格、规则、指标、账号和捕捉原件，不含 API Key；导入先验证全部字节/摘要，预览数量与布局影响，确认后加入新ID副本，可选择是否应用首页布局并可撤销。ZIP在后台线程处理，汇总托盘提供阶段和停止入口。关联画布及其生成原件另行导出画布 ZIP，内容包不冒充已经包含尚未下载的产物。
-
-编辑文字草稿在本机独立保留，提交时比较当前原文，冲突不静默覆盖；生成表单草稿按服务/Key指纹/项目隔离，不含Key，恢复不自动生成。浏览器拒绝保存时会明确提示，应保留页面并复制文字。
-
-「捕捉原件」可查看文件、字节、摘要和引用；移除引用不会物理删除，未引用文件继续保留以支持撤销与备份，没有新增自动清理时长。捕捉原件送到画布时保留原字节并复制为现有受控原件；工作台与画布副本独立保留。原任务、请求和幂等键仍使用日志v5，不清空或降级数据库。云端产物通常完成后八小时到期，以API元数据为准；本机副本不随云端到期自动删除。重要资料请另存，迁移域名/端口/浏览器前先备份。
-
-文字服务仅在明确调用时收到当前内容、风格样文、启用规则；复盘另含用户指标，不会自动发送本机媒体字节或媒体Key。所有业务请求 `credentials: omit`，不借用 Admin 会话，不安装DSH宿主、不直连ComfyUI、不运行任意插件/Agent，也不新建画布后端或生成队列。
-
-## 页面与演示
-
-| 灵感首页 | 模型目录 |
+| 内容 | 保存位置与规则 |
 | --- | --- |
-| ![灵感首页](docs/studio/media/studio-1622/desktop-home-light.png) | ![模型目录](docs/studio/media/studio-1622/workspace-models-1280-light.png) |
+| 工作台、项目和本机任务 | 当前浏览器的本地数据库；任务保留原身份、请求和幂等键，完整v5契约不变 |
+| 媒体/文字Key | 默认仅当前页面内存；明确选择记住才写入本机配置，不进入作品备份 |
+| 工作台完整备份 | 包含首页、内容、风格、规则、指标、账号记录和捕捉原件；导入校验后加入新ID副本，可选择首页布局 |
+| 画布ZIP | 另行导出关联画布及其完整原件；不能用工作台内容包代替尚未下载的媒体产物 |
+| 原件清理 | 移除引用不直接删除文件；安全清理复核引用与编辑页占用，未知状态保留，旧原件不被猜测删除 |
+| 换域名/端口/浏览器 | 浏览器将其视为另一份本机空间；切换前导出，再在新地址导入 |
 
-| 融入工作区的画布 | 统一设置 |
+文字服务仅在用户明确调用时收到所选正文、风格样文和启用规则；复盘另带所选指标范围。业务请求使用 `credentials: omit`，不借用 Admin 会话。保存失败、内容冲突、原件缺失与未核实提交会明确显示，不能通过清空数据库处理。
+
+## 完整当前系统截图
+
+共 **44张截图**：43张本次补拍，1张复用同版162.2的文字建议审核验收截图。展开下列分组即可查看全部页面，点击图片打开大图；逐页路由及说明见[完整截图索引](docs/studio/49-当前系统使用手册与完整截图.md)。
+
+截图由当前162.2界面真实渲染，页面字节与线上版本核对一致。模型、文稿和任务使用独立演示数据，`.example`地址为测试服务示意，不能作为真实服务填写；模型数量及权限以你自己的实时目录为准。手机图为390×844浏览器窗口，实际iPhone/Android设备暂缺，不计作真机验收。
+
+<details>
+<summary>全部18种桌面页面</summary>
+
+| 灵感首页 | 内容看板 |
 | --- | --- |
-| ![画布](docs/studio/media/studio-1622/workspace-editor-1280-light.png) | ![设置](docs/studio/media/studio-1622/workspace-config-tab-writing-1280-light.png) |
+| ![灵感首页](docs/studio/media/readme-1622/01-inspiration-desktop.png) | ![内容看板](docs/studio/media/readme-1622/02-content-desktop.png) |
 
-| 手机深色 | 俄文手机界面 |
+| 排期月历 | 复盘统计 |
 | --- | --- |
-| ![手机模型](docs/studio/media/studio-1622/workspace-models-390-dark.png) | ![俄文](docs/studio/media/studio-1622/mobile-home-ru-RU-dark.png) |
+| ![排期月历](docs/studio/media/readme-1622/03-schedule-desktop.png) | ![复盘统计](docs/studio/media/readme-1622/04-insights-desktop.png) |
 
-![实际页面截图导览](docs/studio/media/studio-1622/workspace-tour.gif)
+| 风格与规则 | 画布项目 |
+| --- | --- |
+| ![风格与规则](docs/studio/media/readme-1622/05-styles-desktop.png) | ![画布项目](docs/studio/media/readme-1622/06-canvases-desktop.png) |
 
-[实际操作录屏](docs/studio/media/studio-1622/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [实现与验收](docs/studio/48-全站工作区一体化修复.md)。截图和录屏使用合成 API 响应与测试素材；真机、真实文字供应商与 GPU 验收分别记录。
+| 画布编辑器 | 模型目录 |
+| --- | --- |
+| ![画布编辑器](docs/studio/media/readme-1622/07-canvas-editor-desktop.png) | ![模型目录](docs/studio/media/readme-1622/08-models-desktop.png) |
 
-## 原生开发与交付
+| 任务记录 | 素材与原件 |
+| --- | --- |
+| ![任务记录](docs/studio/media/readme-1622/09-tasks-desktop.png) | ![素材与原件](docs/studio/media/readme-1622/10-assets-desktop.png) |
 
-在独立 `infinite-canvas` 仓库根目录，使用原生 Node/npm：
+| 创作案例 | 媒体服务设置 |
+| --- | --- |
+| ![创作案例](docs/studio/media/readme-1622/11-examples-desktop.png) | ![媒体服务设置](docs/studio/media/readme-1622/12-media-settings-desktop.png) |
+
+| 文字 AI 设置 | 外观与语言 |
+| --- | --- |
+| ![文字 AI 设置](docs/studio/media/readme-1622/13-writing-settings-desktop.png) | ![外观与语言](docs/studio/media/readme-1622/14-appearance-desktop.png) |
+
+| 数据与备份 | 本机存储 |
+| --- | --- |
+| ![数据与备份](docs/studio/media/readme-1622/15-data-backups-desktop.png) | ![本机存储](docs/studio/media/readme-1622/16-storage-desktop.png) |
+
+| 已知任务接管 | 安全清理 |
+| --- | --- |
+| ![已知任务接管](docs/studio/media/readme-1622/17-task-access-desktop.png) | ![安全清理](docs/studio/media/readme-1622/18-maintenance-desktop.png) |
+
+</details>
+
+<details>
+<summary>全部18种手机宽度深色页面</summary>
+
+| 灵感首页 | 内容看板 |
+| --- | --- |
+| ![灵感首页](docs/studio/media/readme-1622/01-inspiration-mobile-dark.png) | ![内容看板](docs/studio/media/readme-1622/02-content-mobile-dark.png) |
+
+| 排期月历 | 复盘统计 |
+| --- | --- |
+| ![排期月历](docs/studio/media/readme-1622/03-schedule-mobile-dark.png) | ![复盘统计](docs/studio/media/readme-1622/04-insights-mobile-dark.png) |
+
+| 风格与规则 | 画布项目 |
+| --- | --- |
+| ![风格与规则](docs/studio/media/readme-1622/05-styles-mobile-dark.png) | ![画布项目](docs/studio/media/readme-1622/06-canvases-mobile-dark.png) |
+
+| 画布编辑器 | 模型目录 |
+| --- | --- |
+| ![画布编辑器](docs/studio/media/readme-1622/07-canvas-editor-mobile-dark.png) | ![模型目录](docs/studio/media/readme-1622/08-models-mobile-dark.png) |
+
+| 任务记录 | 素材与原件 |
+| --- | --- |
+| ![任务记录](docs/studio/media/readme-1622/09-tasks-mobile-dark.png) | ![素材与原件](docs/studio/media/readme-1622/10-assets-mobile-dark.png) |
+
+| 创作案例 | 媒体服务设置 |
+| --- | --- |
+| ![创作案例](docs/studio/media/readme-1622/11-examples-mobile-dark.png) | ![媒体服务设置](docs/studio/media/readme-1622/12-media-settings-mobile-dark.png) |
+
+| 文字 AI 设置 | 外观与语言 |
+| --- | --- |
+| ![文字 AI 设置](docs/studio/media/readme-1622/13-writing-settings-mobile-dark.png) | ![外观与语言](docs/studio/media/readme-1622/14-appearance-mobile-dark.png) |
+
+| 数据与备份 | 本机存储 |
+| --- | --- |
+| ![数据与备份](docs/studio/media/readme-1622/15-data-backups-mobile-dark.png) | ![本机存储](docs/studio/media/readme-1622/16-storage-mobile-dark.png) |
+
+| 已知任务接管 | 安全清理 |
+| --- | --- |
+| ![已知任务接管](docs/studio/media/readme-1622/17-task-access-mobile-dark.png) | ![安全清理](docs/studio/media/readme-1622/18-maintenance-mobile-dark.png) |
+
+</details>
+
+<details>
+<summary>编辑、生成表单、模型详情与设置操作</summary>
+
+| 内容编辑：左侧对话与右侧成稿 | 媒体生成表单（未提交） |
+| --- | --- |
+| ![内容编辑：左侧对话与右侧成稿](docs/studio/media/readme-1622/20-content-studio.png) | ![媒体生成表单（未提交）](docs/studio/media/readme-1622/21-generation-form.png) |
+
+| 模型输入、规格与调用说明 | 模型能力对照 |
+| --- | --- |
+| ![模型输入、规格与调用说明](docs/studio/media/readme-1622/22-model-usage.png) | ![模型能力对照](docs/studio/media/readme-1622/23-model-comparison.png) |
+
+| 快捷设置 | 文字 AI 建议审核（同版演示响应） |
+| --- | --- |
+| ![快捷设置](docs/studio/media/readme-1622/24-quick-settings.png) | ![文字 AI 建议审核（同版演示响应）](docs/studio/media/readme-1622/27-ai-review.png) |
+
+</details>
+
+<details>
+<summary>English／Русский 手机宽度界面</summary>
+
+| English | Русский |
+| --- | --- |
+| ![English](docs/studio/media/readme-1622/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1622/26-russian-mobile.png) |
+
+</details>
+
+### GIF与操作录屏
+
+![当前工作区截图导览](docs/studio/media/readme-1622/current-workspace-tour.gif)
+
+[162.2实际操作录屏 MP4](docs/studio/media/studio-1622/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [本次截图来源与摘要](docs/studio/research/studio-implementation/readme-gallery-1622.json)。上方导览GIF由截图组成；录屏使用合成接口响应，不代表真实LLM或GPU生成验收。
+
+## 当前已知问题
+
+快捷设置跳转后可能仍覆盖目标页面；未保存的连接设置在切换分类时可能丢失；部分跨模块跳转会继承滚动位置。当前使用时请先保存配置，必要时关闭弹窗并滚回页面顶部。上轮复查的优化清单尚未作为新版本交付，本次文档更新不将其写成已实现功能，详见[手册现状说明](docs/studio/49-当前系统使用手册与完整截图.md#当前状态与已知问题)。
+
+## 原生开发与静态部署
+
+在本仓库根目录，使用原生Node/npm：
 
 ```powershell
 Set-Location web
@@ -84,10 +216,29 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-打开 `http://localhost:3000/studio/`。生产检查执行 `npm test`、`npm run messages:check`、`npm run typecheck`、`npm run build`，仅部署 `web/dist/`。不在构建环境中放Key。禁止本地Docker、WSL或虚拟机；高位HTTP端口由用户自行反代。静态更新不改原API、Worker、Admin或配置，不重启这些服务。
+打开 `http://localhost:3000/studio/`。生产检查：
 
-安装原生浏览器后运行`npm run smoke -- --browser=chromium`或`--browser=firefox`；可移植参数与性能对比命令见[文档46](docs/studio/46-20261201迭代实现与交付.md)。CI配置覆盖Windows原生Node22/24，远端运行状态与本地Node22证据分开。
+```powershell
+npm test
+npm run messages:check
+npm run typecheck
+npm run build
+```
 
-本轮实现/验证入口为[文档48](docs/studio/48-全站工作区一体化修复.md)，工作台融合基线为[文档45](docs/studio/45-自媒体灵感中心融合需求与实现.md)，既有API调用与部署细节见[文档21](docs/studio/21-独立画布部署与使用.md)，历史交付见[进度记录](docs/studio/10-开发进度与交付记录.md)。实际iOS/Android、Safari、真实文字服务及全模型/10～20台容量需分别验证；不能用合成浏览器结果替代。
+仅部署 `web/dist/`，不要把Key放进构建。当前托管方案使用独立静态网页和外部媒体API；仓库保留的上游其他目录不表示它们已经部署。禁止本地Docker、WSL或虚拟机。当前高位HTTP端口由部署者自行绑定域名/反代；静态发布不改原API、Worker或Admin。
 
-[原画布](https://github.com/basketikun/infinite-canvas) 与 [dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk) 均保留作者与MIT许可。参考仓库固定提交、模块改造和许可说明见文档45与47，发行包内含原画布、工作台与宿主主题的三份MIT声明。后续更新同步说明、受影响截图/演示和授权远端 `feat/independent-canvas`；不推上游、main或API分支。
+匹配原生浏览器版本后可运行 `npm run smoke -- --browser=chromium` 或 `--browser=firefox`。测试、发布、恢复及源码边界见[交付48](docs/studio/48-全站工作区一体化修复.md)和[独立部署21](docs/studio/21-独立画布部署与使用.md)。
+
+## 文档、目录与许可
+
+| 位置/文档 | 用途 |
+| --- | --- |
+| `web/` | 当前Web源码与静态构建 |
+| `docs/studio/` | 本项目文档、截图、演示和公开验收回执 |
+| [使用手册与完整截图49](docs/studio/49-当前系统使用手册与完整截图.md) | 本次整理的当前方案、全部截图、操作说明与现状 |
+| [全站统一交付48](docs/studio/48-全站工作区一体化修复.md) | 162.2准确实现、构建与公网验收 |
+| [迭代约束](docs/studio/20261201迭代文档.md) / [使用与实现46](docs/studio/46-20261201迭代实现与交付.md) | 需求边界、内容流程与原有实现依据 |
+| [API与部署21](docs/studio/21-独立画布部署与使用.md) / [进度10](docs/studio/10-开发进度与交付记录.md) | 既有接口及历史交付 |
+| [更新说明](CHANGELOG.studio.md) | 独立画布的变更记录 |
+
+原[无限画布](https://github.com/basketikun/infinite-canvas)、[dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk)及宿主主题保留作者和MIT许可，固定来源见文档45、47。当前功能分支为 `feat/independent-canvas`；文档与截图更新同步到用户授权仓库，不修改上游、main或原API分支。

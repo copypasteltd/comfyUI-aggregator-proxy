@@ -1,79 +1,211 @@
 # Lime Creator Desk · Infinite Canvas
 
-All pages share the first-view sidebar and workspace: inspiration, canvas, models, tasks, assets, examples and media/writing/appearance/backup settings use one light/dark design. See the [integration record](docs/studio/48-全站工作区一体化修复.md).
+[中文](README.md) · [Open workspace](http://43.165.167.179:39445/studio/desk) · [Complete manual and screenshot index](docs/studio/49-当前系统使用手册与完整截图.md)
 
-162.2 is live. 349 unit checks, desktop/mobile-width layout checks in three languages and both themes, and all 109 public release files passed verification.
+An independent Web adaptation of **infinite-canvas**, using the **dsh-media-desk** inspiration, content, schedule, insights and style interfaces. Canvas, models, tasks, assets, examples and settings share one sidebar and workspace. Chinese, English, Russian and light/dark themes are available.
 
-[Source-layout alignment](docs/studio/47-原仓库布局样式对齐.md) · [中文](README.md) · [Open desk](http://43.165.167.179:39445/studio/) · [Iteration, usage and evidence](docs/studio/46-20261201迭代实现与交付.md)
+**The deployed application remains 162.2.** This update changes documentation and screenshots only. Its existing release evidence records 349 unit checks, 1080 browser layout checks and 109 verified public release files; see the [exact release record](docs/studio/48-全站工作区一体化修复.md).
 
-[20261201 iteration requirements and development constraints](docs/studio/20261201迭代文档.md): implementation follows all 22 numbered work packages. See [document46](docs/studio/46-20261201迭代实现与交付.md) for behavior, measured tradeoffs and delivery evidence.
+## Preview
 
-An independent Web adaptation of the existing open-source infinite-canvas. A customizable inspiration homepage connects editorial content, styles, planning, insights and the original media canvas. The entire frontend shares the dsh-media-desk sidebar, workspace and host design, including the canvas editor and all media modules. Light/dark themes and Chinese, English and Russian remain available. Media generation continues through the existing ComfyUI Aggregator API, defaulting to `https://gen.sub2share.xyz`.
+| Inspiration | Canvas editor |
+| --- | --- |
+| ![Inspiration](docs/studio/media/readme-1622/01-inspiration-desktop.png) | ![Canvas](docs/studio/media/readme-1622/07-canvas-editor-desktop.png) |
 
-```text
-Capture ideas / source links / local originals
-                    ↓
-Manual editing ←→ User-configured writing AI → Review and apply
-                    ↓
-Script / article / cover / illustrations / storyboard
-                    ↓
-Existing media API → original task journal → linked canvas / originals
-                    ↓
-Local schedule → manual / CSV metrics → insights and writing rules
+| Model catalog | Writing AI settings |
+| --- | --- |
+| ![Models](docs/studio/media/readme-1622/08-models-desktop.png) | ![Writing settings](docs/studio/media/readme-1622/13-writing-settings-desktop.png) |
+
+## Architecture and boundaries
+
+```mermaid
+flowchart TD
+    U[User browser] --> W[Shared creative workspace]
+    W --> D[Ideas, content, schedule, insights and styles]
+    W --> C[Canvas, models, tasks, assets and examples]
+    D -->|Optional user configuration| T[OpenAI-compatible writing service]
+    C -->|Business Key and existing /v1/ endpoints| M[ComfyUI Aggregator media API]
+    M --> J[Asynchronous image, video, audio and 3D jobs]
+    J -->|Query, download and verify| L[Local copies in this browser]
+    D --> L
+    C --> L
 ```
 
-| Workspace | Behavior |
-| --- | --- |
-| Inspiration | Notes, quotes, source links and image/video/audio/GLB files; scattered canvas/feed, search, tags, keyword matches and pins; customize title, description and scatter/feed mode |
-| Content | Recover unblurred text drafts and review same-field conflicts; five-stage board/list; editable script/article, cover text/prompt, illustrations, storyboard/voiceover/duration, platform, writing language and style; undo, duplicate and export |
-| Writing AI | Configure an OpenAI-compatible URL, model and separate Key in the frontend; draft, revise, extract style, review metrics and ask the assistant; operation-specific response validation and complete field-by-field review before applying, with source revision protection; explicit connection testing; manual editing works without configuration |
-| Media canvas | Preserve the initial text snapshot, explicitly review canvas updates and create separate asset versions; restore unsent generation forms without submitting; generate cover/illustration/storyboard stills through original text-to-image models; use the existing canvas for published image/reference/video/audio/3D workflows, complete presets and exact declared input slots |
-| Schedule | Calendar, time, platform and next publication; drag or explicit selection; a local plan, without automatic social posting |
-| Insights | Manual/CSV metrics, platform/date filters, trend, details and account profiles; preview CSV imports and replacements; separate daily increments, cumulative snapshots and unknown basis; review scoped proposals before adding rules |
-| Styles | 15 localized presets, custom styles, writing samples and enabled rules; edit, copy, extract and export |
-| Existing pages | Model usage, original tasks, saved assets, 13 example types and canvas projects remain available; six mobile navigation items and full-width drawers |
+- **Canvas origin:** currently `http://43.165.167.179:39445/studio/`. This is an independent static frontend; the operator manages its domain and reverse proxy.
+- **Media origin:** defaults to `https://gen.sub2share.xyz`. The browser calls the existing service directly. Channels, Workflows, device queues and business Keys remain managed through the original Admin.
+- **Writing AI:** users configure a separate compatible origin, model and Key. Saving settings sends no model request. Drafting, revision, style extraction and insights run only after explicit action; returned suggestions require review before application.
+- **Local data:** work, projects and downloaded originals primarily live in this browser. Account cloud sync, automatic cross-device sync and automatic social publication are not current features.
+- **Media capabilities:** image generation, reference editing, video, audio and GLB/3D outputs follow the current Key's published models, slots, complete presets and permissions. Audio is also a ComfyUI Workflow output; lyrics, dialogue and reference-voice requirements come from the model contract.
+
+## Workspace and behavior
+
+| Module | Current behavior | Route |
+| --- | --- | --- |
+| Inspiration | Capture notes, quotes, links and local originals; scatter/feed modes, pinning, search, tags and homepage customization | `desk?view=home` |
+| Content | Five stages; script/article, cover, illustrations, shots, narration and durations; drafts, conflict review, undo and content packages | `desk?view=content` |
+| Schedule | Calendar, platform, time and publication plans, with drag and explicit selection | `desk?view=schedule` |
+| Insights | Manual/CSV metrics, import preview, platform/date scope and daily/cumulative/unknown basis | `desk?view=insights` |
+| Styles | 15 localized presets, custom styles, samples, enabled rules, copies and export | `desk?view=styles` |
+| Canvas | Projects, import/export, archive and pins; existing pan, zoom, nodes, connections and media composition | `canvas`, `canvas/:id` |
+| Models | Authorized catalog, Workflow notes, input roles, legal presets, parameters, request examples and comparison | `models` |
+| Tasks | This browser's submissions for the current connection, progress, queries, reconciliation, outputs and canvas links | `tasks` |
+| Assets | Downloaded originals, previews, selection, ZIP export and reference protection | `assets` |
+| Examples | 13 creative directions; open editable descriptions/references and match the current catalog | `library` |
+| Settings and maintenance | Media, writing, language/theme, backups, storage, known-task access and safe cleanup | `config`, `storage`, `task-access`, `maintenance.html` |
+
+All modules share the first-view sidebar and header. Canvas tools use the shared workspace header. Mobile Web keeps the sidebar and responsive panels.
 
 ## Getting started
 
-1. Capture and edit ideas immediately without a Key. Customize your homepage and organize stages in Content.
-2. For writing AI, open **Settings → Writing AI settings**. Enter your provider origin, prefixed `/v1` base or full `/chat/completions` URL, exact model name and writing Key. The browser calls it directly, so the provider must allow this page's origin. An HTTPS page needs a browser-accessible HTTPS writing endpoint.
-3. The writing Key stays in page memory by default; re-enter it after a reload. Saving it locally requires an explicit checkbox. Saving settings makes no request. Generate/revise explicitly, review every proposed plan field, including removed illustrations/shots, then Apply suggestion. A connection test discloses its fixed message and possible charge before sending. Writing and media connections never share Keys.
-4. Before media generation, enter the original media API origin and business Key on [Connection](http://43.165.167.179:39445/studio/config). Read available models, annotations and presets on [Models](http://43.165.167.179:39445/studio/models). Do not enter the canvas port, Admin path or ComfyUI 8188.
-5. Open a card for the original left-chat/right-bento studio. Its top-right Detailed editing gear provides extra fields and media actions. Enter cover, illustration or shot prompts, choose Generate visuals, select the original model and complete preset, then confirm submission. Send to canvas for free editing. Canvas changes require preview and explicit selection, preserving manual edits. New media versions require an explicit new task and quota use. Existing linked tasks retain their original body and idempotency key; unknown submissions are reconciled before continuing. Stopping browser waiting does not cancel a remote job.
-6. Use existing canvas forms for video, audio, reference editing and 3D. Follow actual media/text slots and presets; supply valid voice references, transcripts or four views where required.
-7. Plan publication locally and enter/import metrics to review results. Account details and source links are records; the app does not claim to have scraped platforms or published posts.
+1. **Capture and edit first.** No Key is needed for manual inspiration and writing. Settings → Data and backups includes homepage customization, captured originals and backups.
+2. **Connect media.** In Settings → Media service, enter the original service origin and business API Key. The default is `https://gen.sub2share.xyz`; do not enter the canvas port, `/admin` or ComfyUI on port 8188.
+3. **Choose available capabilities.** Read Models or open an Example. Dimensions, duration, reference roles, lyrics/dialogue and other fields follow the published Schema and presets, not guesses from model names.
+4. **Submit explicitly.** Use New creation in the canvas header or a content-editor media action. References are verified/uploaded first. The request, identity, publication digest and idempotency key are committed before the first submission.
+5. **Continue asynchronously.** Keep editing and use Tasks for queries and results. Unknown submissions are reconciled first; known jobs retain their original IDs. Stopping browser waiting does not cancel a remote job.
+6. **Keep outputs.** Downloaded originals can be used in Assets and canvases. Cloud expiration follows service metadata, normally eight hours after completion in the current design; local copies have independent retention. Export important work.
+7. **Optionally configure writing.** Settings → Writing AI accepts a service origin, prefixed `/v1` or full `/chat/completions` URL, model and separate Key. The provider must allow browser cross-origin calls. Tests disclose their fixed message and possible charge. Review returned text, illustrations and shots before applying.
+8. **Organize and review.** Plan dates and enter/import metrics. Updating a linked canvas snapshot requires preview and explicit selection; creating a new media version also requires explicit action.
 
-## Storage and credentials
+## Storage, Keys and backups
 
-Desk data, projects and assets primarily live in **this browser**, without cloud sync. Full desk backup includes layout, content, styles, rules, metrics, accounts and captured originals, excluding API Keys. Import verifies every file/hash, previews counts and layout effects, then requires confirmation to add fresh-ID copies with optional homepage layout. Undo remains available. ZIP runs in an owned background Worker with progress and stop controls. Export linked canvases and generated originals separately as canvas ZIPs. A content package never claims to contain outputs not yet downloaded.
-
-Text drafts are preserved separately on this device and compared with current saved text before committing. Unsent generation drafts are isolated by service, Key fingerprint and project; recovery contains no Key and never submits automatically. If browser storage fails, keep the page open and copy the text.
-
-Captured originals show byte size, SHA and references. Detaching a file never physically deletes it; unreferenced files remain available for undo and full backups, without a new automatic expiry. Sending captures to a canvas keeps their bytes and creates independent originals in the existing controlled store. Original jobs, bodies and keys remain in journal v5; databases are never cleared or downgraded. Cloud outputs normally expire eight hours after completion, according to metadata; local copies have independent retention. Export before changing domain, port or browser profile.
-
-An explicit writing call sends the selected content, samples and enabled rules to the chosen provider, plus user metrics for insights. It does not automatically send local media bytes or media credentials. Business fetches use `credentials: omit`, without an Admin session. No DSH host, direct ComfyUI connection, arbitrary plugin/Agent, canvas backend or second generation queue is introduced.
-
-## Pages and demo
-
-| Inspiration | Models |
+| Content | Location and policy |
 | --- | --- |
-| ![Inspiration](docs/studio/media/studio-1622/desktop-home-light.png) | ![Models](docs/studio/media/studio-1622/workspace-models-1280-light.png) |
+| Desk, projects and local task records | This browser's local database, retaining original identities, requests, idempotency keys and the complete v5 contract |
+| Media/writing Keys | Memory-only by default; local persistence requires explicit opt-in and Keys stay out of work backups |
+| Full desk backup | Layout, content, styles, rules, metrics, account records and captures; import verifies files then adds fresh-ID copies with optional homepage layout |
+| Canvas ZIP | Export linked canvases and their complete originals separately; a content package does not stand in for undownloaded outputs |
+| Cleanup | Detaching a reference does not delete a file. Safe cleanup checks references and editor occupancy; unknown states and legacy originals remain protected |
+| A new domain, port or browser | A separate browser origin/store; export before switching, then import there |
 
-| Canvas in the shared workspace | Unified settings |
+An explicit writing call sends selected content, samples and enabled rules, plus the chosen metrics for insights. Business requests use `credentials: omit`, without an Admin session. Save failures, conflicts, missing originals and unverified submissions stay visible; clearing a database is not a recovery step.
+
+## Complete current-system screenshots
+
+**44 screenshots:** 43 captured for this documentation update, plus one verified 162.2 writing-review screenshot reused from release acceptance. Expand the groups below to see every page and click images for full size. The [complete index](docs/studio/49-当前系统使用手册与完整截图.md) maps each view to its route.
+
+These are actual 162.2 interfaces, with deployed page bytes verified. Models, text and tasks use isolated example data. `.example` origins are documentation fixtures, not service addresses to enter. Your Key's live catalog determines model count and permissions. Mobile images use a 390×844 browser viewport; actual iPhone/Android devices are currently unavailable and are not claimed as accepted.
+
+<details>
+<summary>All 18 desktop views</summary>
+
+| Inspiration | Content board |
 | --- | --- |
-| ![Canvas](docs/studio/media/studio-1622/workspace-editor-1280-light.png) | ![Settings](docs/studio/media/studio-1622/workspace-config-tab-writing-1280-light.png) |
+| ![Inspiration](docs/studio/media/readme-1622/01-inspiration-desktop.png) | ![Content board](docs/studio/media/readme-1622/02-content-desktop.png) |
 
-| Mobile dark theme | Russian mobile view |
+| Schedule | Insights |
 | --- | --- |
-| ![Mobile models](docs/studio/media/studio-1622/workspace-models-390-dark.png) | ![Russian](docs/studio/media/studio-1622/mobile-home-ru-RU-dark.png) |
+| ![Schedule](docs/studio/media/readme-1622/03-schedule-desktop.png) | ![Insights](docs/studio/media/readme-1622/04-insights-desktop.png) |
 
-![Actual-page screenshot tour](docs/studio/media/studio-1622/workspace-tour.gif)
+| Styles and rules | Canvas projects |
+| --- | --- |
+| ![Styles and rules](docs/studio/media/readme-1622/05-styles-desktop.png) | ![Canvas projects](docs/studio/media/readme-1622/06-canvases-desktop.png) |
 
-[Recorded UI workflow](docs/studio/media/studio-1622/delivery-demo.mp4) · [Interactive recording GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [Implementation and verification](docs/studio/48-全站工作区一体化修复.md). Screenshots and recording use synthetic API replies and test media. Physical devices, real writing providers and GPU runs are separate from this frontend verification.
+| Canvas editor | Model catalog |
+| --- | --- |
+| ![Canvas editor](docs/studio/media/readme-1622/07-canvas-editor-desktop.png) | ![Model catalog](docs/studio/media/readme-1622/08-models-desktop.png) |
 
-## Native development and deployment
+| Task history | Assets and originals |
+| --- | --- |
+| ![Task history](docs/studio/media/readme-1622/09-tasks-desktop.png) | ![Assets and originals](docs/studio/media/readme-1622/10-assets-desktop.png) |
 
-From the independent `infinite-canvas` checkout, using native Node/npm:
+| Examples | Media connection |
+| --- | --- |
+| ![Examples](docs/studio/media/readme-1622/11-examples-desktop.png) | ![Media connection](docs/studio/media/readme-1622/12-media-settings-desktop.png) |
+
+| Writing AI settings | Appearance and language |
+| --- | --- |
+| ![Writing AI settings](docs/studio/media/readme-1622/13-writing-settings-desktop.png) | ![Appearance and language](docs/studio/media/readme-1622/14-appearance-desktop.png) |
+
+| Data and backups | Local storage |
+| --- | --- |
+| ![Data and backups](docs/studio/media/readme-1622/15-data-backups-desktop.png) | ![Local storage](docs/studio/media/readme-1622/16-storage-desktop.png) |
+
+| Known-task access | Safe cleanup |
+| --- | --- |
+| ![Known-task access](docs/studio/media/readme-1622/17-task-access-desktop.png) | ![Safe cleanup](docs/studio/media/readme-1622/18-maintenance-desktop.png) |
+
+</details>
+
+<details>
+<summary>All 18 mobile-width dark views</summary>
+
+| Inspiration | Content board |
+| --- | --- |
+| ![Inspiration](docs/studio/media/readme-1622/01-inspiration-mobile-dark.png) | ![Content board](docs/studio/media/readme-1622/02-content-mobile-dark.png) |
+
+| Schedule | Insights |
+| --- | --- |
+| ![Schedule](docs/studio/media/readme-1622/03-schedule-mobile-dark.png) | ![Insights](docs/studio/media/readme-1622/04-insights-mobile-dark.png) |
+
+| Styles and rules | Canvas projects |
+| --- | --- |
+| ![Styles and rules](docs/studio/media/readme-1622/05-styles-mobile-dark.png) | ![Canvas projects](docs/studio/media/readme-1622/06-canvases-mobile-dark.png) |
+
+| Canvas editor | Model catalog |
+| --- | --- |
+| ![Canvas editor](docs/studio/media/readme-1622/07-canvas-editor-mobile-dark.png) | ![Model catalog](docs/studio/media/readme-1622/08-models-mobile-dark.png) |
+
+| Task history | Assets and originals |
+| --- | --- |
+| ![Task history](docs/studio/media/readme-1622/09-tasks-mobile-dark.png) | ![Assets and originals](docs/studio/media/readme-1622/10-assets-mobile-dark.png) |
+
+| Examples | Media connection |
+| --- | --- |
+| ![Examples](docs/studio/media/readme-1622/11-examples-mobile-dark.png) | ![Media connection](docs/studio/media/readme-1622/12-media-settings-mobile-dark.png) |
+
+| Writing AI settings | Appearance and language |
+| --- | --- |
+| ![Writing AI settings](docs/studio/media/readme-1622/13-writing-settings-mobile-dark.png) | ![Appearance and language](docs/studio/media/readme-1622/14-appearance-mobile-dark.png) |
+
+| Data and backups | Local storage |
+| --- | --- |
+| ![Data and backups](docs/studio/media/readme-1622/15-data-backups-mobile-dark.png) | ![Local storage](docs/studio/media/readme-1622/16-storage-mobile-dark.png) |
+
+| Known-task access | Safe cleanup |
+| --- | --- |
+| ![Known-task access](docs/studio/media/readme-1622/17-task-access-mobile-dark.png) | ![Safe cleanup](docs/studio/media/readme-1622/18-maintenance-mobile-dark.png) |
+
+</details>
+
+<details>
+<summary>Editing, generation, model details and settings</summary>
+
+| Content studio: chat and draft | Media generation form, before submission |
+| --- | --- |
+| ![Content studio: chat and draft](docs/studio/media/readme-1622/20-content-studio.png) | ![Media generation form, before submission](docs/studio/media/readme-1622/21-generation-form.png) |
+
+| Model inputs, presets and usage | Model comparison |
+| --- | --- |
+| ![Model inputs, presets and usage](docs/studio/media/readme-1622/22-model-usage.png) | ![Model comparison](docs/studio/media/readme-1622/23-model-comparison.png) |
+
+| Quick settings | Writing AI proposal review, same-release synthetic response |
+| --- | --- |
+| ![Quick settings](docs/studio/media/readme-1622/24-quick-settings.png) | ![Writing AI proposal review, same-release synthetic response](docs/studio/media/readme-1622/27-ai-review.png) |
+
+</details>
+
+<details>
+<summary>English and Russian mobile views</summary>
+
+| English | Русский |
+| --- | --- |
+| ![English](docs/studio/media/readme-1622/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1622/26-russian-mobile.png) |
+
+</details>
+
+### GIF and recording
+
+![Current workspace screenshot tour](docs/studio/media/readme-1622/current-workspace-tour.gif)
+
+[Recorded 162.2 workflow MP4](docs/studio/media/studio-1622/delivery-demo.mp4) · [Recording GIF](docs/studio/media/studio-1622/delivery-demo.gif) · [Screenshot provenance and hashes](docs/studio/research/studio-implementation/readme-gallery-1622.json). The embedded tour is composed of screenshots; the recording uses synthetic API replies and does not establish real LLM/GPU acceptance.
+
+## Known current issues
+
+Quick settings can remain over a destination after navigation; switching settings categories can discard unsaved connection edits; some cross-module navigation inherits scroll position. Save configurations before switching, close an outstanding dialog if needed and scroll to the page top. The previous optimization list has not shipped as a new product release. This documentation update does not present it as implemented; see the [current-state notes](docs/studio/49-当前系统使用手册与完整截图.md#当前状态与已知问题).
+
+## Native development and static deployment
+
+From this checkout, using native Node/npm:
 
 ```powershell
 Set-Location web
@@ -84,10 +216,29 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-Open `http://localhost:3000/studio/`. Run `npm test`, `npm run messages:check`, `npm run typecheck` and `npm run build` for production validation; deploy only `web/dist/`. Never put Keys into a build. Local Docker, WSL and virtual machines are prohibited. The user manages domain reverse proxying for the existing high HTTP port. Static updates do not change or restart the API, Workers, Admin or service configuration.
+Open `http://localhost:3000/studio/`. Production checks:
 
-[Document46](docs/studio/46-20261201迭代实现与交付.md) describes the current implementation and evidence; [document45](docs/studio/45-自媒体灵感中心融合需求与实现.md) retains the initial desk integration, [document21](docs/studio/21-独立画布部署与使用.md) covers exact original endpoints and deployment, and [progress](docs/studio/10-开发进度与交付记录.md) retains history. Real iOS/Android, Safari, user-selected text providers and all-model/10–20-device capacity remain separate validation; synthetic browser checks do not establish them.
+```powershell
+npm test
+npm run messages:check
+npm run typecheck
+npm run build
+```
 
-Credit [infinite-canvas](https://github.com/basketikun/infinite-canvas) and [dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk), retaining the canvas, desk and host-theme MIT notices. Frozen revisions and adapted modules are documented in documents45 and47. Updates include release notes and affected screenshots/recordings on the authorized `feat/independent-canvas` remote branch, without pushing upstream, main or API branches.
+Deploy only `web/dist/` and never put Keys in a build. The hosted design uses the static frontend and external media API; retained upstream directories do not mean those services are deployed. Local Docker, WSL and VMs are prohibited. The operator configures the domain/reverse proxy for the existing high HTTP port. Static publication leaves the original API, Workers and Admin intact.
 
-Native browser checks are available through `npm run smoke -- --browser=chromium` or `--browser=firefox` after installing the matching Playwright browsers. Portable arguments and the performance command are documented in [document46](docs/studio/46-20261201迭代实现与交付.md). Windows CI declares Node22/24; remote CI results are distinct from locally observed Node22 checks.
+With matching native browsers installed, run `npm run smoke -- --browser=chromium` or `--browser=firefox`. Exact tests, publication, recovery and boundaries are in [release 48](docs/studio/48-全站工作区一体化修复.md) and [deployment 21](docs/studio/21-独立画布部署与使用.md).
+
+## Documentation, directories and licenses
+
+| Location/document | Purpose |
+| --- | --- |
+| `web/` | Current Web source and static build |
+| `docs/studio/` | Project documents, screenshots, demos and public receipts |
+| [Manual and complete gallery 49](docs/studio/49-当前系统使用手册与完整截图.md) | Current design, all screenshots, behavior and known issues |
+| [Shared-workspace delivery 48](docs/studio/48-全站工作区一体化修复.md) | Exact162.2 implementation, build and public acceptance |
+| [Iteration constraints](docs/studio/20261201迭代文档.md) / [implementation 46](docs/studio/46-20261201迭代实现与交付.md) | Scope, editorial flows and implementation background |
+| [API/deployment 21](docs/studio/21-独立画布部署与使用.md) / [progress 10](docs/studio/10-开发进度与交付记录.md) | Existing endpoints and release history |
+| [Release notes](CHANGELOG.studio.md) | Independent canvas changes |
+
+Credit [infinite-canvas](https://github.com/basketikun/infinite-canvas), [dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk) and the host theme, retaining their authors and MIT notices. Frozen sources are documented in documents 45 and 47. The authorized branch is `feat/independent-canvas`; documentation and screenshots sync there, without changing upstream, main or API branches.
