@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Open desk](http://43.165.167.179:39445/studio/) · [Architecture, usage and evidence](docs/studio/45-自媒体灵感中心融合需求与实现.md)
 
+[20261201 iteration requirements and development constraints](docs/studio/20261201迭代文档.md): priorities, dependencies, acceptance and scope; application remains159.1.
+
 An independent Web adaptation of the existing open-source infinite-canvas. A customizable inspiration homepage connects editorial content, styles, planning, insights and the original media canvas. It uses the supplied 04·Lime design in light/dark themes and Chinese, English and Russian. Media generation continues through the existing ComfyUI Aggregator API, defaulting to `https://gen.sub2share.xyz`.
 
 ```text

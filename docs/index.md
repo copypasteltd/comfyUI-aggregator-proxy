@@ -2,6 +2,8 @@
 
 ## Independent ComfyUI canvas
 
+- [20261201 iteration plan and development constraints](studio/20261201迭代文档.md): 22 optimization packages, 3 validation tracks, existing baseline, acceptance, dependencies, batches and API boundaries. Planning only; application remains159.1.
+
 - [159.1 creator desk](studio/45-自媒体灵感中心融合需求与实现.md): customizable inspiration, editorial workflows, user-configured writing AI, three languages, Lime themes and bounded Web evidence.
 
 - [Follow-up158.1 optimization review](studio/44-158版复查与系统优化建议.md): two reproduced state-consistency defects, optimization candidates and validation boundaries. Historical assessment;159.1 implementation and current evidence are in document45.

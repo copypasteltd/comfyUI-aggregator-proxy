@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 20261201 · 迭代规划（仅文档） / Iteration plan (documentation only)
+
+整理159.1已交付基线、22个优化工作包和3个独立验证专项，明确优先级、依据、依赖、验收、批次及16条开发约束；条件扩展与原API协同单列。规划不触发产品开发/构建/部署，产品仍159.1。见[20261201迭代文档](docs/studio/20261201迭代文档.md)。
+
+Consolidate the 159.1 baseline, 22 optimization packages and 3 validation tracks, with priorities, evidence, dependencies, acceptance, batches and development constraints. Keep conditional extensions and original API coordination separate. Documentation only; no new product build or deployment. See the [iteration plan](docs/studio/20261201迭代文档.md).
+
 ## 159.1 · 灵感与自媒体工作台 / Inspiration and creator desk
 
 [新增] 基于dsh-media-desk的编辑工作流与MIT来源，提供可自定义灵感首页、内容看板、脚本/封面/配图/分镜、排期、手工/CSV复盘、15个风格与规则；文字AI由用户在前端独立配置，默认内存Key，支持明确记住和移除，结果审核后应用。[调整] 现有画布/模型/任务/素材/案例与新工作台统一中英俄和青柠明暗、移动Web布局。[修复] 目录刷新旧响应覆盖新目录、多标签收藏丢更新，以及灵感卡片按钮被平移手势接管。原媒体API、Worker、Admin及日志v5不变；媒体适配复用原冻结请求与幂等键。验证、数据边界和发布状态见[文档45](docs/studio/45-自媒体灵感中心融合需求与实现.md)。
