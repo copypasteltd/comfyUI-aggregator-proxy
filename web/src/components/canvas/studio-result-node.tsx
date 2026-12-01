@@ -1,3 +1,4 @@
+import { s, useStudioTranslation } from "@/i18n/studio";
 import { useEffect, useState } from "react";
 import { App, Button, Popconfirm } from "antd";
 import { Box, Download, RefreshCw, Sparkles } from "lucide-react";
@@ -13,6 +14,7 @@ import { StudioModel3dPreview } from "@/components/studio-model3d-preview";
 import { canReadTask } from "@/services/studio-task-access";
 
 function TaskContent({ ctx }: { ctx: CanvasNodeContext }) {
+    useStudioTranslation();
     const [intent, setIntent] = useState<Intent>();
     const [busy, setBusy] = useState(false);
     const client = useStudioStore((state) => state.client);
@@ -29,35 +31,36 @@ function TaskContent({ ctx }: { ctx: CanvasNodeContext }) {
     }, [ctx.node.metadata?.studioIntentId, client]);
     const act = async (work: () => Promise<unknown>) => {
         if (busy) return; setBusy(true);
-        try { await work(); } catch (reason) { message.error(reason instanceof Error ? reason.message : "操作未确认"); }
+        try { await work(); } catch (reason) { message.error(reason instanceof Error ? reason.message : s("操作未确认")); }
         finally { setBusy(false); }
     };
     return <div className="studio-node-card" style={{ color: ctx.theme.node.text }} onPointerDown={(event) => event.stopPropagation()} onWheel={(event) => event.stopPropagation()}>
-        <Sparkles size={26} /><strong>{intent?.job ? jobStatusLabels[intent.job.status] || intent.job.status : intent?.stage === "prepared" && !intent.recovered ? "已保存，待提交" : "提交记录待核对"}</strong>
-        {intent?.batch && <small>批次第 {intent.batch.index + 1}/{intent.batch.total} 项</small>}
-        <small>{intent?.job?.id || "请连接创建此任务的原服务与 Key"}</small>
-        {intent?.error && <p role="status">{intent.error}{intent.pollPaused ? "。自动查询已暂停，可手动继续。" : ""}</p>}
+        <Sparkles size={26} /><strong>{intent?.job ? s(jobStatusLabels[intent.job.status]) || intent.job.status : intent?.stage === "prepared" && !intent.recovered ? s("已保存，待提交") : s("提交记录待核对")}</strong>
+        {intent?.batch && <small>{s("批次第")}{intent.batch.index + 1}/{intent.batch.total} {s("项")}</small>}
+        <small>{intent?.job?.id || s("请连接创建此任务的原服务与 Key")}</small>
+        {intent?.error && <p role="status">{intent.error}{intent.pollPaused ? s("。自动查询已暂停，可手动继续。") : ""}</p>}
         {intent?.job?.error && <p role="status">{intent.job.error.message || intent.job.error.code}</p>}
         {intent && <div className="studio-actions">
-            {intent.stage === "submitting" && <Button size="small" onClick={() => { stopLocalWait(intent.id); message.info("已停止本页等待，远端任务状态仍需核对"); }}>停止本页等待</Button>}
-            <Button size="small" disabled={!intent.job && intent.stage === "prepared" && !intent.recovered && !releaseGuard} title={!releaseGuard && intent.stage === "prepared" ? "服务未声明发布校验，原请求仍未发送" : undefined} loading={busy} icon={<RefreshCw size={13} />} onClick={() => void act(() => intent.job ? refreshIntent(intent.id) : intent.stage === "prepared" && !intent.recovered ? submitIntent(intent.id) : lookupIntent(intent.id))}>{intent.job ? "继续查询" : intent.stage === "prepared" && !intent.recovered ? "提交已保存请求" : "只读核对原提交"}</Button>
-            {intent.job && !terminalStatuses.has(intent.job.status) && <Popconfirm title="请求取消原任务？" description="等待服务端确认后才显示已取消。" onConfirm={() => act(() => cancelIntent(intent.id))}><Button size="small" loading={busy}>取消</Button></Popconfirm>}
-            {intent.job?.status === "succeeded" && intent.job.artifacts?.map((artifact) => <Button size="small" key={artifact.id} type="primary" loading={busy} onClick={() => void act(() => saveResult(intent.id, artifact.id))}>载入产物</Button>)}
+            {intent.stage === "submitting" && <Button size="small" onClick={() => { stopLocalWait(intent.id); message.info(s("已停止本页等待，远端任务状态仍需核对")); }}>{s("停止本页等待")}</Button>}
+            <Button size="small" disabled={!intent.job && intent.stage === "prepared" && !intent.recovered && !releaseGuard} title={!releaseGuard && intent.stage === "prepared" ? s("服务未声明发布校验，原请求仍未发送") : undefined} loading={busy} icon={<RefreshCw size={13} />} onClick={() => void act(() => intent.job ? refreshIntent(intent.id) : intent.stage === "prepared" && !intent.recovered ? submitIntent(intent.id) : lookupIntent(intent.id))}>{intent.job ? s("继续查询") : intent.stage === "prepared" && !intent.recovered ? s("提交已保存请求") : s("只读核对原提交")}</Button>
+            {intent.job && !terminalStatuses.has(intent.job.status) && <Popconfirm title={s("请求取消原任务？")} description={s("等待服务端确认后才显示已取消。")} onConfirm={() => act(() => cancelIntent(intent.id))}><Button size="small" loading={busy}>{s("取消")}</Button></Popconfirm>}
+            {intent.job?.status === "succeeded" && intent.job.artifacts?.map((artifact) => <Button size="small" key={artifact.id} type="primary" loading={busy} onClick={() => void act(() => saveResult(intent.id, artifact.id))}>{s("载入产物")}</Button>)}
         </div>}
-        {intent?.job?.status === "succeeded" && <small>云端产物有保留期限，请及时载入或保存原件。</small>}
+        {intent?.job?.status === "succeeded" && <small>{s("云端产物有保留期限，请及时载入或保存原件。")}</small>}
     </div>;
 }
 
 function Model3dContent({ ctx }: { ctx: CanvasNodeContext }) {
+    useStudioTranslation();
     const { message } = App.useApp();
     return <div className="studio-node-card" onPointerDown={(event) => event.stopPropagation()}>
-        <Box size={56} strokeWidth={1} /><strong>3D 模型 · GLB</strong><span>{((ctx.node.metadata?.bytes || 0) / 1024 / 1024).toFixed(2)} MiB · 已存本机</span>
+        <Box size={56} strokeWidth={1} /><strong>{s("3D 模型 · GLB")}</strong><span>{((ctx.node.metadata?.bytes || 0) / 1024 / 1024).toFixed(2)} {s("MiB · 已存本机")}</span>
         {ctx.node.metadata?.storageKey && <StudioModel3dPreview storageKey={ctx.node.metadata.storageKey} name={ctx.node.metadata.studioContentId || ctx.node.id} bytes={ctx.node.metadata.bytes || 0} />}
         <Button icon={<Download size={15} />} onClick={() => void (async () => {
             const blob = ctx.node.metadata?.storageKey ? await getMediaBlob(ctx.node.metadata.storageKey) : undefined;
-            if (!blob || blob.type !== "model/gltf-binary") throw new Error("GLB 原件不可读；服务产物需使用原服务和 Key，导入的离线快照需包含文件");
+            if (!blob || blob.type !== "model/gltf-binary") throw new Error(s("GLB 原件不可读；服务产物需使用原服务和 Key，导入的离线快照需包含文件"));
             saveAs(blob, `${ctx.node.metadata?.studioContentId || ctx.node.id}.glb`);
-        })().catch((reason) => message.error(reason instanceof Error ? reason.message : "原件读取失败"))}>保存 GLB 原件</Button>
+        })().catch((reason) => message.error(reason instanceof Error ? reason.message : s("原件读取失败")))}>{s("保存 GLB 原件")}</Button>
     </div>;
 }
 

@@ -1,0 +1,126 @@
+.desk-page { max-width: 1500px; width: 100%; min-width: 0; margin: auto; padding: 44px 40px 64px; color: var(--ink); }
+.desk-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
+.desk-heading > div { min-width: 0; }
+.desk-heading h1 { margin: 14px 0 18px; max-width: 780px; font-size: clamp(32px, 4.2vw, 62px); line-height: 1.1; font-weight: 800; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.desk-heading p { max-width: 670px; color: var(--ink2); line-height: 1.8; }
+.desk-workspaces { display: flex; gap: 18px; justify-content: space-between; align-items: center; padding: 12px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.desk-workspaces nav { min-width: 0; display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; }
+.desk-workspaces nav button { flex-shrink: 0; border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.desk-workspaces nav button.active { color: var(--studio-on-lime); background: var(--lime); }
+.desk-workspaces > .ant-btn { flex-shrink: 0; }
+.desk-home-sections { display: grid; grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr); gap: 24px; }
+.desk-section { min-width: 0; }
+.desk-section-capture, .desk-section-ideas, .desk-section-summary { grid-column: 1 / -1; }
+.desk-section .studio-card { height: 100%; }
+.desk-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; min-width: 0; }
+.desk-section-heading h2 { font-size: 21px; line-height: 1.4; font-weight: 750; margin: 0; }
+.desk-section-heading h2 span { font-weight: 400; font-size: 14px; color: var(--ink3); }
+.desk-section-heading .ant-input-affix-wrapper { max-width: 340px; }
+.desk-capture { display: flex; flex-direction: column; gap: 18px; }
+.desk-capture.is-compact { padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
+.desk-capture.is-compact .ant-input { background: transparent; border: none; box-shadow: none; font-size: 23px; line-height: 1.55; padding: 0; }
+.desk-capture-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.desk-capture-footer > span { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: 12px; color: var(--ink2); }
+.desk-file-action { display: inline-flex; gap: 8px; align-items: center; min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 650; color: var(--ink); }
+.desk-file-action input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.desk-file-action:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.desk-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 18px; }
+.desk-idea-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; min-width: 0; box-shadow: 0 3px 14px color-mix(in srgb, var(--ink) 4%, transparent); }
+.desk-idea-card.is-pinned { border-color: var(--ink2); }
+.desk-card-heading { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 12px; }
+.desk-card-heading .studio-actions { margin: 0; gap: 2px; }
+.desk-icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 9px; }
+.desk-icon-button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.desk-drag { cursor: grab; touch-action: none; }
+.desk-card-open { display: block; width: 100%; text-align: left; }
+.desk-card-open h3 { font-size: 18px; font-weight: 750; line-height: 1.5; margin: 0 0 10px; overflow-wrap: anywhere; }
+.desk-card-open p { font-size: 13px; line-height: 1.8; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.desk-card-open small { display: block; font-size: 11px; color: var(--ink3); margin-top: 16px; }
+.desk-card-image { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; margin-bottom: 14px; }
+.desk-kind-quote .desk-card-open h3 { font-size: 23px; line-height: 1.4; }
+.desk-tags { display: flex; flex-wrap: wrap; gap: 9px; font-size: 11px; color: var(--ink2); margin-top: 12px; }
+.desk-file-name { display: block; overflow-wrap: anywhere; font-size: 12px; margin: 10px 0; }
+.desk-empty { border: 1px dashed var(--line); border-radius: 24px; padding: 44px 20px; text-align: center; }
+.desk-empty > svg { margin: 0 auto 10px; color: var(--ink2); }
+.desk-scatter { height: 560px; max-height: 70dvh; position: relative; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+.desk-scatter-reset { position: absolute; right: 14px; bottom: 14px; }
+.desk-recent-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.desk-recent-projects button { display: grid; grid-template-columns: 24px minmax(0, 1fr); text-align: left; gap: 8px; padding: 16px 12px; border: 1px solid var(--line); border-radius: 14px; }
+.desk-recent-projects strong { overflow-wrap: anywhere; }
+.desk-recent-projects small { color: var(--ink2); font-size: 11px; grid-column: 2; }
+.desk-next > svg { margin-bottom: 16px; }
+.desk-text-button { display: block; text-align: left; font-weight: 650; overflow-wrap: anywhere; }
+.desk-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+.desk-metrics > div { border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; background: var(--card); }
+.desk-metrics span { color: var(--ink2); font-size: 12px; }
+.desk-metrics strong { display: block; margin-top: 8px; font-size: 30px; font-weight: 750; }
+.desk-backup-bar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 22px; }
+.desk-backup-bar > span { flex: 1; color: var(--ink2); font-size: 12px; }
+.desk-backup-note { margin-top: 14px; }
+.desk-layout-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+.desk-drawer .ant-drawer-title > span { display: flex; gap: 10px; align-items: center; }
+.desk-drawer .ant-drawer-body { overscroll-behavior: contain; }
+.desk-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.desk-editor-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.desk-plan-card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; gap: 16px; }
+.desk-original-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.desk-original-previews figcaption { font-size: 12px; overflow-wrap: anywhere; margin-bottom: 12px; }
+.desk-ai-result { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 22px; border-top: 1px solid var(--line); line-height: 1.9; }
+.desk-ai-result h3 { font-size: 22px; margin-bottom: 16px; }
+.desk-ai-result p { margin-bottom: 16px; }
+.desk-schedule-grid, .desk-style-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.desk-calendar-cell { min-height: 10px; }
+.desk-calendar-cell button { display: block; width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; border-radius: 5px; font-size: 10px; padding: 2px; background: var(--lime); color: var(--studio-on-lime); }
+.desk-agenda-item { padding: 14px 0; border-top: 1px solid var(--line); }
+.desk-agenda-item p { font-size: 12px; line-height: 1.8; color: var(--ink2); }
+.desk-insights { display: flex; flex-direction: column; gap: 24px; }
+.desk-insights > .studio-controls { margin: 0; }
+.desk-trend { width: 100%; height: auto; color: var(--ink); }
+.desk-scroll-table { overflow: auto; max-width: 100%; }
+.desk-scroll-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.desk-scroll-table th, .desk-scroll-table td { padding: 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.desk-scroll-table caption { text-align: left; padding: 16px; }
+.desk-style-list { display: grid; gap: 8px; max-height: 68dvh; overflow: auto; }
+.desk-style-list button { display: flex; flex-direction: column; gap: 8px; text-align: left; border-radius: 12px; padding: 16px; border: 1px solid transparent; }
+.desk-style-list button.active { border-color: var(--ink); }
+.desk-style-list button span { font-size: 12px; color: var(--ink2); line-height: 1.8; }
+.desk-rule { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+.desk-account { border-top: 1px solid var(--line); padding: 16px 0; }
+.desk-account h3 { font-weight: 750; }
+.desk-account p { font-size: 13px; color: var(--ink2); line-height: 1.8; }
+.desk-media-target { padding: 14px 0; border-top: 1px solid var(--line); }
+.desk-media-target p { margin-top: 10px; line-height: 1.8; font-size: 12px; color: var(--ink2); overflow-wrap: anywhere; }
+.desk-kanban { display: flex; gap: 16px; max-width: 100%; overflow-x: auto; align-items: flex-start; padding-bottom: 16px; overscroll-behavior-x: contain; }
+.desk-kanban > section { width: 250px; flex-shrink: 0; }
+.desk-kanban h2 { font-size: 14px; margin-bottom: 16px; font-weight: 750; }
+.desk-kanban .desk-idea-card { margin-bottom: 14px; }
+.desk-page button:focus-visible, .desk-drawer button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 1023px) { .desk-home-sections, .desk-schedule-grid, .desk-style-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+    .desk-page { padding: 24px 16px 40px; }
+    .desk-heading { display: block; margin-bottom: 20px; }
+    .desk-heading h1 { font-size: 34px; line-height: 1.2; }
+    .desk-heading > .studio-actions { margin-top: 18px; }
+    .desk-heading .ant-btn { min-height: 44px; }
+    .desk-workspaces { display: block; padding-bottom: 16px; }
+    .desk-workspaces nav { margin-bottom: 12px; }
+    .desk-workspaces nav button { min-height: 44px; padding: 10px 14px; }
+    .desk-capture.is-compact { padding: 20px; }
+    .desk-capture.is-compact .ant-input { font-size: 18px !important; }
+    .desk-section-heading { flex-wrap: wrap; }
+    .desk-section-heading > .studio-actions { width: 100%; }
+    .desk-section-heading .ant-input-affix-wrapper { min-width: 0; flex: 1; }
+    .desk-scatter { height: 480px; }
+    .desk-recent-projects { grid-template-columns: minmax(0, 1fr); }
+    .desk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desk-drawer .ant-drawer-header { flex-wrap: wrap; }
+    .desk-drawer .ant-drawer-extra { margin-inline-start: 0; }
+    .desk-drawer .ant-drawer-body { padding: 20px 16px; }
+    .desk-drawer .ant-input, .desk-drawer textarea, .desk-drawer .ant-select { font-size: 16px; }
+    .desk-drawer .ant-btn { min-height: 44px; white-space: normal; height: auto; }
+    .desk-editor-meta { grid-template-columns: minmax(0, 1fr); }
+    .desk-rule { grid-template-columns: auto minmax(0, 1fr); }
+    .desk-rule > .ant-btn { grid-column: 2; justify-self: start; }
+    .desk-scroll-table { -webkit-overflow-scrolling: touch; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-page *, .desk-drawer * { scroll-behavior: auto; } }

@@ -1,3 +1,4 @@
+import { s } from "@/i18n/studio";
 import equal from "fast-deep-equal";
 import { taskTypes, type AccessPolicy, type Capability, type CatalogModel, type JobRequest, type JsonObject, type ModelUsage, type Preset, type PublishedModel } from "./types";
 import { validateModelSchema } from "./schema-rpc";
@@ -23,7 +24,7 @@ export function presetParameters(usage: ModelUsage, preset: Preset): JsonObject 
 
 export function describePreset(preset: Preset): string {
     const quality: Record<string, string> = { draft: "草稿", standard: "标准", high: "高质量" };
-    return Object.entries(preset).map(([key, value]) => key === "quality" ? quality[String(value)] || String(value) : key === "seconds" ? `${value} 秒` : key === "sample_rate" ? `${value} Hz` : key === "channels" ? `${value} 声道` : String(value)).join(" · ");
+    return Object.entries(preset).map(([key, value]) => key === "quality" ? s(quality[String(value)]) || String(value) : key === "seconds" ? s("{{seconds}} 秒", { seconds: value }) : key === "sample_rate" ? `${value} Hz` : key === "channels" ? s("{{count}} 声道", { count: value }) : String(value)).join(" · ");
 }
 
 // Advisory UI restrictions come only from this Key's published access policy.

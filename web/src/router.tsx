@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import { MANAGED_STUDIO } from "@/constant/studio";
 import StudioLayout from "@/layouts/studio-layout";
+import { s, useStudioTranslation } from "@/i18n/studio";
 
 const UserLayout = lazy(() => import("@/layouts/user-layout"));
 const CanvasPage = lazy(() => import("@/pages/canvas"));
@@ -20,15 +21,18 @@ const StudioAssetsPage = lazy(() => import("@/pages/studio/assets"));
 const StudioStoragePage = lazy(() => import("@/pages/studio/storage"));
 const StudioTaskAccessPage = lazy(() => import("@/pages/studio/task-access"));
 const StudioExamplesPage = lazy(() => import("@/pages/studio/examples"));
+const DeskPage = lazy(() => import("@/pages/studio/desk"));
 
 function RoutesLayout() {
-    const content = <Suspense fallback={<div className="studio-route-loading" role="status">正在打开画布…</div>}><Outlet /></Suspense>;
+    useStudioTranslation();
+    const content = <Suspense fallback={<div className="studio-route-loading" role="status">{s("正在打开画布…")}</div>}><Outlet /></Suspense>;
     return MANAGED_STUDIO ? <StudioLayout>{content}</StudioLayout> : <Suspense fallback={null}><UserLayout>{content}</UserLayout></Suspense>;
 }
 
 export const router = createBrowserRouter([
     { element: <RoutesLayout />, children: [
-        { path: "/", element: MANAGED_STUDIO ? <Navigate to="/canvas" replace /> : <HomePage /> },
+        { path: "/", element: MANAGED_STUDIO ? <Navigate to="/desk" replace /> : <HomePage /> },
+        { path: "/desk", element: MANAGED_STUDIO ? <DeskPage /> : <Navigate to="/canvas" replace /> },
         { path: "/canvas", element: <CanvasPage /> },
         { path: "/canvas/:id", element: <CanvasProjectPage /> },
         { path: "/config", element: MANAGED_STUDIO ? <ConnectionPage /> : <ConfigPage /> },

@@ -4,8 +4,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { App, ConfigProvider } from "antd";
 import enUS from "antd/es/locale/en_US";
 import zhCN from "antd/es/locale/zh_CN";
+import ruRU from "antd/es/locale/ru_RU";
 import dayjs from "dayjs";
 import "dayjs/locale/zh-cn";
+import "dayjs/locale/ru";
 import { useTranslation } from "react-i18next";
 
 import { ClientRootInit } from "@/components/layout/client-root-init";
@@ -38,13 +40,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         document.documentElement.lang = locale;
-        document.title = MANAGED_STUDIO ? "青柠画布 · Comfy Studio" : t("meta.title");
+        document.title = MANAGED_STUDIO ? (locale === "zh-CN" ? "青柠画布 · 灵感中心" : locale === "ru-RU" ? "Лаймовый холст · Идеи" : "Lime Canvas · Inspiration") : t("meta.title");
         document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.description"));
-        dayjs.locale(locale === "zh-CN" ? "zh-cn" : "en");
+        dayjs.locale(locale === "zh-CN" ? "zh-cn" : locale === "ru-RU" ? "ru" : "en");
     }, [locale, t]);
 
     return (
-        <ConfigProvider locale={locale === "zh-CN" ? zhCN : enUS} theme={getAntThemeConfig(dark)}>
+        <ConfigProvider locale={locale === "zh-CN" ? zhCN : locale === "ru-RU" ? ruRU : enUS} theme={getAntThemeConfig(dark)}>
                 <App message={MANAGED_STUDIO ? { top: 88 } : undefined}>
                     <QueryClientProvider client={queryClient}>
                         <ClientRootInit>{children}</ClientRootInit>

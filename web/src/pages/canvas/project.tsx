@@ -1,3 +1,4 @@
+import { s, useStudioTranslation } from "@/i18n/studio";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent as ReactChangeEvent, DragEvent as ReactDragEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -150,6 +151,7 @@ function applyGeneratedVideo(item: CanvasNodeData, video: UploadedFile, extra: C
 }
 
 export default function CanvasPage() {
+    useStudioTranslation();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -175,6 +177,7 @@ function measureFocusFrame(container: HTMLDivElement | null, nodeId: string) {
 }
 
 function InfiniteCanvasPage() {
+    useStudioTranslation();
     const { message, modal } = App.useApp();
     const downloadOriginal = useCanvasOriginalDownload();
     const { t } = useTranslation();
@@ -899,7 +902,7 @@ function InfiniteCanvasPage() {
             const allIds = new Set(ids);
             if (MANAGED_STUDIO) {
                 try { await Promise.all(nodesRef.current.filter((node) => allIds.has(node.id) && node.metadata?.studioIntentId).map((node) => updateIntent(node.metadata!.studioIntentId!, (intent) => ({ ...intent, canvas: intent.canvas ? { ...intent.canvas, detached: true } : undefined })))); }
-                catch { message.error("任务日志未能保存，已保留节点；删除节点不会取消远端任务"); return; }
+                catch { message.error(s("任务日志未能保存，已保留节点；删除节点不会取消远端任务")); return; }
             }
             setNodes((prev) => {
                 const next = prev.filter((node) => !allIds.has(node.id));

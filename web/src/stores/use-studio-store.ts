@@ -30,6 +30,8 @@ type StudioState = {
 };
 const storage = localforage.createInstance({ name: "comfy-aggregator-studio", storeName: "profiles", driver: localforage.INDEXEDDB });
 let connectionRevision = 0;
+let catalogRevision = 0;
+let refreshing: AbortController | undefined;
 let hydration: Promise<void> | undefined;
 const saveProfiles = (profiles: StudioProfile[], activeProfileId: string) => storage.setItem("connections", { version: 1, profiles, activeProfileId });
 
@@ -52,6 +54,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         return hydration;
     },
     connect: async (origin, key, remember, name, profileId) => {
+        refreshing?.abort();
         const revision = ++connectionRevision;
         set({ loading: true, error: "", client: null, localIdentity: null, catalog: null, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
         try {
@@ -76,6 +79,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         } finally { if (revision === connectionRevision) set({ loading: false }); }
     },
     disconnect: async () => {
+        refreshing?.abort();
         ++connectionRevision;
         const profiles = get().profiles.map(({ savedKey: _key, ...profile }) => profile.id === get().activeProfileId ? profile : { ...profile, ...( _key ? { savedKey: _key } : {}) });
         set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", profiles, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
@@ -94,11 +98,14 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         const { client } = get();
         if (!client) return;
         const revision = connectionRevision;
+        const requestRevision = ++catalogRevision;
+        refreshing?.abort();
+        const controller = new AbortController(); refreshing = controller;
         set({ loading: true, error: "" });
         try {
-            const catalog = await client.catalog();
-            if (revision === connectionRevision) set({ catalog, catalogChanges: get().catalog ? catalogChanges(get().catalog!, catalog) : null, catalogCheckedAt: Date.now(), diagnostic: undefined });
-        } catch (error) { if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "目录刷新失败", diagnostic: connectionDiagnostic(error) }); }
-        finally { if (revision === connectionRevision) set({ loading: false }); }
+            const catalog = await client.catalog(controller.signal);
+            if (revision === connectionRevision && requestRevision === catalogRevision) set({ catalog, catalogChanges: get().catalog ? catalogChanges(get().catalog!, catalog) : null, catalogCheckedAt: Date.now(), diagnostic: undefined });
+        } catch (error) { if (revision === connectionRevision && requestRevision === catalogRevision && !controller.signal.aborted) set({ error: error instanceof Error ? error.message : "目录刷新失败", diagnostic: connectionDiagnostic(error) }); }
+        finally { if (revision === connectionRevision && requestRevision === catalogRevision) set({ loading: false }); if (refreshing === controller) refreshing = undefined; }
     },
 }));

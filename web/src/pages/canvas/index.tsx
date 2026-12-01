@@ -1,3 +1,4 @@
+import { s, useStudioTranslation } from "@/i18n/studio";
 import { newManagedMediaKey } from "@/services/studio-local-media";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -24,6 +25,7 @@ import { useStudioLibraryStore } from "@/stores/use-studio-library-store";
 import { libraryPageSize, pageItems, searchIncludes } from "@/lib/studio-library";
 
 export default function CanvasPage() {
+    useStudioTranslation();
     const { message } = App.useApp();
     const { t } = useTranslation();
     const navigate = useNavigate();
@@ -68,9 +70,9 @@ export default function CanvasPage() {
                     const keys = new Map<string, string>();
                     const files = await Promise.all(item.files.map(async (file) => {
                         const blob = zip.get(file.path);
-                        if (!blob || blob.size !== file.bytes) throw new Error("备份文件缺失或长度不符");
+                        if (!blob || blob.size !== file.bytes) throw new Error(s("备份文件缺失或长度不符"));
                         const typed = blob.slice(0, blob.size, file.mimeType);
-                        if (file.sha256 && await blobHash(typed) !== file.sha256) throw new Error("备份文件摘要不符，尚未导入项目");
+                        if (file.sha256 && await blobHash(typed) !== file.sha256) throw new Error(s("备份文件摘要不符，尚未导入项目"));
                         const key = newManagedMediaKey(file.mimeType.startsWith("image/") ? "image" : "media");
                         keys.set(file.storageKey, key);
                         return { key, blob: typed };
@@ -84,7 +86,7 @@ export default function CanvasPage() {
                 // A later-file failure must not leave earlier projects imported.
                 importProjects(prepared.map((item) => item.project));
                 await flushStudioDocuments();
-                message.success("已导入离线画布和本机原件，任务不会因导入而重新提交");
+                message.success(s("已导入离线画布和本机原件，任务不会因导入而重新提交"));
                 return;
             }
             await Promise.all(
@@ -100,7 +102,7 @@ export default function CanvasPage() {
             data.projects.forEach((item) => importProject(item.project));
             message.success(t("canvas.imported", { count: data.projects.length }));
         } catch (error) {
-            message.error(error instanceof DOMException && error.name === "QuotaExceededError" ? "本机存储空间不足，画布未加入项目列表。原有项目已保留，请先备份并释放空间后重试。" : error instanceof Error ? error.message : t("canvas.importFailed"));
+            message.error(error instanceof DOMException && error.name === "QuotaExceededError" ? s("本机存储空间不足，画布未加入项目列表。原有项目已保留，请先备份并释放空间后重试。") : error instanceof Error ? error.message : t("canvas.importFailed"));
         } finally {
             importing.current = false;
             setImportBusy(false);
@@ -125,10 +127,10 @@ export default function CanvasPage() {
                         <h1 className="mt-3 text-3xl font-semibold">{t("canvas.title")}</h1>
                     </div>
                     <div className="flex items-center gap-2">
-                        {MANAGED_STUDIO && <Button icon={<BookOpen className="size-4" />} onClick={() => navigate("/library")}>预设案例</Button>}
+                        {MANAGED_STUDIO && <Button icon={<BookOpen className="size-4" />} onClick={() => navigate("/library")}>{s("预设案例")}</Button>}
                         {selectedIds.length ? (
                             <>
-                                <Button disabled={!hydrated} icon={<Download className="size-4" />} onClick={() => void exportCanvasProjects(projects.filter((project) => selectedIds.includes(project.id)), `${t("canvas.title")}-${selectedIds.length}`).catch((error) => message.error(error instanceof Error ? error.message : "备份未完成"))}>
+                                <Button disabled={!hydrated} icon={<Download className="size-4" />} onClick={() => void exportCanvasProjects(projects.filter((project) => selectedIds.includes(project.id)), `${t("canvas.title")}-${selectedIds.length}`).catch((error) => message.error(error instanceof Error ? error.message : s("备份未完成")))}>
                                     {t("canvas.exportSelected")}
                                 </Button>
                                 <Button disabled={!hydrated} onClick={() => setDeleteIds(selectedIds)}>
@@ -150,7 +152,7 @@ export default function CanvasPage() {
                     </div>
                 </header>
 
-                {MANAGED_STUDIO && <><div className="studio-controls"><Input.Search aria-label="搜索画布" placeholder="搜索画布名称" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} allowClear /><Select aria-label="画布归档筛选" value={archive} onChange={(value) => { setArchive(value); setPage(1); }} options={[{ value: "active", label: "正在创作" }, { value: "archived", label: "已归档" }, { value: "all", label: "全部画布" }]} /><Select aria-label="画布排序" value={sort} onChange={setSort} options={[{ value: "updated", label: "最近修改优先" }, { value: "name", label: "按名称排序" }]} /></div><p className="studio-note">找到 {listed.length} 个画布。置顶和归档仅整理本机列表，项目与原件继续保留。</p>{library.error && <p role="alert">{library.error}</p>}</>}
+                {MANAGED_STUDIO && <><div className="studio-controls"><Input.Search aria-label={s("搜索画布")} placeholder={s("搜索画布名称")} value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} allowClear /><Select aria-label={s("画布归档筛选")} value={archive} onChange={(value) => { setArchive(value); setPage(1); }} options={[{ value: "active", label: s("正在创作") }, { value: "archived", label: s("已归档") }, { value: "all", label: s("全部画布") }]} /><Select aria-label={s("画布排序")} value={sort} onChange={setSort} options={[{ value: "updated", label: s("最近修改优先") }, { value: "name", label: s("按名称排序") }]} /></div><p className="studio-note">{s("找到")}{listed.length} {s("个画布。置顶和归档仅整理本机列表，项目与原件继续保留。")}</p>{library.error && <p role="alert">{library.error}</p>}</>}
                 {!hydrated ? (
                     <section className="flex min-h-[360px] items-center justify-center border-y border-stone-200 text-sm text-stone-500 dark:border-stone-800">{t("canvas.loading")}</section>
                 ) : projects.length ? (
@@ -168,7 +170,7 @@ export default function CanvasPage() {
                         </Button>
                     </section>
                 )}
-                {MANAGED_STUDIO && hydrated && projects.length > 0 && <>{!listed.length && <Empty description="没有匹配的画布，请调整搜索或归档筛选" />}<div className="studio-pagination"><Pagination current={Math.min(page, Math.max(1, Math.ceil(listed.length / libraryPageSize)))} pageSize={libraryPageSize} total={listed.length} onChange={setPage} showSizeChanger={false} hideOnSinglePage /></div></>}
+                {MANAGED_STUDIO && hydrated && projects.length > 0 && <>{!listed.length && <Empty description={s("没有匹配的画布，请调整搜索或归档筛选")} />}<div className="studio-pagination"><Pagination current={Math.min(page, Math.max(1, Math.ceil(listed.length / libraryPageSize)))} pageSize={libraryPageSize} total={listed.length} onChange={setPage} showSizeChanger={false} hideOnSinglePage /></div></>}
             </div>
 
             <input ref={inputRef} type="file" accept="application/zip,.zip" className="hidden" onChange={(event) => void importCanvas(event.target.files?.[0])} />

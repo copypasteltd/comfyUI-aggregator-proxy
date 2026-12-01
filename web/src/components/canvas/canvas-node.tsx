@@ -1,3 +1,4 @@
+import { s, useStudioTranslation } from "@/i18n/studio";
 import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Button, Input, Modal } from "antd";
@@ -461,8 +462,8 @@ export const CanvasNode = React.memo(function CanvasNode({
 
             {!referenceSelectionState && !isGroup ? <ConnectionHandleDot side="left" visible={hovered || isSelected || isConnecting} onMouseDown={(event) => onConnectStart(event, data.id, "target")} /> : null}
             {!referenceSelectionState && (definition?.hasSourceHandle ?? true) && data.type !== CanvasNodeType.Config ? <ConnectionHandleDot side="right" visible={hovered || isSelected || isConnecting} onMouseDown={(event) => onConnectStart(event, data.id, "source")} /> : null}
-            {MANAGED_STUDIO && isSelected && data.type === CanvasNodeType.Text && <button type="button" className="studio-touch-edit" style={{ background: theme.toolbar.panel, color: theme.node.text }} onPointerDown={(event) => event.stopPropagation()} onClick={() => setMobileEditing(true)}>编辑文本</button>}
-            <Modal title="编辑文本" open={mobileEditing} onCancel={() => setMobileEditing(false)} footer={<Button type="primary" onClick={() => setMobileEditing(false)}>完成编辑</Button>} destroyOnHidden><Input.TextArea aria-label="节点文本" value={data.metadata?.content || ""} onChange={(event) => onContentChange(data.id, event.target.value)} autoSize={{ minRows: 6, maxRows: 16 }} /></Modal>
+            {MANAGED_STUDIO && isSelected && data.type === CanvasNodeType.Text && <button type="button" className="studio-touch-edit" style={{ background: theme.toolbar.panel, color: theme.node.text }} onPointerDown={(event) => event.stopPropagation()} onClick={() => setMobileEditing(true)}>{s("编辑文本")}</button>}
+            <Modal title={s("编辑文本")} open={mobileEditing} onCancel={() => setMobileEditing(false)} footer={<Button type="primary" onClick={() => setMobileEditing(false)}>{s("完成编辑")}</Button>} destroyOnHidden><Input.TextArea aria-label={s("节点文本")} value={data.metadata?.content || ""} onChange={(event) => onContentChange(data.id, event.target.value)} autoSize={{ minRows: 6, maxRows: 16 }} /></Modal>
 
             {/* Counter-scale the panel so its on-screen size stays constant while the canvas zooms. */}
             {showPanel && !isGroup && renderPanel ? (
@@ -475,6 +476,7 @@ export const CanvasNode = React.memo(function CanvasNode({
 });
 
 function NodeContent(props: NodeContentRendererProps) {
+    useStudioTranslation();
     if (props.node.type === CanvasNodeType.Config && props.renderNodeContent) return props.renderNodeContent(props.node);
     if (props.isBatchRoot && props.node.type === CanvasNodeType.Image) return <ImageNodeContent {...props} />;
     if (props.node.type === CanvasNodeType.Text && props.node.metadata?.texts?.length && (props.node.metadata.status !== "error" || props.node.metadata.texts.some((text) => text.content))) return <TextContent {...props} />;
@@ -504,6 +506,7 @@ const nodeContentRenderers = {
 } satisfies Record<CanvasNodeType, (props: NodeContentRendererProps) => ReactNode>;
 
 function GroupNodeContent({ node, theme, groupChildCount }: NodeContentRendererProps) {
+    useStudioTranslation();
     const { t } = useTranslation();
     return (
         <div className="pointer-events-none flex h-full w-full p-3">
@@ -519,6 +522,7 @@ function GroupNodeContent({ node, theme, groupChildCount }: NodeContentRendererP
 }
 
 function LoadingContent({ theme }: Pick<NodeContentRendererProps, "theme">) {
+    useStudioTranslation();
     const { t } = useTranslation();
     return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.activeStroke }}>
@@ -529,6 +533,7 @@ function LoadingContent({ theme }: Pick<NodeContentRendererProps, "theme">) {
 }
 
 function ErrorContent({ node, theme, onRetry }: Pick<NodeContentRendererProps, "node" | "theme" | "onRetry">) {
+    useStudioTranslation();
     const { t } = useTranslation();
     return (
         <div className="flex max-w-[260px] flex-col items-center gap-3 px-5 text-center">
@@ -551,6 +556,7 @@ function ErrorContent({ node, theme, onRetry }: Pick<NodeContentRendererProps, "
 }
 
 function MissingPluginContent({ theme, type }: Pick<NodeContentRendererProps, "theme"> & { type: string }) {
+    useStudioTranslation();
     const { t } = useTranslation();
     return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center" style={{ color: theme.node.placeholder }}>
@@ -562,6 +568,7 @@ function MissingPluginContent({ theme, type }: Pick<NodeContentRendererProps, "t
 }
 
 function TextContent({ node, theme, isEditingContent, textareaRef, mentionReferences, batchExpanded, onContentChange, onStopEditing, onToggleBatch, onSetBatchPrimary }: NodeContentRendererProps) {
+    useStudioTranslation();
     const { t } = useTranslation();
     const fontSize = node.metadata?.fontSize || 14;
     const textStyle = { fontSize: `${fontSize}px`, lineHeight: `${Math.round(fontSize * 1.65)}px`, color: theme.node.text, boxSizing: "border-box" } as React.CSSProperties;
@@ -632,6 +639,7 @@ function TextContent({ node, theme, isEditingContent, textareaRef, mentionRefere
 }
 
 function ExpandedTextCard({ node, text, index, onSetPrimary }: { node: CanvasNodeData; text: CanvasNodeText; index: number; onSetPrimary: () => void }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     const count = node.metadata?.texts?.length || 0;
@@ -680,6 +688,7 @@ function ExpandedTextCard({ node, text, index, onSetPrimary }: { node: CanvasNod
 }
 
 function TextSlotStatus({ text }: { text: CanvasNodeText }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     const failed = text.status === "error";
@@ -693,6 +702,7 @@ function TextSlotStatus({ text }: { text: CanvasNodeText }) {
 }
 
 function ImageNodeContent(props: NodeContentRendererProps) {
+    useStudioTranslation();
     if (!props.node.metadata?.content && !props.isBatchRoot) return <EmptyImageContent {...props} />;
 
     return (
@@ -712,6 +722,7 @@ function ImageNodeContent(props: NodeContentRendererProps) {
 }
 
 function EmptyImageContent({ theme }: NodeContentRendererProps) {
+    useStudioTranslation();
     const { t } = useTranslation();
     return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.placeholder }}>
@@ -724,6 +735,7 @@ function EmptyImageContent({ theme }: NodeContentRendererProps) {
 }
 
 function MediaNodeContent({ node, theme }: NodeContentRendererProps) {
+    useStudioTranslation();
     const { t } = useTranslation();
     const downloadOriginal = useCanvasOriginalDownload();
     const [failedSource, setFailedSource] = useState("");
@@ -739,9 +751,9 @@ function MediaNodeContent({ node, theme }: NodeContentRendererProps) {
         );
     if (failedSource === source) return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 overflow-auto px-3 py-2 text-center" style={{ background: theme.node.fill, color: theme.node.text }} role="status" data-canvas-media-error={node.id} data-canvas-no-zoom onWheel={(event) => event.stopPropagation()}>
-            <strong className="text-xs">当前浏览器无法播放此素材</strong>
-            <span className="text-[11px] leading-4" style={{ color: theme.node.muted }}>下载原件后可尝试其他播放器。</span>
-            <button type="button" className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-white/10" onPointerDown={(event) => event.stopPropagation()} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); void downloadOriginal(node.metadata, `canvas-${node.type}-${node.id}`); }}><Download className="size-3.5" />下载原件</button>
+            <strong className="text-xs">{s("当前浏览器无法播放此素材")}</strong>
+            <span className="text-[11px] leading-4" style={{ color: theme.node.muted }}>{s("下载原件后可尝试其他播放器。")}</span>
+            <button type="button" className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-white/10" onPointerDown={(event) => event.stopPropagation()} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); void downloadOriginal(node.metadata, `canvas-${node.type}-${node.id}`); }}><Download className="size-3.5" />{s("下载原件")}</button>
         </div>
     );
     const playbackEvents = { onError: () => setFailedSource(source), onLoadedMetadata: () => setFailedSource((failed) => failed === source ? "" : failed) };
@@ -780,6 +792,7 @@ function ImageContent({
     onDeleteBatchImage?: (imageId: string) => void;
     onViewBatchImage?: (imageId: string) => void;
 }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     useSyncExternalStore(subscribeImagePreviews, getImagePreviewRevision);
@@ -851,6 +864,7 @@ function ImageContent({
 }
 
 function ExpandedImageCard({ node, image, index, scale, onView, onSetPrimary, onDuplicate, onDownload, onRetry, onDelete }: { node: CanvasNodeData; image: CanvasNodeImage; index: number; scale: number; onView: () => void; onSetPrimary: () => void; onDuplicate: () => void; onDownload: () => void; onRetry: () => void; onDelete: () => void }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     useSyncExternalStore(subscribeImagePreviews, getImagePreviewRevision);
@@ -923,6 +937,7 @@ function ExpandedImageCard({ node, image, index, scale, onView, onSetPrimary, on
 }
 
 function BatchImageFailureActions({ placement, onRetry, onDelete }: { placement: "left" | "right"; onRetry: () => void; onDelete: () => void }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     return (
@@ -939,6 +954,7 @@ function BatchImageFailureActions({ placement, onRetry, onDelete }: { placement:
 }
 
 function ImageSlotStatus({ image }: { image?: CanvasNodeImage }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const { t } = useTranslation();
     const failed = image?.status === "error";
@@ -951,6 +967,7 @@ function ImageSlotStatus({ image }: { image?: CanvasNodeImage }) {
 }
 
 function ImageInfoBar({ node }: { node: CanvasNodeData }) {
+    useStudioTranslation();
     const width = Math.round(node.metadata?.naturalWidth || node.width);
     const height = Math.round(node.metadata?.naturalHeight || node.height);
     const size = formatBytes(node.metadata?.bytes || 0);
@@ -965,6 +982,7 @@ function ImageInfoBar({ node }: { node: CanvasNodeData }) {
 }
 
 function BatchFrame({ batchCount, batchExpanded, children }: { batchCount: number; batchExpanded: boolean; children: ReactNode }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const isBatchRoot = batchCount > 1;
     return (
@@ -992,6 +1010,7 @@ function BatchFrame({ batchCount, batchExpanded, children }: { batchCount: numbe
     );
 }
 function ResizeHandle({ corner, onMouseDown }: { corner: ResizeCorner; onMouseDown: (event: React.MouseEvent, corner: ResizeCorner) => void }) {
+    useStudioTranslation();
     const positionClass = {
         "top-left": "-left-[14px] -top-[14px] cursor-nwse-resize",
         "top-right": "-right-[14px] -top-[14px] cursor-nesw-resize",
@@ -1003,6 +1022,7 @@ function ResizeHandle({ corner, onMouseDown }: { corner: ResizeCorner; onMouseDo
 }
 
 function ConnectionHandleDot({ side, visible, onMouseDown }: { side: "left" | "right"; visible: boolean; onMouseDown: (event: React.MouseEvent) => void }) {
+    useStudioTranslation();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
 
     return (

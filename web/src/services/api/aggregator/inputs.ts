@@ -1,3 +1,4 @@
+import { s } from "@/i18n/studio";
 import type { AssetKind, CatalogModel, ModelUsage, RemoteJob } from "./types";
 
 export const assetKindLabels: Record<AssetKind, string> = { image: "图片", video: "视频", audio: "音频", model: "GLB 模型" };
@@ -8,7 +9,7 @@ export function composerSlots(usage: ModelUsage): ComposerSlot[] {
     return [
         ...usage.references.slots.map((slot) => {
             const index = /^input\.references\[(\d+)\]$/.exec(slot.path);
-            return { path: slot.path, label: index ? `参考图 ${Number(index[1]) + 1}` : slot.path === "input.mask" ? "蒙版" : "源图片", description: slot.description, required: slot.required, kind: "image" as const, mimeTypes: usage.references.media_types, maxBytes: usage.references.max_upload_bytes, maxImagePixels: usage.references.max_image_pixels, weightSupported: slot.weight_supported };
+            return { path: slot.path, label: index ? s("参考图 {{count}}", { count: Number(index[1]) + 1 }) : slot.path === "input.mask" ? s("蒙版") : s("源图片"), description: slot.description, required: slot.required, kind: "image" as const, mimeTypes: usage.references.media_types, maxBytes: usage.references.max_upload_bytes, maxImagePixels: usage.references.max_image_pixels, weightSupported: slot.weight_supported };
         }),
         ...(usage.input_slots || []).map((slot) => ({ path: `input.media.${slot.name}`, name: slot.name, label: slot.label, description: slot.description, required: slot.required, kind: slot.kind, mimeTypes: slot.mime_types, maxBytes: slot.max_bytes, maxImagePixels: slot.kind === "image" ? usage.references.max_image_pixels : undefined, weightSupported: false })),
     ];

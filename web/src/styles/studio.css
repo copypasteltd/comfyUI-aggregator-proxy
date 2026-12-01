@@ -246,3 +246,17 @@ html.dark [data-c="lime"] { --cv: #171914; --ink: #f2f1ec; --ink2: #b9bdb2; --in
     .studio-footer { display: none; }
     .studio-page { padding-top: 16px; }
 }
+
+.studio-language { width: 76px; flex-shrink: 0; }
+.studio-header .studio-navigation { min-width: 0; overflow-x: auto; }
+@media (max-width: 1100px) and (min-width: 768px) {
+    .studio-brand small { display: none; }
+    .studio-connection span { display: none; }
+    .studio-header .studio-navigation a { padding-inline: 10px; font-size: 12px; }
+}
+@media (max-width: 767px) {
+    .studio-brand > span { display: none; }
+    .studio-header-actions { gap: 6px; }
+    .studio-header .studio-navigation a span { font-size: 10px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+    .studio-header .studio-navigation a { padding-inline: 3px; }
+}

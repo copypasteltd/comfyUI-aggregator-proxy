@@ -1,3 +1,4 @@
+import { s } from "@/i18n/studio";
 import type { AssetKind, Catalog, CatalogModel, TaskType } from "@/services/api/aggregator/types";
 import { firstAllowedPreset } from "@/services/api/aggregator/composer";
 import { composerSlots } from "@/services/api/aggregator/inputs";
@@ -28,3 +29,5 @@ export function exampleModel(example: Pick<StudioExample, "taskType" | "referenc
         && (example.kinds ? composerSlots(model.usage).map((slot) => slot.kind).sort().join(",") === [...example.kinds].sort().join(",") : !composerSlots(model.usage).some((slot) => slot.required && (slot.path === "input.mask" || slot.kind !== "image")))
         && composerSlots(model.usage).filter((slot) => slot.kind === "image" && slot.path !== "input.mask").length === example.references);
 }
+
+export function localizedStudioExamples(): StudioExample[] { return studioExamples.map((example) => ({ ...example, title: s(example.title), description: s(example.description), steps: s(example.steps), prompt: s(example.prompt), texts: example.texts && Object.fromEntries(Object.entries(example.texts).map(([key, value]) => [key, s(value)])) })); }
