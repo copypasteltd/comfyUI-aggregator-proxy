@@ -2,3 +2,10 @@
 web/src/styles/reference/* -text -whitespace
 web/public/fonts/*-OFL.txt -text -whitespace
 docs/studio/research/studio-implementation/*.json -text -whitespace
+
+# Keep the pinned upstream stylesheet byte-identical on native Windows checkouts.
+web/src/pages/studio/desk/dsh/styles.css -text -whitespace
+# Preserve the copied view files' upstream trailing blank lines.
+web/src/pages/studio/desk/dsh/index.jsx -whitespace
+web/src/pages/studio/desk/dsh/schedule.jsx -whitespace
+web/src/pages/studio/desk/dsh/util.js -whitespace

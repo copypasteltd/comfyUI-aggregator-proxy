@@ -23,7 +23,7 @@ import { changeDeskIdea, updateDesk } from "./actions";
 import { useDeskRoute, useDeskUi, useDeskFocusReturn } from "./use-desk-ui";
 
 const blankPlan = (idea: DeskIdea): DeskPlan => ({ title: idea.title, body: idea.body, format: "script", coverText: "", coverPrompt: "", images: [], shots: [] });
-export function DeskEditor() {
+export function DeskEditor({ onClose }: { onClose?: () => void } = {}) {
     const { s, locale } = useStudioTranslation(), route = useDeskRoute(), data = useDeskStore((state) => state.data), idea = data.ideas.find((item) => item.id === route.ideaId), navigate = useNavigate(), { message } = App.useApp();
     useDeskFocusReturn(Boolean(route.ideaId));
     const [busy, setBusy] = useState(false), active = useRef(false);
@@ -36,7 +36,7 @@ export function DeskEditor() {
         catch (error) { message.error(s(error instanceof Error ? error.message : "本机保存失败")); }
         finally { active.current = false; setBusy(false); }
     };
-    return <DeskTextScope.Provider key={idea?.id} value={"idea:" + (idea?.id || "")}><Drawer className="desk-drawer desk-editor" size="large" title={idea?.title || s("内容")} open={Boolean(route.ideaId)} onClose={() => void flushDeskWrites().then(route.closeIdea).catch((error) => message.error(s(error.message)))} extra={<Button icon={<Sparkles size={15} />} onClick={() => useDeskUi.setState({ assistant: true, assistantTask: idea?.plan ? "revise" : "produce" })}>{s(idea?.plan ? "对话改稿" : "智能成稿")}</Button>}>
+    return <DeskTextScope.Provider key={idea?.id} value={"idea:" + (idea?.id || "")}><Drawer getContainer={() => document.querySelector(".md-root") as HTMLElement || document.body} className="desk-drawer desk-editor" size="large" title={idea?.title || s("内容")} open={Boolean(route.ideaId)} onClose={() => void flushDeskWrites().then(onClose || route.closeIdea).catch((error) => message.error(s(error.message)))} extra={<Button icon={<Sparkles size={15} />} onClick={() => useDeskUi.setState({ assistant: true, assistantTask: idea?.plan ? "revise" : "produce" })}>{s(idea?.plan ? "对话改稿" : "智能成稿")}</Button>}>
         {!idea || !plan ? <Empty description={s("请选择内容")} /> : <div className="studio-form">
             <p className="studio-note">{s("只有待发布内容出现在排期中；已发布日期保留。取消排期可返回草稿。")}</p><div className="desk-editor-meta"><label>{s("状态")}<Select aria-label={s("内容状态")} value={idea.status} onChange={(status) => void changeDeskIdea(idea.id, (item) => { item.status = status; if (status === "published") item.publishedAt = new Date().toISOString(); })} options={deskStatuses.map((value) => ({ value, label: s(deskStatusNames[value]) }))} /></label><label>{s("创作语言")}<Select aria-label={s("创作语言")} value={idea.language} onChange={(language) => void changeDeskIdea(idea.id, (item) => { item.language = language; })} options={[{ value: "zh-CN", label: "简体中文" }, { value: "en-US", label: "English" }, { value: "ru-RU", label: "Русский" }]} /></label></div>
             <DeskText fieldId="title" label="标题" value={idea.title} onCommit={(value) => void changeDeskIdea(idea.id, (item) => { item.title = value; })} />
@@ -68,11 +68,15 @@ export function DeskMediaDialog() {
     const [modelId, setModelId] = useState(""), [selected, setSelected] = useState<string[]>([]), [preset, setPreset] = useState<Preset>(), [confirmed, setConfirmed] = useState<CatalogModel>(), [busy, setBusy] = useState(false), [error, setError] = useState(""), [tasks, setTasks] = useState<Intent[]>([]);
     useDeskFocusReturn(open);
     const [variantId, setVariantId] = useState<string>();
+    const [visibleReady, setVisibleReady] = useState(false);
+    const mediaTarget = useDeskUi(state => state.mediaTarget);
     const controller = useRef<AbortController | undefined>(undefined), models = catalog?.models.filter((item) => item.task_type === "text_to_image" && !item.unavailable_reason) || [], model = models.find((item) => item.id === modelId), presetIndex = model ? presetIndexFor(model, preset) : -1;
     const targets = idea ? deskMediaTargets(idea) : [], changed = !samePublishedModel(confirmed, model);
     useEffect(() => {
         if (!open) return;
-        setSelected(targets.map((item) => item.id)); setError(""); setVariantId(undefined);
+        const exactTarget = mediaTarget?.match(/^(image|shot):(\d+)$/);
+        const targetId = exactTarget ? (exactTarget[1] === "image" ? "image:" + idea?.plan?.images[Number(exactTarget[2])]?.id : "shot:" + idea?.plan?.shots[Number(exactTarget[2])]?.id) : mediaTarget;
+        setSelected(targetId ? targets.filter(item => item.id === targetId).map(item => item.id) : targets.map((item) => item.id)); setError(""); setVariantId(targetId && idea?.tasks.some(item => item.target === targetId) ? nanoid() : undefined);
         const first = models.find((item) => firstAllowedPreset(item, catalog!.policy) >= 0); setModelId(first?.id || ""); setConfirmed(first); setPreset(first && catalog ? first.usage.presets[firstAllowedPreset(first, catalog.policy)] : undefined);
     }, [open]);
     useEffect(() => {
@@ -83,11 +87,11 @@ export function DeskMediaDialog() {
     const run = async () => {
         if (!idea || !model || controller.current || changed) return;
         const active = new AbortController(); controller.current = active; setBusy(true); setError("");
-        try { const projectId = await generateDeskMedia(idea.id, model, presetIndex, selected, active.signal, variantId); message.success(s("原任务已保存，可到画布或任务页继续")); useDeskUi.setState({ media: false }); navigate("/canvas/" + projectId); }
+        try { const projectId = await generateDeskMedia(idea.id, model, presetIndex, selected, active.signal, variantId); message.success(s("原任务已保存，可到画布或任务页继续")); useDeskUi.setState({ media: false, mediaTarget: undefined, details: false }); navigate("/canvas/" + projectId); }
         catch (error) { setError(active.signal.aborted ? "已停止，已保存的原请求保留" : error instanceof Error ? error.message : "生成提交未确认"); }
         finally { controller.current = undefined; setBusy(false); }
     };
-    return <Modal className="desk-media-dialog" title={s("生成素材")} open={open} onCancel={() => { controller.current?.abort(); useDeskUi.setState({ media: false }); }} footer={<div className="studio-actions">{busy ? <Button onClick={() => controller.current?.abort()}>{s("停止")}</Button> : <Button onClick={() => useDeskUi.setState({ media: false })}>{s("取消")}</Button>}<Button type="primary" loading={busy} disabled={!client || !catalog?.releaseGuard || !model || presetIndex < 0 || !selected.length || changed} onClick={() => void run()}>{s("提交 {{count}} 项素材任务", { count: selected.length })}</Button></div>}>
+    return <Modal getContainer={() => document.querySelector(".md-root") as HTMLElement || document.body} className="desk-media-dialog" style={{ top: 16, paddingBottom: 0 }} styles={{ container: { display: "flex", flexDirection: "column", maxHeight: "calc(var(--studio-viewport-height, 100dvh) - 32px)" }, body: { minHeight: 0, overflowY: "auto" }, header: { flexShrink: 0 }, footer: { flexShrink: 0 } }} title={s("生成素材")} open={open} afterOpenChange={setVisibleReady} onCancel={() => { controller.current?.abort(); useDeskUi.setState({ media: false, mediaTarget: undefined }); }} footer={<div className="studio-actions">{busy ? <Button onClick={() => controller.current?.abort()}>{s("停止")}</Button> : <Button onClick={() => useDeskUi.setState({ media: false, mediaTarget: undefined })}>{s("取消")}</Button>}<Button type="primary" loading={busy} disabled={!visibleReady || !client || !catalog?.releaseGuard || !model || presetIndex < 0 || !selected.length || changed} onClick={() => void run()}>{s("提交 {{count}} 项素材任务", { count: selected.length })}</Button></div>}>
         <div className="studio-form">{!client && <Alert type="info" title={s("请先连接媒体服务")} action={<Button onClick={() => navigate("/config")}>{s("连接服务")}</Button>} />}
             <p>{s("只为尚无原任务的素材新建生成；已有任务复用原请求，只读核对未知结果。")}</p>{variantId && <Alert type="warning" title={s("将为选中素材新建独立任务并占用额度；旧版本和未知提交均保留。")} action={<Button onClick={() => setVariantId(undefined)}>{s("返回原任务")}</Button>} />}
             <label>{s("生成模型")}<Select aria-label={s("素材生成模型")} value={modelId || undefined} disabled={busy} onChange={(id) => { const item = models.find((row) => row.id === id); setModelId(id); setConfirmed(item); setPreset(item && catalog ? item.usage.presets[firstAllowedPreset(item, catalog.policy)] : undefined); }} options={models.map((item) => ({ value: item.id, label: item.usage.display_name, disabled: !catalog || firstAllowedPreset(item, catalog.policy) < 0 }))} /></label>

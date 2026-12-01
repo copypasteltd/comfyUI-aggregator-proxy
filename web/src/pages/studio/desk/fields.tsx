@@ -24,7 +24,7 @@ export function DeskFilePreview({ file }: { file?: DeskFile }) {
     return <span ref={ref} className="desk-preview">{file && (url ? <img className="desk-card-image" src={url} alt={file.name} loading="lazy" /> : <span className="desk-file-name">{file.name}</span>)}</span>;
 }
 
-export function DeskText({ label, value, onCommit, fieldId, scopeId, multiline = false, placeholder, disabled = false }: { label: string; value: string; onCommit: (value: string) => unknown; fieldId?: string; scopeId?: string; multiline?: boolean; placeholder?: string; disabled?: boolean }) {
+export function DeskText({ label, value, onCommit, fieldId, scopeId, multiline = false, placeholder, disabled = false, plain = false, inputClassName, minRows = 3 }: { label: string; value: string; onCommit?: (value: string) => unknown; fieldId?: string; scopeId?: string; multiline?: boolean; placeholder?: string; disabled?: boolean; plain?: boolean; inputClassName?: string; minRows?: number }) {
     const parentScope = useContext(DeskTextScope), scope = scopeId || parentScope, field = fieldId || label;
     const [draft, setDraft] = useState(value), [base, setBase] = useState(value), [savedDrafts, setSavedDrafts] = useState<TextDraft[]>([]), [error, setError] = useState(""), [saving, setSaving] = useState(false);
     const state = useRef({ draft, base, value, composing: false }); state.current = { ...state.current, draft, base, value };
@@ -50,7 +50,8 @@ export function DeskText({ label, value, onCommit, fieldId, scopeId, multiline =
             setSaving(true);
             try {
                 if (scope && fieldId) await useDeskStore.getState().update(data => editDeskText(data, scope, field, current.base, current.draft));
-                else await onCommit(current.draft);
+                else if (onCommit) await onCommit(current.draft);
+                else throw new Error("原内容已修改，请保留建议并重新核对");
                 if (state.current.draft === current.draft) { setBase(current.draft); state.current.base = current.draft; state.current.value = current.draft; if (scope) removeTextDraft(scope, field); }
                 else { setBase(current.draft); state.current.base = current.draft; state.current.value = current.draft; if (scope) saveTextDraft(scope, field, current.draft, state.current.draft); }
                 setError("");
@@ -66,8 +67,8 @@ export function DeskText({ label, value, onCommit, fieldId, scopeId, multiline =
         window.addEventListener("beforeunload", warn); return () => window.removeEventListener("beforeunload", warn);
     }, [dirty, error]);
     const change = (text: string, startingBase = base) => { setDraft(text); state.current.draft = text; try { if (scope) saveTextDraft(scope, field, startingBase, text); setError(""); } catch { setError("草稿无法保存，请保留本页并复制文字"); } };
-    const common = { "aria-label": s(label), value: draft, disabled, placeholder: placeholder && s(placeholder), onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change(event.target.value), onCompositionStart: () => { state.current.composing = true; }, onCompositionEnd: () => { state.current.composing = false; }, onBlur: () => { if (!state.current.composing) void commit.current().catch(() => {}); } };
-    return <div className="desk-field"><label><span>{s(label)}</span>{multiline ? <Input.TextArea {...common} autoSize={{ minRows: 3 }} /> : <Input {...common} />}</label>
+    const common = { "aria-label": s(label), className: inputClassName, value: draft, disabled, placeholder: placeholder && s(placeholder), onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change(event.target.value), onCompositionStart: () => { state.current.composing = true; }, onCompositionEnd: () => { state.current.composing = false; }, onBlur: () => { if (!state.current.composing) void commit.current().catch(() => {}); } };
+    return <div className={"desk-field" + (plain ? " dsh-auto-field" : "")}><label><span className={plain ? "md-sr" : undefined}>{s(label)}</span>{multiline ? <Input.TextArea {...common} autoSize={{ minRows }} /> : <Input {...common} />}</label>
         <small role="status">{s(saving ? "正在保存…" : dirty ? "草稿保留在本机" : "已保存")}</small>
         {(conflict || error) && <Alert type="warning" title={s(error || "该字段已在另一处修改，两个版本均已保留")} description={<><p>{s("当前已保存内容")}: {value}</p><Button onClick={() => { setBase(value); change(draft, value); }}>{s("以当前版本为基础保留草稿")}</Button><Button onClick={() => { setDraft(value); setBase(value); if (scope) removeTextDraft(scope, field); setError(""); }}>{s("使用已保存内容")}</Button></>} />}
         {savedDrafts.filter(item => item.text !== value).map(item => <details key={item.owner}><summary>{s("其他页面保留的草稿")}</summary><p>{item.text}</p><Button onClick={() => { setBase(item.base); change(item.text, item.base); }}>{s("恢复该草稿")}</Button></details>)}

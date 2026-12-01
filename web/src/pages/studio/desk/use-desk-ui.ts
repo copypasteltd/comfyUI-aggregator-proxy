@@ -19,7 +19,7 @@ export function useDeskFocusReturn(open: boolean) {
 
 export const deskViews = ["home", "content", "schedule", "insights", "styles"] as const;
 export type DeskView = typeof deskViews[number];
-export const useDeskUi = create<{ settings: boolean; customize: boolean; capture: boolean; assistant: boolean; media: boolean; assistantTask: WriterTask; assistantPrompt: string; metricScope?: DeskMetricScope }>(() => ({ settings: false, customize: false, capture: false, assistant: false, media: false, assistantTask: "produce", assistantPrompt: "" }));
+export const useDeskUi = create<{ settings: boolean; customize: boolean; capture: boolean; assistant: boolean; media: boolean; details: boolean; mediaTarget?: string; assistantTask: WriterTask; assistantPrompt: string; metricScope?: DeskMetricScope }>(() => ({ settings: false, customize: false, capture: false, assistant: false, media: false, details: false, assistantTask: "produce", assistantPrompt: "" }));
 export function useDeskRoute() {
     const [params, setParams] = useSearchParams();
     const candidate = params.get("view") as DeskView, view = deskViews.includes(candidate) ? candidate : "home";

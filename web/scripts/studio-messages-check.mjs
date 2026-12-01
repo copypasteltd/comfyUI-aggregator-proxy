@@ -27,6 +27,24 @@ try {
             } walk(source);
         }
     } await visit(path.join(web, 'src'));
+    const dsh = path.join(web, 'src/pages/studio/desk/dsh');
+    const { RU } = await import(pathToFileURL(path.join(dsh, 'ru.js'))), { EN } = await import(pathToFileURL(path.join(dsh, 'en/index.js'))), { EXTRA_EN } = await import(pathToFileURL(path.join(dsh, 'extra-en.js')));
+    const referenceKeys = new Set();
+    for (const folder of [dsh, path.dirname(dsh)]) for (const entry of await readdir(folder)) {
+        if (!/\.jsx?$/.test(entry) || ['presets.js', 'preset-ru.js', 'ru.js', 'extra-en.js'].includes(entry)) continue;
+        const source = ts.createSourceFile(entry, await readFile(path.join(folder, entry), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.JSX);
+        const add = node => { if (ts.isStringLiteral(node) && /[\u3400-\u9fff]/.test(node.text)) referenceKeys.add(node.text); else if (ts.isConditionalExpression(node)) { add(node.whenTrue); add(node.whenFalse); } };
+        const walk = node => { if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't' && node.arguments[0]) add(node.arguments[0]); ts.forEachChild(node, walk); }; walk(source);
+    }
+    for (const key of referenceKeys) {
+        const normalized = key.replace(/(?<!\{)\{(\w+)\}(?!\})/g, '{{$1}}'); if (studioMessages[normalized]) continue;
+        assert(Object.hasOwn(RU, key), 'Russian reference view: ' + key); assert(Object.hasOwn(EXTRA_EN, key) || Object.hasOwn(EN, key), 'English reference view: ' + key);
+        const placeholders = value => [...value.matchAll(/\{\{(\w+)\}\}|\{(\w+)\}/g)].map(row => row[1] || row[2]).sort();
+        // Upstream date calls supply both m and mon; English also uses the
+        // explicitly supplied plural suffix s, which Russian does not need.
+        const allowed = new Set([...placeholders(key), 's', ...(key.includes('{m}') ? ['mon'] : [])]);
+        for (const [locale,value] of [['Russian',RU[key]],['English',EXTRA_EN[key] ?? EN[key]]]) for (const field of placeholders(value)) assert(allowed.has(field), locale + ' interpolation: ' + key + ' / ' + field);
+    }
     assert.deepEqual(missing, [], 'Managed interface keys missing translations: ' + JSON.stringify(missing));
-    console.log(JSON.stringify({ passed: true, literal_keys: used.size, translated_keys: Object.keys(studioMessages).length, languages: ['zh-CN', 'en-US', 'ru-RU'], user_content_translated: false }));
+    console.log(JSON.stringify({ passed: true, literal_keys: used.size, reference_view_keys: referenceKeys.size, translated_keys: Object.keys(studioMessages).length, languages: ['zh-CN', 'en-US', 'ru-RU'], user_content_translated: false }));
 } finally { await rm(temporary, { recursive: true, force: true }); }

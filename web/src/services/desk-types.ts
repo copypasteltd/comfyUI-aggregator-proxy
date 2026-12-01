@@ -18,7 +18,7 @@ export type DeskIdea = {
     aiReview?: { model: string; task: string; sourceRevision: number; sourceUpdatedAt: string; appliedAt: string };
     canvasSnapshot?: DeskCanvasSnapshot;
 };
-export type DeskStyle = { id: string; name: string; summary: string; instruction: string; references: string; builtin?: boolean };
+export type DeskStyle = { id: string; name: string; summary: string; instruction: string; references: string; builtin?: boolean; presentation?: { icon?: string; category?: string; tone?: string; sentences?: string; opening?: string; structure?: string; words?: string[]; avoid?: string[]; samples?: string[] } };
 export type DeskRule = { id: string; text: string; enabled: boolean; source: string };
 export type DeskMetric = { id: string; ideaId: string; platform: string; date: string; basis?: "daily" | "cumulative" | "unknown"; views: number; likes: number; comments: number; shares: number; saves: number };
 export type DeskAccount = { id: string; name: string; platform: string; url: string; followers: number; notes: string };

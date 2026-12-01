@@ -2,6 +2,7 @@
 
 ## Independent ComfyUI canvas
 
+- [161.1 upstream visual alignment](studio/47-原仓库布局样式对齐.md): direct reuse of the five reference views, unchanged CSS, official host tokens and bounded visual/function evidence.
 - [160.1 iteration implementation and delivery](studio/46-20261201迭代实现与交付.md): numbered implementation, editing/generation drafts, full AI review, canvas snapshots/versions, metrics basis, background ZIP, measured performance and native evidence.
 
 - [20261201 iteration plan and development constraints](studio/20261201迭代文档.md): 22 optimization packages, 3 validation tracks, existing baseline, acceptance, dependencies, batches and API boundaries. Original planning remains the constraint register; the user has authorized implementation, tracked in document46.

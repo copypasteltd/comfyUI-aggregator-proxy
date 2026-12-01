@@ -28,7 +28,7 @@ export function WriterSettings() {
     };
     useEffect(() => { void store.hydrate(); }, [store.hydrate]);
     useEffect(() => { if (open && store.hydrated) { setUrl(store.url); setModel(store.model); setKey(store.key); setRemember(store.remember); setError(""); } }, [open, store.hydrated]);
-    return <Drawer className="desk-drawer" title={s("文字 AI 设置")} open={open} onClose={() => useDeskUi.setState({ settings: false })}>
+    return <Drawer getContainer={() => document.querySelector(".md-root") as HTMLElement || document.body} className="desk-drawer" title={s("文字 AI 设置")} open={open} onClose={() => useDeskUi.setState({ settings: false })}>
         <form className="studio-form" onSubmit={(event) => { event.preventDefault(); setBusy(true); void store.save({ url, model, key, remember }).then(() => { message.success(s("操作已保存")); useDeskUi.setState({ settings: false }); }).catch((reason) => setError(reason.message)).finally(() => setBusy(false)); }}>
             <p>{s("文字模型单独配置，不会复用媒体 Key。")}</p>
             <label>{s("文字 API 地址")}<Input aria-label={s("文字 API 地址")} value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/v1" required /></label>
@@ -87,7 +87,7 @@ export function DeskAssistant() {
         } catch (reason) { setError(reason instanceof Error ? reason.message : "本机保存失败"); }
     };
     const labels: Record<WriterTask, string> = { produce: "智能成稿", revise: "对话改稿", style: "提炼风格", insights: "复盘建议", assist: "创作助理" };
-    return <Drawer className="desk-drawer desk-assistant" title={<span><Sparkles size={17} /> {s("创作助理")}</span>} open={open} size="large" onClose={() => { controller.current?.abort(); useDeskUi.setState({ assistant: false }); }}>
+    return <Drawer getContainer={() => document.querySelector(".md-root") as HTMLElement || document.body} className="desk-drawer desk-assistant" title={<span><Sparkles size={17} /> {s("创作助理")}</span>} open={open} size="large" onClose={() => { controller.current?.abort(); useDeskUi.setState({ assistant: false }); }}>
         <div className="studio-form">
             <div className="studio-actions"><Tag>{idea?.title || s("灵感中心")}</Tag><Button icon={<Settings2 size={15} />} onClick={() => useDeskUi.setState({ settings: true })}>{s("文字 AI 设置")}</Button></div>
             {!writer.key && <Alert type="info" title={s("文字 AI 尚未配置")} description={s("配置后可生成脚本、修改内容、提炼风格和复盘。")} />}

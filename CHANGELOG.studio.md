@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 161.1 · 原仓库布局样式对齐 / Upstream layouts and styles
+
+[修复] 工作台直接复用 dsh-media-desk 五视图、完整 CSS 及官方宿主明暗令牌，恢复散落／信息流、悬浮工具栏、左侧对话和右侧 Bento；保留三语、本机草稿、明确审核、原件备份及原媒体任务保护。来源和本轮实际验收／发布状态见[文档47](docs/studio/47-原仓库布局样式对齐.md)。
+
+Directly reuse the pinned dsh-media-desk views, full CSS and official host theme tokens. Restore the scatter/feed wall, floating controls and left-chat/right-bento studio while retaining three languages, local drafts, explicit review, originals, backups and immutable media tasks. Source and actual acceptance/publication status: [document47](docs/studio/47-原仓库布局样式对齐.md).
+
 ## 160.1 · 可恢复创作与资源优化 / Recoverable creation and resource improvements
 
 已发布到原HTTP高位端口，143个公网文件及深链/MIME核对通过；Chromium本地/公网各19组流程、288组布局，Firefox19组流程、16组布局通过。源码提交`21a617b`；兼容恢复160.0已准备、未使用。

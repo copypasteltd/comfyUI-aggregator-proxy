@@ -117,6 +117,20 @@ def main():
         assert all(performance['downloads'][name]['bytes'] == 64 * 1024 * 1024 for name in ['before', 'after'])
         assert performance['downloads']['before']['sha256'] == performance['downloads']['after']['sha256']
         assert performance['zip']['before']['original_sha256'] == performance['zip']['after']['original_sha256']
+    if release == 'canvas-20261202.161.1':
+        assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer'}
+        assert browser['build_report'] == build_path.relative_to(ROOT).as_posix() and browser['source_sha256'] == build['source_after']
+        assert browser['browser_engine'] == 'chromium' and len(browser['checks']) >= 12
+        assert len(browser['layout_checks']) == 120 and len(browser['source_style_comparisons']) == 2
+        assert browser['source_style_css_sha256'] == '9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d'
+        assert all(row['matched'] for row in browser['source_style_comparisons'])
+        for checked in [browser, iteration_reports['pointer'][1]]:
+            assert checked['passed'] and all(checked['cleanup'].values()) and not checked.get('resource_close_errors')
+            assert checked['source_sha256'] == build['source_after'] and checked['static_artifact_sha256'] == build['static_artifact_sha256']
+            assert checked['api']['created_jobs'] == len(checked['submissions']) == 5
+            assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
+            assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
+        assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox'
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
     assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])
@@ -142,7 +156,7 @@ def main():
         assert receipt['passed']
         manifest[name + '_report'] = path.relative_to(ROOT).as_posix()
         manifest[name + '_report_sha256'] = digest(path.read_bytes())
-    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1', 'canvas-20261201.158.1', 'canvas-20261201.159.1', 'canvas-20261202.160.1'}:
+    if release in {'canvas-20261030.146.1', 'canvas-20261031.149.1', 'canvas-20261031.150.1', 'canvas-20261031.151.1', 'canvas-20261031.151.2', 'canvas-20261031.152.1', 'canvas-20261031.153.1', 'canvas-20261106.154.1', 'canvas-20261113.156.1', 'canvas-20261201.157.1', 'canvas-20261201.158.1', 'canvas-20261201.159.1', 'canvas-20261202.160.1', 'canvas-20261202.161.1'}:
         from studio_release_guard import CONTRACT
         contract = json.loads((SOURCE / 'web/src/services/studio-storage-contract.json').read_text(encoding='utf-8'))
         assert contract == CONTRACT

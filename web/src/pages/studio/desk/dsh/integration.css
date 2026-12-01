@@ -1,0 +1,59 @@
+/* Only the standalone host and the existing protected controls are adapted.
+   The adjacent styles.css remains byte-identical to the source repository. */
+.studio-dsh-shell { flex-direction: row; min-width: 0; height: var(--studio-viewport-height, 100dvh); font-family: var(--dsw-font-family); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); --ink: var(--dsw-alias-label-primary); --ink2: var(--dsw-alias-label-secondary); --ink3: var(--dsw-alias-label-tertiary); --line: var(--dsw-alias-border-l2); --card: var(--dsw-alias-bg-layer-2); --cv: var(--dsw-alias-bg-base); --lime: var(--dsw-alias-button-primary-fill); --studio-on-lime: var(--dsw-alias-label-primary-inverted); }
+.studio-shell.studio-dsh-shell { padding: 0; }
+.studio-dsh-shell > .studio-content { flex: 1; min-width: 0; height: 100%; padding: 0; overflow: hidden; scrollbar-gutter: auto; }
+.dsh-rail { flex: none; width: 48px; display: flex; flex-direction: column; align-items: center; padding: 12px 6px 10px; border-right: .5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-base); z-index: 35; }
+.dsh-rail a, .dsh-rail button { display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border-radius: 12px; color: inherit; background: transparent; border: 0; text-decoration: none; }
+.dsh-rail .dsh-rail-brand { margin: 0 0 14px; height: 36px; }
+.dsh-rail nav { display: flex; flex-direction: column; gap: 8px; }
+.dsh-rail a.active { background: var(--dsw-alias-interactive-bg-active); }
+.dsh-rail .dsh-rail-brand.active { background: transparent; }
+.dsh-rail a:hover, .dsh-rail button:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.dsh-rail-bottom { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.dsh-rail-language { width: 34px; height: 32px; padding: 0 1px; font: 11px var(--dsw-font-family); color: inherit; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.dsh-rail-language option { background: var(--card); color: var(--ink); }
+.studio-dsh-shell > .studio-save-error, .studio-dsh-shell > .studio-catalog-notice { position: absolute; left: 58px; right: 10px; top: 64px; z-index: 45; }
+.md-root .dsh-auto-field { display: contents; }
+.md-root .dsh-auto-field > label { display: contents; }
+.md-root .dsh-auto-field > small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.md-root .dsh-auto-field textarea.ant-input { padding: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; color: inherit; resize: none; outline: 0; font-family: inherit; }
+.md-root .dsh-auto-field textarea.ant-input:disabled { color: inherit; opacity: 1; cursor: default; }
+.md-root .dsh-auto-field .ant-alert { margin: 8px 0; }
+.md-root .md-model-button { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.md-root .md-reference-review { padding: 12px; border: .5px solid var(--line-strong); border-radius: var(--r-md); background: var(--card); margin: 10px 0; font-size: 12.5px; line-height: 20px; overflow-wrap: anywhere; }
+.md-reference-review header { display: grid; gap: 4px; }
+.md-reference-review small { color: var(--ink3); }
+.md-reference-review p { margin: 8px 0; white-space: pre-wrap; }
+.md-reference-review footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.md-reference-review .desk-review-columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.md-reference-review .desk-review-field summary { font-weight: 500; cursor: pointer; }
+.md-metric-controls { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
+.md-metric-controls label { display: grid; gap: 4px; font-size: 11px; color: var(--ink3); }
+.md-metric-controls select, .md-metric-controls input { font: 12px var(--dsw-font-family); background: var(--card); color: var(--ink); border: .5px solid var(--line-strong); border-radius: 8px; min-width: 0; max-width: 150px; height: 30px; padding: 0 7px; }
+.md-form-error { color: var(--dsw-alias-danger, #c0392b); }
+.md-root .ant-drawer { position: absolute; }
+.md-root .desk-drawer .ant-drawer-body, .md-root .desk-drawer .ant-drawer-header, .md-root .ant-modal-container { background: var(--card); color: var(--ink); font-family: var(--dsw-font-family); }
+.md-root .ant-btn { height: 36px; min-height: 36px; border-radius: var(--r-md); font-weight: 400; font-family: var(--dsw-font-family); font-size: 13px; }
+.md-root .ant-btn-primary { background: var(--primary); color: var(--on-primary); }
+.md-root .studio-form { gap: 14px; }
+.md-root .desk-drawer .ant-drawer-title { font-size: 15px; font-weight: 600; }
+.md-root .md-dialog-mask .md-dialog-mask { position: fixed; }
+.md-root .md-toast { width: max-content; }
+.md-root .md-toast > span { min-width: 0; overflow-wrap: anywhere; }
+.md-root .md-home-custom { margin-bottom: 8px; font-size: 33px; line-height: 46px; font-weight: 300; letter-spacing: -.015em; }
+.dsh-host[data-ds-dark-theme] .md-root { color-scheme: dark; }
+.md-wall-scroll > .ant-pagination { justify-content: center; padding: 12px 0 80px; }
+.md-board-list > .ant-pagination { justify-content: center; }
+.md-root .md-content-notice { position: absolute; top: 62px; left: 18px; right: 18px; z-index: 32; padding: 8px 12px; border-radius: 12px; background: var(--card); box-shadow: var(--dsw-elevation-soft); color: var(--ink2); }
+@container md-root (max-width: 560px) {
+    .md-topbar .md-model-button { display: none; }
+    .md-nav { max-width: calc(100% - 84px); }
+    .md-root .md-home-custom { font-size: 24px; line-height: 34px; }
+    .md-root .ant-modal { max-width: calc(100% - 16px); margin: 8px auto; }
+    .md-root .md-form :is(input, textarea, select) { font-size: 16px; }
+}
+@media (max-width: 560px) {
+    .dsh-rail { width: 42px; padding-inline: 4px; }
+    .dsh-rail nav { gap: 5px; }
+}

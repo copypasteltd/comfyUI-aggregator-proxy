@@ -43,7 +43,10 @@ export function assertDesk(value: unknown): asserts value is DeskDocument {
         if (item.aiReview && (![item.aiReview.model, item.aiReview.task, item.aiReview.sourceUpdatedAt, item.aiReview.appliedAt].every(value => typeof value === "string") || !Number.isSafeInteger(item.aiReview.sourceRevision) || item.aiReview.sourceRevision < 0 || !Number.isFinite(Date.parse(item.aiReview.appliedAt)))) throw new Error("AI 审核来源无法识别，原内容保留");
     }
     for (const [id, file] of Object.entries(data.files)) if (!id || !file || file.id !== id || !(file.blob instanceof Blob) || !Number.isSafeInteger(file.bytes) || file.bytes <= 0 || file.blob.size !== file.bytes || file.blob.type !== file.mime || !/^[a-f0-9]{64}$/.test(file.sha256) || typeof file.name !== "string") throw new Error("工作台原件无法识别，已保留原数据");
-    for (const style of data.styles) if (!style || ![style.id, style.name, style.summary, style.instruction, style.references].every((item) => typeof item === "string")) throw new Error("风格记录无法识别");
+    for (const style of data.styles) {
+        if (!style || ![style.id, style.name, style.summary, style.instruction, style.references].every((item) => typeof item === "string")) throw new Error("风格记录无法识别");
+        if (style.presentation !== undefined && (!record(style.presentation) || ["icon", "category", "tone", "sentences", "opening", "structure"].some(key => style.presentation![key as "tone"] !== undefined && typeof style.presentation![key as "tone"] !== "string") || ["words", "avoid", "samples"].some(key => style.presentation![key as "words"] !== undefined && !strings(style.presentation![key as "words"])))) throw new Error("风格记录无法识别");
+    }
     for (const rule of data.rules) if (!rule || ![rule.id, rule.text, rule.source].every((item) => typeof item === "string") || typeof rule.enabled !== "boolean") throw new Error("规则记录无法识别");
     for (const metric of data.metrics) assertMetric(metric);
     for (const account of data.accounts) if (!account || ![account.id, account.name, account.platform, account.url, account.notes].every((item) => typeof item === "string") || !Number.isFinite(account.followers) || account.followers < 0) throw new Error("账号记录无法识别"); else safeDeskUrl(account.url);
