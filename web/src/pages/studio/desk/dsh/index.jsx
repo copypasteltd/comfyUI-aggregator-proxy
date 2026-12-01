@@ -1,4 +1,5 @@
 // dsh-media-desk 浏览器半片：侧栏入口 + main 全局面板。
+import { StudioWorkspaceToolbar } from '@/components/studio-workspace-toolbar';
 import React from 'react'
 import { HomeView } from './canvas.jsx'
 import { ChatDock } from './chat.jsx'
@@ -8,15 +9,11 @@ import { InsightsView } from './insights.jsx'
 import { StyleView } from './style.jsx'
 import { ScheduleView } from './schedule.jsx'
 import { ModelButton, ModelPicker } from './modelpick.jsx'
-import { SettingsDialog } from './settings.jsx'
 import { Studio } from './studio.jsx'
-import css from './styles.css?inline'
-import { DeskExtensions } from '../extensions'
-import { mountDesk } from './desk.js'
 import { retryDesk, report } from './desk.js'
 import { lang, subscribeLang, t, useLang } from './i18n.js'
 const useVersionInfo = () => null; const updateUrl = () => null
-import { Dialog, FormDialog, Icon, IconButton, Toast } from './ui.jsx'
+import { Dialog, Icon, IconButton } from './ui.jsx'
 
 const PANEL_ID = 'media-desk'
 
@@ -137,7 +134,6 @@ export default function Desk() {
   const [width, setWidth] = React.useState(1600)
   const narrow = width < 1020
 
-  React.useEffect(() => mountDesk(), [])
   // 窗口窄的时候对话栏会盖住内容，默认收起，需要时再打开
   React.useEffect(() => {
     if (narrow) setDesk({ dockOpen: false })
@@ -167,10 +163,9 @@ export default function Desk() {
   const Active = VIEWS[view] ?? HomeView
   return (
     <div className={`md-root ${narrow ? 'is-narrow' : ''} ${width < 780 ? 'is-compact' : ''} ${showDock ? 'has-dock' : ''}`} ref={rootRef}>
-      <style>{css}</style>
       <div className="md-ambient" aria-hidden="true"><i /><i /><i /></div>
       <div className="md-main">
-        <header className="md-topbar" data-window-drag="">
+        <StudioWorkspaceToolbar>
           <nav className="md-nav" aria-label={t('工作台导航')}>
             {NAV.map(entry => (
               <button type="button" key={entry.id} className={view === entry.id ? 'is-on' : ''} aria-current={view === entry.id ? 'page' : undefined} onClick={() => setDesk({ view: entry.id, focusId: null })}>{entry.navKey && lang() === 'en' ? t(entry.navKey) : t(entry.label)}</button>
@@ -183,7 +178,7 @@ export default function Desk() {
           {ready ? <UpdateBadge /> : null}
           <IconButton icon="gear" label={t('设置')} onClick={() => setDesk({ settingsOpen: true })} />
           {showDock ? null : <button type="button" className="md-open-dock" onClick={() => setDesk({ dockOpen: true })}><Icon name="chat" size={15} />{t('助手')}</button>}
-        </header>
+        </StudioWorkspaceToolbar>
         <main className="md-content" key={view}>
           {error ? (
             <div className="md-page"><p className="md-muted">{t('工作台加载失败：{error}', { error })}</p><button type="button" className="md-btn" onClick={retryDesk}>{t('重试')}</button></div>
@@ -193,10 +188,7 @@ export default function Desk() {
       </div>
       {ready && showDock ? <ChatDock /> : null}
       {ready ? <CaptureDialog /> : null}
-      <DeskExtensions /><FormDialog />
-      {ready ? <SettingsDialog /> : null}
       {ready ? <ModelPicker /> : null}
-      <Toast />
     </div>
   )
 }

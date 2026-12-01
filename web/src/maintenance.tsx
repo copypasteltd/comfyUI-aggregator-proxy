@@ -1,3 +1,6 @@
+import "@/pages/studio/desk/dsh/host-theme.css";
+import "@/pages/studio/desk/dsh/integration.css";
+import sourceCSS from "@/pages/studio/desk/dsh/styles.css?raw";
 import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -12,6 +15,7 @@ import { saveAs } from "file-saver";
 import "antd/dist/reset.css";
 import "./styles/globals.css";
 import "./styles/studio.css";
+import "@/styles/studio-workspace.css";
 import { getAntThemeConfig } from "./lib/app-theme";
 import { editorProbes, probeStudioEditor, subscribeEditorProbes, validEditorClaim } from "./services/studio-editor-session";
 import { deleteUnusedLocalMedia, readCleanupOriginal, readCleanupSnapshot, type CleanupFile, type CleanupSnapshot } from "./services/studio-local-media-cleanup";
@@ -89,11 +93,11 @@ function MaintenancePage() {
     </div>;
 }
 
-document.body.style.fontFamily = 'Manrope, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+document.body.style.fontFamily = "var(--dsw-font-family)";
 document.body.style.overflow = "auto";
 function MaintenanceRoot() {
     const { locale } = useStudioTranslation(), { theme, setTheme } = useThemeStore();
-    useEffect(() => { document.body.dataset.c = "lime"; document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.style.colorScheme = theme; document.documentElement.lang = locale; document.title = s("本机安全清理"); }, [theme, locale]);
-    return <ConfigProvider locale={locale === "zh-CN" ? zhCN : locale === "ru-RU" ? ruRU : enUS} theme={getAntThemeConfig(theme === "dark")}><App><div className="studio-actions" style={{ padding: 16 }}><Select aria-label={s("界面语言")} value={locale} onChange={(value: AppLocale) => void changeAppLocale(value)} options={[{ value: "zh-CN", label: "中文" }, { value: "en-US", label: "EN" }, { value: "ru-RU", label: "РУ" }]} /><Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{s(theme === "dark" ? "切换到浅色" : "切换到深色")}</Button></div><MaintenancePage /></App></ConfigProvider>;
+    useEffect(() => { document.body.dataset.c = "studio"; document.body.classList.add("dsh-host"); document.body.toggleAttribute("data-ds-dark-theme", theme === "dark"); document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.style.colorScheme = theme; document.documentElement.lang = locale; document.title = s("本机安全清理"); }, [theme, locale]);
+    return <ConfigProvider locale={locale === "zh-CN" ? zhCN : locale === "ru-RU" ? ruRU : enUS} theme={getAntThemeConfig(theme === "dark")}><App><style>{sourceCSS}</style><div className="studio-shell studio-dsh-shell dsh-host"><aside className="dsh-rail"><a href="/studio/desk" aria-label={s("灵感中心")}>∞</a><a href="/studio/storage" aria-label={s("查看本机存储空间")}>↩</a></aside><div className="md-root studio-workspace"><div className="studio-content"><div className="studio-actions" style={{ padding: 16 }}><Select aria-label={s("界面语言")} value={locale} onChange={(value: AppLocale) => void changeAppLocale(value)} options={[{ value: "zh-CN", label: "中文" }, { value: "en-US", label: "EN" }, { value: "ru-RU", label: "РУ" }]} /><Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{s(theme === "dark" ? "切换到浅色" : "切换到深色")}</Button></div><MaintenancePage /></div></div></div></App></ConfigProvider>;
 }
 createRoot(document.getElementById("root")!).render(<MaintenanceRoot />);

@@ -13,9 +13,9 @@ import { router } from "@/router";
 import { MANAGED_STUDIO } from "@/constant/studio";
 
 if (!MANAGED_STUDIO) initAnalytics();
-if (MANAGED_STUDIO) document.body.dataset.c = "lime";
+if (MANAGED_STUDIO) document.body.dataset.c = "studio";
 
-document.body.style.fontFamily = MANAGED_STUDIO ? 'Manrope,"PingFang SC","Microsoft YaHei",system-ui,sans-serif' : '"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif';
+document.body.style.fontFamily = MANAGED_STUDIO ? 'var(--dsw-font-family)' : '"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif';
 
 createRoot(document.getElementById("root")!).render(
     <React.StrictMode>

@@ -60,8 +60,8 @@ const upstreamThemes = {
     },
 } as const;
 
-export const canvasThemes = MANAGED_STUDIO ? { light: limeCanvasTheme, dark: limeDarkCanvasTheme } : upstreamThemes;
+export const canvasThemes = MANAGED_STUDIO ? { light: studioCanvasTheme(false), dark: studioCanvasTheme(true) } : upstreamThemes;
 
 export type CanvasTheme = (typeof canvasThemes)[CanvasColorTheme];
 import { MANAGED_STUDIO } from "@/constant/studio";
-import { limeCanvasTheme, limeDarkCanvasTheme } from "@/lib/lime-theme";
+import { studioCanvasTheme } from "@/lib/studio-theme";

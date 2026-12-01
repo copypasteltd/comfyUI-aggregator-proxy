@@ -1,7 +1,7 @@
 import type { ThemeConfig } from "antd";
 import { theme as antdTheme } from "antd";
 import { MANAGED_STUDIO } from "@/constant/studio";
-import { lime, limeThemes } from "@/lib/lime-theme";
+import { studioFont, studioPalette } from "@/lib/studio-theme";
 
 const neutral = {
     light: {
@@ -32,12 +32,18 @@ const neutral = {
 
 export function getAntThemeConfig(dark: boolean): ThemeConfig {
     if (MANAGED_STUDIO) {
-        const color = limeThemes[dark ? "dark" : "light"];
+        const c = studioPalette[dark ? "dark" : "light"];
         return {
             algorithm: dark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
-            cssVar: { key: dark ? "comfy-studio-lime-dark" : "comfy-studio-lime-light" },
-            token: { colorPrimary: lime.primary, colorPrimaryHover: lime.hover, colorPrimaryActive: lime.hover, colorInfo: color.ink, colorInfoBg: color.canvas, colorInfoBorder: lime.primary, colorInfoText: color.ink, colorText: color.ink, colorTextSecondary: color.muted, colorTextLightSolid: lime.ink, colorLink: color.ink, colorLinkHover: color.muted, colorBgLayout: color.canvas, colorBgContainer: color.card, colorBgElevated: color.card, colorBorder: color.border, colorError: color.error, colorWarning: lime.warning, controlItemBgActive: color.selection, controlItemBgHover: color.canvas, borderRadius: 14, controlHeight: 40, fontFamily: 'Manrope, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif' },
-            components: { Button: { primaryShadow: "none", defaultShadow: "none", fontWeight: 650, defaultColor: color.ink, defaultHoverColor: color.ink, defaultActiveColor: color.ink, defaultHoverBorderColor: color.ink, defaultActiveBorderColor: color.ink, defaultHoverBg: color.canvas, defaultActiveBg: color.canvas, primaryColor: lime.ink }, Select: { optionSelectedBg: lime.primary, optionSelectedColor: lime.ink, optionActiveBg: color.canvas }, Dropdown: { colorBgElevated: color.card, controlItemBgHover: color.canvas, controlItemBgActive: color.selection }, Menu: { itemSelectedBg: color.selection, itemSelectedColor: color.ink, itemHoverBg: color.canvas }, Drawer: { colorBgElevated: color.canvas }, Modal: { contentBg: color.canvas, headerBg: color.canvas }, Tag: { defaultBg: color.canvas, defaultColor: color.ink } },
+            token: { colorPrimary: c.ink, colorPrimaryHover: c.muted, colorPrimaryActive: c.ink, colorInfo: c.ink, colorText: c.ink, colorTextSecondary: c.muted, colorTextLightSolid: c.onPrimary, colorLink: c.ink, colorLinkHover: c.muted, colorBgLayout: c.base, colorBgContainer: c.panel, colorBgElevated: c.panel, colorBorder: c.border, colorError: c.error, controlItemBgActive: c.active, controlItemBgHover: c.hover, borderRadius: 12, controlHeight: 36, fontSize: 14, fontFamily: studioFont },
+            components: {
+                Button: { primaryShadow: "none", defaultShadow: "none", fontWeight: 400, primaryColor: c.onPrimary, defaultColor: c.ink, defaultHoverColor: c.ink, defaultActiveColor: c.ink, defaultHoverBg: c.hover },
+                Select: { optionSelectedBg: c.active, optionSelectedColor: c.ink, optionActiveBg: c.hover },
+                Dropdown: { colorBgElevated: c.panel, controlItemBgHover: c.hover, controlItemBgActive: c.active },
+                Menu: { itemSelectedBg: c.active, itemSelectedColor: c.ink, itemHoverBg: c.hover },
+                Drawer: { colorBgElevated: c.panel }, Modal: { contentBg: c.panel, headerBg: c.panel }, Tag: { defaultBg: c.hover, defaultColor: c.ink },
+                Table: { headerBg: c.hover, rowHoverBg: c.hover, rowSelectedBg: c.active },
+            },
         };
     }
     const color = dark ? neutral.dark : neutral.light;

@@ -1,0 +1,54 @@
+{
+  "passed": false,
+  "scope": "Final source units/type/build in an isolated tree using the exact unchanged dependency lock from the bound native empty-directory npm ci receipt; install not rerun, no canonical node_modules reuse or virtualization",
+  "stages": [
+    {
+      "name": "messages",
+      "exit_code": 0,
+      "seconds": 4.456,
+      "log_sha256": "2d3365d8e11ab2f3d6ff645a8eeb87390b2e9d194babef581945ad5af5f8bb25"
+    },
+    {
+      "name": "unit",
+      "exit_code": 0,
+      "seconds": 22.189,
+      "log_sha256": "a5d44b6b54ae40384370d175c2448763893eb5c73e1cb58e5ba85db214ed0b87"
+    },
+    {
+      "name": "typecheck",
+      "exit_code": 2,
+      "seconds": 160.261,
+      "log_sha256": "4f490ff623141e265d24f0f8f96dd404f3e8cd495b4080dbf1b5ae705abdf49b"
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "seconds": 237.456,
+      "log_sha256": "41d2eb2ff45d6b9d9143b8b29b33ec61b0cd2131cfc28197d1254c86d5661499"
+    }
+  ],
+  "virtualization_used": false,
+  "force_or_peer_bypass": false,
+  "install_scripts_disabled": false,
+  "build_environment": {
+    "base": "/studio/",
+    "studio_mode": "managed",
+    "aggregator_origin": ""
+  },
+  "source_before": "22abf9c813b9b567434c60a22817b73a2a0d367f5ebc288632cf7a0a6fb322f4",
+  "clean_install_reused": {
+    "file": "docs/research/studio-implementation/clean-build-2026-12-01T15-36-37-790Z.json",
+    "sha256": "a17aa80293b387d963410c881f9abe45fdbe3c3b0b0b413fd4dff14362688a93",
+    "install_stage_passed": true,
+    "referenced_full_pipeline_passed": false
+  },
+  "copied_source_files": 394,
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "package_sha256": "d9271d0ddc9ec567dbf8df04f6269207954078d6b3134e7a01b6d0f644011bcd",
+  "lock_sha256": "edde08ef7dad8490e3ef73dbf01db4de5167d3bb52ede0525ef8dd1412983a98",
+  "unit_tests": 349,
+  "unit_failures": 0,
+  "failure": "typecheck failed; inspect the retained private log",
+  "private_logs": ".local/studio-isolated-builds/2026-12-01T20-47-50-611Z"
+}

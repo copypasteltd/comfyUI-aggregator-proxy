@@ -131,6 +131,19 @@ def main():
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
         assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox'
+    if release == 'canvas-20261202.162.1':
+        assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer'}
+        assert browser['build_report'] == build_path.relative_to(ROOT).as_posix()
+        assert browser['browser_engine'] == 'chromium' and len(browser['layout_checks']) == 120 and len(browser['workspace_checks']) == 288
+        assert len(browser['source_style_comparisons']) == 2 and all(row['matched'] for row in browser['source_style_comparisons'])
+        assert browser['source_style_css_sha256'] == '9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d'
+        for checked in [browser, iteration_reports['pointer'][1]]:
+            assert checked['passed'] and all(checked['cleanup'].values()) and not checked.get('resource_close_errors')
+            assert checked['source_sha256'] == build['source_after'] and checked['static_artifact_sha256'] == build['static_artifact_sha256']
+            assert checked['api']['created_jobs'] == len(checked['submissions']) == 5
+            assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
+            assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
+        assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox' and len(iteration_reports['pointer'][1]['workspace_checks']) == 144
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
     assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])

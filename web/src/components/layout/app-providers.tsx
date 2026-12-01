@@ -35,7 +35,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     useEffect(() => {
         document.documentElement.classList.toggle("dark", dark);
         document.documentElement.style.colorScheme = theme;
-        if (MANAGED_STUDIO) document.body.dataset.c = "lime";
+        if (MANAGED_STUDIO) { document.body.dataset.c = "studio"; document.body.classList.add("dsh-host"); document.body.toggleAttribute("data-ds-dark-theme", dark); }
     }, [dark, theme]);
 
     useEffect(() => {
@@ -47,7 +47,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     return (
         <ConfigProvider locale={locale === "zh-CN" ? zhCN : locale === "ru-RU" ? ruRU : enUS} theme={getAntThemeConfig(dark)}>
-                <App message={MANAGED_STUDIO ? { top: 88 } : undefined}>
+                <App message={MANAGED_STUDIO ? { top: 72 } : undefined}>
                     <QueryClientProvider client={queryClient}>
                         <ClientRootInit>{children}</ClientRootInit>
                     </QueryClientProvider>

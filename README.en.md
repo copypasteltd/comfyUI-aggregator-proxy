@@ -1,10 +1,12 @@
 # Lime Creator Desk · Infinite Canvas
 
+All pages share the first-view sidebar and workspace: inspiration, canvas, models, tasks, assets, examples and media/writing/appearance/backup settings use one light/dark design. See the [integration record](docs/studio/48-全站工作区一体化修复.md).
+
 [Source-layout alignment](docs/studio/47-原仓库布局样式对齐.md) · [中文](README.md) · [Open desk](http://43.165.167.179:39445/studio/) · [Iteration, usage and evidence](docs/studio/46-20261201迭代实现与交付.md)
 
 [20261201 iteration requirements and development constraints](docs/studio/20261201迭代文档.md): implementation follows all 22 numbered work packages. See [document46](docs/studio/46-20261201迭代实现与交付.md) for behavior, measured tradeoffs and delivery evidence.
 
-An independent Web adaptation of the existing open-source infinite-canvas. A customizable inspiration homepage connects editorial content, styles, planning, insights and the original media canvas. The desk directly reuses the dsh-media-desk layouts and styles; independent media pages retain 04·Lime. Light/dark themes and Chinese, English and Russian remain available. Media generation continues through the existing ComfyUI Aggregator API, defaulting to `https://gen.sub2share.xyz`.
+An independent Web adaptation of the existing open-source infinite-canvas. A customizable inspiration homepage connects editorial content, styles, planning, insights and the original media canvas. The entire frontend shares the dsh-media-desk sidebar, workspace and host design, including the canvas editor and all media modules. Light/dark themes and Chinese, English and Russian remain available. Media generation continues through the existing ComfyUI Aggregator API, defaulting to `https://gen.sub2share.xyz`.
 
 ```text
 Capture ideas / source links / local originals
@@ -49,21 +51,23 @@ Captured originals show byte size, SHA and references. Detaching a file never ph
 
 An explicit writing call sends the selected content, samples and enabled rules to the chosen provider, plus user metrics for insights. It does not automatically send local media bytes or media credentials. Business fetches use `credentials: omit`, without an Admin session. No DSH host, direct ComfyUI connection, arbitrary plugin/Agent, canvas backend or second generation queue is introduced.
 
-## Pages and recording
+## Pages and demo
 
-| Inspiration | Content and writing assistant |
+| Inspiration | Models |
 | --- | --- |
-| ![Inspiration](docs/studio/media/studio-160/desktop-home-light.png) | ![Editor](docs/studio/media/studio-160/desktop-ai-full-review.png) |
+| ![Inspiration](docs/studio/media/studio-162/desktop-home-light.png) | ![Models](docs/studio/media/studio-162/workspace-models-1280-light.png) |
 
-| English mobile | Russian mobile |
+| Canvas in the shared workspace | Unified settings |
 | --- | --- |
-| ![English](docs/studio/media/studio-160/phone-home-en-US.png) | ![Russian](docs/studio/media/studio-160/phone-home-ru-RU.png) |
+| ![Canvas](docs/studio/media/studio-162/workspace-editor-1280-light.png) | ![Settings](docs/studio/media/studio-162/workspace-config-tab-writing-1280-light.png) |
 
-![Desk demonstration](docs/studio/media/studio-160/delivery-demo.gif)
+| Mobile dark theme | Russian mobile view |
+| --- | --- |
+| ![Mobile models](docs/studio/media/studio-162/workspace-models-390-dark.png) | ![Russian](docs/studio/media/studio-162/mobile-home-ru-RU-dark.png) |
 
-[Workflow MP4](docs/studio/media/studio-160/delivery-demo.mp4) · [Bounded acceptance evidence](docs/studio/46-20261201迭代实现与交付.md). Recording uses synthetic writing replies, API and test media. It is not real LLM, GPU or physical mobile acceptance. Historical real five-mode media generation is documented in [record39](docs/studio/39-设备恢复与真实生成补充验收.md).
+![Actual-page screenshot tour](docs/studio/media/studio-162/workspace-tour.gif)
 
-Release160.1 is deployed, with all 143 public static files verified. Its implementation, 343 unit checks, native pointer/draft/version/backup workflows, measured performance and exact publication state are recorded in [document46](docs/studio/46-20261201迭代实现与交付.md). Real writing providers and physical iOS/Android devices remain separate acceptance; synthetic results do not establish fresh LLM or GPU execution.
+[Recorded UI workflow](docs/studio/media/studio-162/delivery-demo.mp4) · [Interactive recording GIF](docs/studio/media/studio-162/delivery-demo.gif) · [Implementation and verification](docs/studio/48-全站工作区一体化修复.md). Screenshots and recording use synthetic API replies and test media. Physical devices, real writing providers and GPU runs are separate from this frontend verification.
 
 ## Native development and deployment
 
@@ -85,9 +89,3 @@ Open `http://localhost:3000/studio/`. Run `npm test`, `npm run messages:check`, 
 Credit [infinite-canvas](https://github.com/basketikun/infinite-canvas) and [dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk), retaining the canvas, desk and host-theme MIT notices. Frozen revisions and adapted modules are documented in documents45 and47. Updates include release notes and affected screenshots/recordings on the authorized `feat/independent-canvas` remote branch, without pushing upstream, main or API branches.
 
 Native browser checks are available through `npm run smoke -- --browser=chromium` or `--browser=firefox` after installing the matching Playwright browsers. Portable arguments and the performance command are documented in [document46](docs/studio/46-20261201迭代实现与交付.md). Windows CI declares Node22/24; remote CI results are distinct from locally observed Node22 checks.
-
-[Page comparisons, screenshots and recordings](docs/studio/47-原仓库布局样式对齐.md) · [GIF demo](docs/studio/media/studio-161/delivery-demo.gif)
-
-![Actual desk using the restored upstream layout](docs/studio/media/studio-161/clean-home-light.png)
-
-![Demo](docs/studio/media/studio-161/delivery-demo.gif)

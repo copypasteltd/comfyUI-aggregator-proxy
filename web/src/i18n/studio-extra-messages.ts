@@ -1,4 +1,13 @@
 export const extraStudioMessages: Record<string, [string, string]> = {
+  "本机存储": ["Local storage", "Локальное хранилище"],
+  "接管已有任务": ["Recover task", "Восстановить задачу"],
+  "工作台导航": ["Workspace navigation", "Навигация рабочего пространства"],
+  "设置": ["Settings", "Настройки"],
+  "文字 AI 设置": ["Writing AI", "Текстовый ИИ"],
+  "媒体服务": ["Media service", "Медиасервис"],
+  "外观": ["Appearance", "Оформление"],
+  "数据与备份": ["Data & backups", "Данные и резервные копии"],
+
   "ABC 谱面配乐": [
     "ABC score music",
     "Музыка по партитуре ABC"

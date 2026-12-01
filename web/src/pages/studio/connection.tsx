@@ -8,7 +8,7 @@ import { NavLink } from "react-router-dom";
 import { normalizeOrigin } from "@/services/api/aggregator/client";
 import { connectionReport, diagnosticStageLabels } from "@/lib/studio-diagnostics";
 
-export default function ConnectionPage() {
+export default function MediaConnectionPanel() {
     useStudioTranslation();
     const state = useStudioStore();
     const { message } = App.useApp();

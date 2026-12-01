@@ -1,10 +1,12 @@
 # 青柠创作工作台 · 无限画布
 
+全部页面共用首屏侧栏与工作区：灵感、画布、模型、任务、素材、案例，以及媒体/文字/外观/备份设置使用同一套明暗样式。详见 [一体化修复](docs/studio/48-全站工作区一体化修复.md)。
+
 [布局样式对齐记录](docs/studio/47-原仓库布局样式对齐.md) · [English](README.en.md) · [打开工作台](http://43.165.167.179:39445/studio/) · [迭代实现、使用与验收](docs/studio/46-20261201迭代实现与交付.md)
 
 [20261201迭代规划与开发约束](docs/studio/20261201迭代文档.md)：22个优化工作包已按编号推进，具体实现、性能取舍和交付证据见[文档46](docs/studio/46-20261201迭代实现与交付.md)。
 
-在开源 infinite-canvas 上二次改造的独立 Web 前端：首页是可定制灵感中心，串起内容编辑、风格、排期、复盘和媒体画布。工作台直接复用 dsh-media-desk 原布局与样式；媒体画布等独立页沿用 04·青柠。支持明暗主题与中文、English、Русский。媒体生成继续调用既有 ComfyUI 聚合 API，默认地址 `https://gen.sub2share.xyz`。
+在开源 infinite-canvas 上二次改造的独立 Web 前端：首页是可定制灵感中心，串起内容编辑、风格、排期、复盘和媒体画布。全站复用 dsh-media-desk 首屏的侧栏、布局和宿主样式；画布编辑器与全部媒体模块也融入同一工作区。支持明暗主题与中文、English、Русский。媒体生成继续调用既有 ComfyUI 聚合 API，默认地址 `https://gen.sub2share.xyz`。
 
 ```text
 灵感 / 来源链接 / 本机素材
@@ -51,19 +53,21 @@
 
 ## 页面与演示
 
-| 灵感首页 | 内容与文字助理 |
+| 灵感首页 | 模型目录 |
 | --- | --- |
-| ![灵感首页](docs/studio/media/studio-160/desktop-home-light.png) | ![内容与文字助理](docs/studio/media/studio-160/desktop-ai-full-review.png) |
+| ![灵感首页](docs/studio/media/studio-162/desktop-home-light.png) | ![模型目录](docs/studio/media/studio-162/workspace-models-1280-light.png) |
 
-| English · 手机 | Русский · 手机 |
+| 融入工作区的画布 | 统一设置 |
 | --- | --- |
-| ![English 手机](docs/studio/media/studio-160/phone-home-en-US.png) | ![Русский 手机](docs/studio/media/studio-160/phone-home-ru-RU.png) |
+| ![画布](docs/studio/media/studio-162/workspace-editor-1280-light.png) | ![设置](docs/studio/media/studio-162/workspace-config-tab-writing-1280-light.png) |
 
-![工作台流程演示](docs/studio/media/studio-160/delivery-demo.gif)
+| 手机深色 | 俄文手机界面 |
+| --- | --- |
+| ![手机模型](docs/studio/media/studio-162/workspace-models-390-dark.png) | ![俄文](docs/studio/media/studio-162/mobile-home-ru-RU-dark.png) |
 
-[流程MP4](docs/studio/media/studio-160/delivery-demo.mp4) · [验收范围和证据](docs/studio/46-20261201迭代实现与交付.md)。演示使用合成文字响应、API和测试素材；不代表真实LLM、GPU或真机手机验收。历史真实五类生成及恢复结果见[文档39](docs/studio/39-设备恢复与真实生成补充验收.md)。
+![实际页面截图导览](docs/studio/media/studio-162/workspace-tour.gif)
 
-160.1已发布，143个公网静态文件核对通过。逐项实现、343项单元检查、原生浏览器指针/草稿/版本/备份验证、性能对比与准确发布状态统一记录在[文档46](docs/studio/46-20261201迭代实现与交付.md)。真实文字供应商与实际iOS/Android设备另行验收；没有用合成结果代替真实LLM或GPU。
+[实际操作录屏](docs/studio/media/studio-162/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-162/delivery-demo.gif) · [实现与验收](docs/studio/48-全站工作区一体化修复.md)。截图和录屏使用合成 API 响应与测试素材；真机、真实文字供应商与 GPU 验收分别记录。
 
 ## 原生开发与交付
 
@@ -82,12 +86,6 @@ npm run dev
 
 安装原生浏览器后运行`npm run smoke -- --browser=chromium`或`--browser=firefox`；可移植参数与性能对比命令见[文档46](docs/studio/46-20261201迭代实现与交付.md)。CI配置覆盖Windows原生Node22/24，远端运行状态与本地Node22证据分开。
 
-本轮实现/验证入口为[文档46](docs/studio/46-20261201迭代实现与交付.md)，工作台融合基线为[文档45](docs/studio/45-自媒体灵感中心融合需求与实现.md)，既有API调用与部署细节见[文档21](docs/studio/21-独立画布部署与使用.md)，历史交付见[进度记录](docs/studio/10-开发进度与交付记录.md)。实际iOS/Android、Safari、真实文字服务及全模型/10～20台容量需分别验证；不能用合成浏览器结果替代。
+本轮实现/验证入口为[文档48](docs/studio/48-全站工作区一体化修复.md)，工作台融合基线为[文档45](docs/studio/45-自媒体灵感中心融合需求与实现.md)，既有API调用与部署细节见[文档21](docs/studio/21-独立画布部署与使用.md)，历史交付见[进度记录](docs/studio/10-开发进度与交付记录.md)。实际iOS/Android、Safari、真实文字服务及全模型/10～20台容量需分别验证；不能用合成浏览器结果替代。
 
 [原画布](https://github.com/basketikun/infinite-canvas) 与 [dsh-media-desk](https://github.com/woniuniuniu/dsh-media-desk) 均保留作者与MIT许可。参考仓库固定提交、模块改造和许可说明见文档45与47，发行包内含原画布、工作台与宿主主题的三份MIT声明。后续更新同步说明、受影响截图/演示和授权远端 `feat/independent-canvas`；不推上游、main或API分支。
-
-[页面对比、截图与录屏](docs/studio/47-原仓库布局样式对齐.md) · [GIF 操作演示](docs/studio/media/studio-161/delivery-demo.gif)
-
-![恢复原仓库布局后的实际工作台](docs/studio/media/studio-161/clean-home-light.png)
-
-![Demo](docs/studio/media/studio-161/delivery-demo.gif)

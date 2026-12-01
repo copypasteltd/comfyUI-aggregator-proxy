@@ -14,7 +14,7 @@ const ImagePage = lazy(() => import("@/pages/image"));
 const PromptsPage = lazy(() => import("@/pages/prompts"));
 const VideoPage = lazy(() => import("@/pages/video"));
 const NotFound = lazy(() => import("@/pages/not-found"));
-const ConnectionPage = lazy(() => import("@/pages/studio/connection"));
+const ConnectionPage = lazy(() => import("@/pages/studio/settings"));
 const ModelsPage = lazy(() => import("@/pages/studio/models"));
 const TasksPage = lazy(() => import("@/pages/studio/tasks"));
 const StudioAssetsPage = lazy(() => import("@/pages/studio/assets"));

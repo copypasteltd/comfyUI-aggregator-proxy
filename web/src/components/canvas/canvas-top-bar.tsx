@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { StudioWorkspaceToolbar } from "@/components/studio-workspace-toolbar";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { BookOpen, Bot, Download, Home, Images, Menu, PanelLeftClose, PanelLeftOpen, Plus, Redo2, Trash2, Undo2, Upload, CircleHelp } from "lucide-react";
 import { Button, Dropdown, Modal, Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
@@ -74,8 +75,10 @@ export function CanvasTopBar({
         return () => document.removeEventListener("pointerdown", close, true);
     }, [isTitleEditing, onFinishTitleEditing]);
 
+    const Toolbar = MANAGED_STUDIO ? StudioWorkspaceToolbar : Fragment;
     return (
         <>
+            <Toolbar>
             <div className="studio-canvas-topbar pointer-events-none absolute left-0 right-0 top-0 z-50 flex h-16 items-center justify-between pl-1 pr-4">
                 <div className="pointer-events-auto flex min-w-0 items-center gap-2">
                     <Tooltip title={sidePanelOpen ? t("canvas.collapsePanel") : t("canvas.expandPanel")}>
@@ -157,6 +160,7 @@ export function CanvasTopBar({
                     </Button>}
                 </div>
             </div>
+            </Toolbar>
             <Modal title={t("canvas.shortcuts")} open={shortcutsOpen} onCancel={() => setShortcutsOpen(false)} footer={null} centered>
                 {MANAGED_STUDIO && <div className="studio-gesture-help"><h3>手机和平板</h3><p>单指拖动空白处平移；双指缩放和平移。点击节点选择，拖动节点内容移动；选中后拖动角点调整大小。拖动连接点到另一节点连线；也可在创作表单直接选择参考节点。</p><p>选中文字节点后点击“编辑文本”。底部工具栏添加内容，右上角“新建创作”填写参数。点击画布标题改名；操作会保存在此浏览器，请定期导出备份。</p></div>}
                 <div className="space-y-2 border-t pt-4 text-sm" style={{ borderColor: theme.node.stroke }}>
