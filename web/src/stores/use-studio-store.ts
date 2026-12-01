@@ -4,6 +4,8 @@ import { nanoid } from "nanoid";
 import { AggregatorClient, normalizeOrigin } from "@/services/api/aggregator/client";
 import type { Catalog } from "@/services/api/aggregator/types";
 import type { IdentityRef } from "@/services/aggregator-journal";
+import { catalogChanges, type CatalogChanges } from "@/lib/studio-catalog";
+import { connectionDiagnostic, type ConnectionDiagnostic } from "@/lib/studio-diagnostics";
 
 export type StudioProfile = { id: string; name: string; origin: string; fingerprint: string; savedKey?: string };
 type StudioState = {
@@ -15,12 +17,16 @@ type StudioState = {
     catalog: Catalog | null;
     loading: boolean;
     error: string;
+    catalogChanges: CatalogChanges | null;
+    catalogCheckedAt?: number;
+    diagnostic?: ConnectionDiagnostic;
     hydrate: () => Promise<void>;
     connect: (origin: string, key: string, remember: boolean, name?: string, profileId?: string) => Promise<void>;
     disconnect: () => Promise<void>;
     refreshCatalog: () => Promise<void>;
     renameProfile: (id: string, name: string) => Promise<void>;
     removeProfile: (id: string) => Promise<void>;
+    dismissCatalogChanges: () => void;
 };
 const storage = localforage.createInstance({ name: "comfy-aggregator-studio", storeName: "profiles", driver: localforage.INDEXEDDB });
 let connectionRevision = 0;
@@ -28,7 +34,8 @@ let hydration: Promise<void> | undefined;
 const saveProfiles = (profiles: StudioProfile[], activeProfileId: string) => storage.setItem("connections", { version: 1, profiles, activeProfileId });
 
 export const useStudioStore = create<StudioState>((set, get) => ({
-    hydrated: false, profiles: [], activeProfileId: "", client: null, localIdentity: null, catalog: null, loading: false, error: "",
+    hydrated: false, profiles: [], activeProfileId: "", client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null,
+    dismissCatalogChanges: () => set({ catalogChanges: null }),
     hydrate: () => {
         hydration ||= (async () => {
             try {
@@ -46,7 +53,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     },
     connect: async (origin, key, remember, name, profileId) => {
         const revision = ++connectionRevision;
-        set({ loading: true, error: "", client: null, localIdentity: null, catalog: null });
+        set({ loading: true, error: "", client: null, localIdentity: null, catalog: null, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
         try {
             const client = new AggregatorClient(origin, key);
             const existing = get().profiles.find((profile) => profile.origin === client.origin && profile.fingerprint === client.fingerprint);
@@ -62,16 +69,16 @@ export const useStudioStore = create<StudioState>((set, get) => ({
                 return metadata;
             }), profile];
             await saveProfiles(profiles, profile.id);
-            if (revision === connectionRevision) set({ profiles, activeProfileId: profile.id, client, catalog });
+            if (revision === connectionRevision) set({ profiles, activeProfileId: profile.id, client, catalog, catalogCheckedAt: Date.now() });
         } catch (error) {
-            if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "连接失败" });
+            if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "连接失败", diagnostic: connectionDiagnostic(error) });
             throw error;
         } finally { if (revision === connectionRevision) set({ loading: false }); }
     },
     disconnect: async () => {
         ++connectionRevision;
         const profiles = get().profiles.map(({ savedKey: _key, ...profile }) => profile.id === get().activeProfileId ? profile : { ...profile, ...( _key ? { savedKey: _key } : {}) });
-        set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", profiles });
+        set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", profiles, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
         await saveProfiles(profiles, get().activeProfileId);
     },
     renameProfile: async (id, name) => {
@@ -90,8 +97,8 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         set({ loading: true, error: "" });
         try {
             const catalog = await client.catalog();
-            if (revision === connectionRevision) set({ catalog });
-        } catch (error) { if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "目录刷新失败" }); }
+            if (revision === connectionRevision) set({ catalog, catalogChanges: get().catalog ? catalogChanges(get().catalog!, catalog) : null, catalogCheckedAt: Date.now(), diagnostic: undefined });
+        } catch (error) { if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "目录刷新失败", diagnostic: connectionDiagnostic(error) }); }
         finally { if (revision === connectionRevision) set({ loading: false }); }
     },
 }));

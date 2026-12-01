@@ -1,3 +1,4 @@
+import equal from "fast-deep-equal";
 import { taskTypes, type AccessPolicy, type Capability, type CatalogModel, type JobRequest, type JsonObject, type ModelUsage, type Preset, type PublishedModel } from "./types";
 import { validateModelSchema } from "./schema-rpc";
 export { assertLocalSchema } from "./schema-local";
@@ -75,6 +76,7 @@ export async function joinCatalog(models: PublishedModel[], capabilities: Capabi
             if (properties?.model?.const !== capability.id || properties?.task_type?.const !== capability.task_type) throw new Error("模型 Schema 与发布身份不符");
             const checked = await validateModelSchema(usage.request_schema, usage.example_request);
             if (!checked.valid) throw new Error("模型用法示例不符合其参数说明");
+            if (!equal(usage.presets, capability.presets) || !equal(usage.output, capability.output) || capability.usage && !equal(usage, capability.usage)) throw new Error("目录读取期间发布说明不一致，请刷新目录后再选择模型");
         } catch (error) {
             unavailable_reason = error instanceof Error ? error.message : "模型说明暂不可用";
         }

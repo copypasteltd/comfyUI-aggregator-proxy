@@ -8,6 +8,14 @@ const storage = localforage.createInstance({ name: "infinite-canvas", storeName:
 const key = "comfy-studio:library-labels-v1";
 export const modelPreferenceKey = (identity: { origin: string; fingerprint: string }, id: string) => `${identity.origin}|${identity.fingerprint}|${id}`;
 let hydration: Promise<void> | undefined, writing = Promise.resolve();
+export function validLibraryData(value: unknown): value is LibraryData {
+    const record = (item: unknown): item is Record<string, unknown> => Boolean(item && typeof item === "object" && !Array.isArray(item));
+    if (!record(value) || value.version !== 1 || ![value.favorites, value.recent, value.assetNames, value.projects].every(record)) return false;
+    return Object.values(value.favorites as Record<string, unknown>).every((item) => typeof item === "boolean")
+        && Object.values(value.recent as Record<string, unknown>).every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0)
+        && Object.values(value.assetNames as Record<string, unknown>).every((item) => typeof item === "string")
+        && Object.values(value.projects as Record<string, unknown>).every((item) => record(item) && ["pinned", "archived"].every((name) => item[name] === undefined || typeof item[name] === "boolean"));
+}
 
 type State = {
     hydrated: boolean; data: LibraryData; error: string;
@@ -24,7 +32,7 @@ export const useStudioLibraryStore = create<State>((set, get) => ({
         try {
             const saved = await storage.getItem<LibraryData>(key);
             if (saved) {
-                if (saved.version !== 1 || ![saved.favorites, saved.recent, saved.assetNames, saved.projects].every((value) => value && typeof value === "object" && !Array.isArray(value))) throw new Error("本机收藏与名称格式无法识别，已保留原记录");
+                if (!validLibraryData(saved)) throw new Error("本机收藏与名称格式无法识别，已保留原记录");
                 set({ data: saved });
             }
             set({ hydrated: true });

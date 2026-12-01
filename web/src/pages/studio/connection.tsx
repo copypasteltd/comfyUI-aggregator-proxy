@@ -4,6 +4,8 @@ import { saveAs } from "file-saver";
 import { ArrowRight, KeyRound, Link2, LogOut, RefreshCw } from "lucide-react";
 import { useStudioStore } from "@/stores/use-studio-store";
 import { NavLink } from "react-router-dom";
+import { normalizeOrigin } from "@/services/api/aggregator/client";
+import { connectionReport, diagnosticStageLabels } from "@/lib/studio-diagnostics";
 
 export default function ConnectionPage() {
     const state = useStudioStore();
@@ -61,12 +63,16 @@ export default function ConnectionPage() {
                     <div className="studio-actions"><Button icon={<RefreshCw size={15} />} loading={state.loading} onClick={() => void state.refreshCatalog()}>刷新目录</Button><Button icon={<LogOut size={15} />} onClick={() => void state.disconnect().catch(() => {})}>退出连接</Button><a className="studio-inline-link" href={`${state.client.origin}/admin/`} target="_blank" rel="noopener noreferrer">打开管理后台</a></div>
                     <div className="studio-actions"><Tag>目录协议：{[...new Set(state.catalog?.models.map((model) => model.usage.schema_version))].join(" / ")}</Tag><Tag>原提交查询：{state.catalog?.submissionLookup ? "支持" : "未声明"}</Tag></div>
                     <p>授权范围：{state.catalog?.policy.scopes.join("、") || "目录未声明"}。每个模型的发布版本及说明可在模型详情查看。</p>
-                    <Button onClick={() => {
-                        const report = { canvas: "canvas-20261201.157.1", observed_at: new Date().toISOString(), origin: state.client?.origin, page_protocol: location.protocol, browser: navigator.userAgent, online: navigator.onLine, release_guard: state.catalog?.releaseGuard, submission_lookup: state.catalog?.submissionLookup, scopes: state.catalog?.policy.scopes, models: state.catalog?.models.map((model) => ({ id: model.id, usage: model.usage.schema_version, release: model.release.version, digest: model.release.digest, unavailable: Boolean(model.unavailable_reason) })) };
-                        saveAs(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), "画布连接诊断.json");
-                    }}>导出不含 Key 的诊断信息</Button>
                 </> : state.localIdentity ? <><Alert type="info" showIcon title="本机原件已可读取" description="服务暂未连接。可以查看对应 Key 已保存的本机原件，生成和云端操作需连接成功。" /><div className="studio-actions"><NavLink to="/assets" className="studio-inline-link">查看本机原件</NavLink><Button icon={<LogOut size={15} />} onClick={() => void state.disconnect().catch(() => {})}>退出连接</Button></div></> : <p>图片、视频、音频和 3D 使用同一套任务与素材流程。选择模型、添加参考、提交后即可继续整理画布。</p>}
                 <div className="studio-scope-note">业务 Key 用于生成和内容访问。渠道、Workflow、队列与 Key 的管理仍由 Admin 完成。</div>
+                {state.catalogCheckedAt && <p>目录核对：{new Date(state.catalogCheckedAt).toLocaleString()}</p>}
+                {state.diagnostic && <p role="status">{diagnosticStageLabels[state.diagnostic.stage]}检查未完成{state.diagnostic.status ? ` · HTTP ${state.diagnostic.status}` : ""}{state.diagnostic.code ? ` · ${state.diagnostic.code}` : ""}。请保留诊断信息核对。</p>}
+                <Button onClick={() => {
+                    let safeOrigin: string | undefined;
+                    try { safeOrigin = normalizeOrigin(state.client?.origin || origin); } catch { /* Raw invalid addresses may contain credentials. */ }
+                    const report = connectionReport({ origin: safeOrigin, catalog: state.catalog, checkedAt: state.catalogCheckedAt, diagnostic: state.diagnostic }, { protocol: location.protocol, userAgent: navigator.userAgent, online: navigator.onLine });
+                    saveAs(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), "画布连接诊断.json");
+                }}>导出不含 Key 的诊断信息</Button>
                 <NavLink to="/storage" className="studio-inline-link">查看本机存储空间</NavLink>
                 <NavLink to="/task-access" className="studio-inline-link">换Key后接管已知任务</NavLink>
             </section>

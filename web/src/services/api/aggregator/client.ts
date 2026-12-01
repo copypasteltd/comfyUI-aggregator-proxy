@@ -14,15 +14,19 @@ export function identityFingerprint(origin: string, key: string): string {
     return bytesToHex(sha256(new TextEncoder().encode(`${normalizeOrigin(origin)}\0${key}`)));
 }
 
-export async function blobHash(blob: Blob): Promise<string> {
+export async function blobHash(blob: Blob, options?: { signal?: AbortSignal; onProgress?: (bytes: number) => void }): Promise<string> {
     const hash = sha256.create();
     const reader = blob.stream().getReader();
+    let received = 0;
     try {
+        options?.signal?.throwIfAborted(); options?.onProgress?.(0);
         for (;;) {
+            options?.signal?.throwIfAborted();
             const { done, value } = await reader.read();
             if (done) return bytesToHex(hash.digest());
-            hash.update(value);
+            hash.update(value); received += value.byteLength; options?.onProgress?.(received);
         }
+    } catch (error) { await reader.cancel().catch(() => {}); throw error;
     } finally { reader.releaseLock(); }
 }
 
@@ -34,7 +38,7 @@ export function parseRetryAfter(value: string | null, now = Date.now()): number 
 }
 
 export class GatewayError extends Error {
-    constructor(message: string, public status: number, public code: string, public retryAt?: number, public requestId?: string) { super(message); this.name = "GatewayError"; }
+    constructor(message: string, public status: number, public code: string, public retryAt?: number, public requestId?: string, public path?: string) { super(message); this.name = "GatewayError"; }
 }
 
 function identifier(value: string, kind: "job" | "content" | "asset"): string {
@@ -73,7 +77,7 @@ export class AggregatorClient {
             const raw = typeof error.message === "string" ? error.message : `服务请求失败（${response.status}）`;
             const retryAt = parseRetryAfter(response.headers.get("Retry-After"));
             if ((response.status === 429 || response.status === 503) && retryAt && this.policyRpm !== undefined) await pauseBusinessRequests(this.fingerprint, retryAt);
-            throw new GatewayError(raw.split(this.key).join("[已隐藏凭证]"), response.status, code, retryAt, response.headers.get("X-Request-ID") || undefined);
+            throw new GatewayError(raw.split(this.key).join("[已隐藏凭证]"), response.status, code, retryAt, response.headers.get("X-Request-ID")?.split(this.key).join("[已隐藏凭证]") || undefined, path);
         }
         return response;
     }
@@ -144,6 +148,7 @@ export class AggregatorClient {
     }
 
     async download(metadata: ContentMetadata, signal?: AbortSignal, onProgress?: (bytes: number, stage: "download" | "verify") => void): Promise<Blob> {
+        signal?.throwIfAborted();
         const response = await this.send(`/v1/content/${identifier(metadata.id, "content")}/download`, { signal });
         if (response.status !== 200 || !response.body || response.headers.get("Content-Type")?.split(";", 1)[0] !== metadata.media_type) throw new Error("下载响应的状态或媒体类型不匹配");
         const length = response.headers.get("Content-Length");
@@ -155,6 +160,7 @@ export class AggregatorClient {
         onProgress?.(0, "download");
         try {
             for (;;) {
+                signal?.throwIfAborted();
                 const { done, value } = await reader.read();
                 if (done) break;
                 received += value.byteLength;

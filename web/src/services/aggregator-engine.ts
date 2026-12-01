@@ -8,7 +8,8 @@ import { assertBatchMembers } from "./aggregator-batch";
 import { assertLocalResult } from "./studio-result-ownership";
 import { flushStudioDocuments } from "./studio-persistence";
 import { useStudioStore } from "@/stores/use-studio-store";
-import { receiveStudioContent } from "./studio-transfer";
+import { receiveStudioContent, trackStudioUpload } from "./studio-transfer";
+import { samePublishedModel } from "@/lib/studio-catalog";
 import { canReadTask, sameTaskIdentity, submissionHash, taskAccessReason } from "./studio-task-access";
 import { composerSlots, inputKind, normalizeInputFile, validateSlotOriginal, type ComposerSlot } from "./api/aggregator/inputs";
 
@@ -48,11 +49,13 @@ export async function validateReferenceOriginal(file: Blob, model: CatalogModel,
     await validateSlotOriginal(file, target);
 }
 
-export async function stageUpload(file: File, model: CatalogModel, slot?: ComposerSlot): Promise<InputUpload> {
+export async function stageUpload(file: File, model: CatalogModel, slot?: ComposerSlot, signal?: AbortSignal): Promise<InputUpload> {
     const { identity } = connection();
     file = normalizeInputFile(file);
-    await validateReferenceOriginal(file, model, slot);
-    const record: InputUpload = { version: 1, id: nanoid(), identity, name: file.name, blob: file, kind: slot?.kind || "image", sha256: await blobHash(file), idempotencyKey: `studio-upload-${nanoid()}`, createdAt: Date.now() };
+    signal?.throwIfAborted(); await validateReferenceOriginal(file, model, slot); signal?.throwIfAborted();
+    const hash = await blobHash(file, { signal });
+    signal?.throwIfAborted();
+    const record: InputUpload = { version: 1, id: nanoid(), identity, name: file.name, blob: file, kind: slot?.kind || "image", sha256: hash, idempotencyKey: `studio-upload-${nanoid()}`, createdAt: Date.now() };
     await journalPut("uploads", record);
     return record;
 }
@@ -61,20 +64,28 @@ export async function uploadReference(id: string, signal?: AbortSignal): Promise
     const record = await journalGet("uploads", id);
     if (!record || record.version !== 1) throw new Error("找不到原上传记录，未发起新上传");
     const { client } = connection(record.identity);
-    if ((record.kind || "image") !== inputKind(record.blob.type) || await blobHash(record.blob) !== record.sha256) throw new Error("原素材类型或内容已变化，请保留原上传记录并重新选择素材");
-    if (record.asset) {
-        if (record.asset.expires_at * 1000 <= Date.now()) throw new Error("参考素材已过期，请明确选择新的素材再创建任务");
-        return record;
-    }
-    try {
-        const asset = await client.upload(record.blob, record.name, record.idempotencyKey, record.sha256, signal, record.kind || "image");
-        const result = await updateUpload(record, (current) => current.asset ? current : { ...current, asset, error: undefined });
-        changed();
-        return result;
-    } catch (error) {
-        await updateUpload(record, (current) => current.asset ? current : { ...current, error: error instanceof Error ? error.message : "上传结果未知" });
-        changed(); throw error;
-    }
+    return trackStudioUpload(client, record, signal, async (activeSignal, publish) => {
+        try {
+            const hash = await blobHash(record.blob, { signal: activeSignal, onProgress: (bytes) => publish({ stage: "preparing", bytes }) });
+            if ((record.kind || "image") !== inputKind(record.blob.type) || hash !== record.sha256) throw new Error("原素材类型或内容已变化，请保留原上传记录并重新选择素材");
+            activeSignal.throwIfAborted();
+            if (record.asset) {
+                if (record.asset.expires_at * 1000 <= Date.now()) throw new Error("参考素材已过期，请明确选择新的素材再创建任务");
+                return record;
+            }
+            publish({ stage: "upload", bytes: undefined });
+            const asset = await client.upload(record.blob, record.name, record.idempotencyKey, record.sha256, activeSignal, record.kind || "image");
+            publish({ stage: "confirm", bytes: asset.bytes });
+            // A confirmed receipt is preserved even if stopping overlaps its atomic local commit.
+            publish({ stage: "saving" });
+            const result = await updateUpload(record, (current) => current.asset ? current : { ...current, asset, error: undefined });
+            changed(); return result;
+        } catch (error) {
+            const message = activeSignal.aborted ? "本次上传已停止，服务端结果尚未确认。再次明确提交会复用原上传记录及原幂等键，不会撤销已收到的文件。" : error instanceof Error ? error.message : "上传结果未知";
+            await updateUpload(record, (current) => current.asset ? current : { ...current, error: message });
+            changed(); throw error;
+        }
+    });
 }
 
 export async function createIntent(projectId: string, nodeId: string, model: CatalogModel, request: JobRequest, canvas?: Intent["canvas"]): Promise<Intent> {
@@ -86,12 +97,14 @@ export async function createIntentBatch(projectId: string, model: CatalogModel, 
     if (nodes.length > 1 && (!batchId || !/^[A-Za-z0-9_-]+$/.test(batchId))) throw new Error("批次标识无效，未创建任务");
     const { identity, catalog } = connection();
     if (!catalog?.releaseGuard) throw new Error("服务尚未支持画布发布版本校验，已阻止创建任务");
+    if (!samePublishedModel(model, catalog.models.find((item) => item.id === model.id))) throw new Error("模型目录已变化，请保留草稿并核对当前发布后再提交");
     const errors = await validateJob(model, request);
     if (errors.length) throw new Error(errors.join("；"));
     const restricted = presetPolicyReason(model, request.parameters as Record<string, string | number | boolean>, catalog.policy);
     if (restricted) throw new Error(restricted);
     await flushStudioDocuments();
-    connection(identity);
+    const current = connection(identity);
+    if (!current.catalog?.releaseGuard || !samePublishedModel(model, current.catalog.models.find((item) => item.id === model.id))) throw new Error("模型目录已变化，请保留草稿并核对当前发布后再提交");
     const intents: Intent[] = nodes.map(({ nodeId, canvas }, index) => {
         const id = nanoid();
         return { version: 1, id, identity, projectId, nodeId, body: freezeRequest({ ...request, client_request_id: id }), idempotencyKey: `studio-job-${id}`, releaseDigest: model.release.digest, stage: "prepared", activeNodeKey: `${identity.fingerprint}:${projectId}:${nodeId}`, output: { mediaTypes: model.usage.output.media_types, maxBytes: model.usage.output.max_bytes }, createdAt: Date.now(), updatedAt: Date.now(), canvas, ...(nodes.length > 1 ? { batch: { id: batchId!, index, total: nodes.length } } : {}) };
@@ -206,6 +219,8 @@ export function submitIntent(id: string, signal?: AbortSignal): Promise<Intent> 
         if (existing.job) return existing;
         if (existing.recovered) throw new Error("此记录来自备份且尚无任务ID；已阻止补发生成，请选择只读核对原提交");
         if (existing.stage !== "prepared") return reconcileSubmission(id, activeSignal);
+        activeSignal.throwIfAborted();
+        if (!connection(existing.identity).catalog?.releaseGuard) throw new Error("服务当前未声明发布校验，原请求仍未发送；恢复该能力后可继续提交");
         // The immutable body and key were committed before this state and before POST.
         // Claim the first send inside the IDB write transaction, including across tabs.
         let claimed = false;
@@ -216,6 +231,14 @@ export function submitIntent(id: string, signal?: AbortSignal): Promise<Intent> 
         });
         if (!claimed) return reconcileSubmission(id, activeSignal);
         changed();
+        try {
+            activeSignal.throwIfAborted();
+            const current = connection(existing.identity);
+            if (current.client !== client || !current.catalog?.releaseGuard) throw new Error("连接或发布校验声明已变化，原请求尚未发送");
+        } catch (error) {
+            await updateIntent(id, (value) => value.job || value.stage !== "submitting" ? value : { ...value, stage: "prepared", updatedAt: Date.now() });
+            changed(); throw error;
+        }
         try { return await applyJob(id, await client.createJob(intent.body, intent.idempotencyKey, intent.releaseDigest, activeSignal)); }
         catch (error) {
             await updateIntent(id, (value) => ({ ...value, stage: value.job ? value.stage : "unknown", error: error instanceof Error ? error.message : "提交结果未知，请核对原提交", retryAt: error instanceof GatewayError ? error.retryAt : undefined, updatedAt: Date.now() }));

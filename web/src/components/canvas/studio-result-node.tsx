@@ -16,6 +16,7 @@ function TaskContent({ ctx }: { ctx: CanvasNodeContext }) {
     const [intent, setIntent] = useState<Intent>();
     const [busy, setBusy] = useState(false);
     const client = useStudioStore((state) => state.client);
+    const releaseGuard = useStudioStore((state) => state.catalog?.releaseGuard);
     const { message } = App.useApp();
     useEffect(() => {
         let active = true;
@@ -39,7 +40,7 @@ function TaskContent({ ctx }: { ctx: CanvasNodeContext }) {
         {intent?.job?.error && <p role="status">{intent.job.error.message || intent.job.error.code}</p>}
         {intent && <div className="studio-actions">
             {intent.stage === "submitting" && <Button size="small" onClick={() => { stopLocalWait(intent.id); message.info("已停止本页等待，远端任务状态仍需核对"); }}>停止本页等待</Button>}
-            <Button size="small" loading={busy} icon={<RefreshCw size={13} />} onClick={() => void act(() => intent.job ? refreshIntent(intent.id) : intent.stage === "prepared" && !intent.recovered ? submitIntent(intent.id) : lookupIntent(intent.id))}>{intent.job ? "继续查询" : intent.stage === "prepared" && !intent.recovered ? "提交已保存请求" : "只读核对原提交"}</Button>
+            <Button size="small" disabled={!intent.job && intent.stage === "prepared" && !intent.recovered && !releaseGuard} title={!releaseGuard && intent.stage === "prepared" ? "服务未声明发布校验，原请求仍未发送" : undefined} loading={busy} icon={<RefreshCw size={13} />} onClick={() => void act(() => intent.job ? refreshIntent(intent.id) : intent.stage === "prepared" && !intent.recovered ? submitIntent(intent.id) : lookupIntent(intent.id))}>{intent.job ? "继续查询" : intent.stage === "prepared" && !intent.recovered ? "提交已保存请求" : "只读核对原提交"}</Button>
             {intent.job && !terminalStatuses.has(intent.job.status) && <Popconfirm title="请求取消原任务？" description="等待服务端确认后才显示已取消。" onConfirm={() => act(() => cancelIntent(intent.id))}><Button size="small" loading={busy}>取消</Button></Popconfirm>}
             {intent.job?.status === "succeeded" && intent.job.artifacts?.map((artifact) => <Button size="small" key={artifact.id} type="primary" loading={busy} onClick={() => void act(() => saveResult(intent.id, artifact.id))}>载入产物</Button>)}
         </div>}
