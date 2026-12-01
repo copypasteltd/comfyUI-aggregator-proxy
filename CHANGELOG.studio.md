@@ -2,6 +2,10 @@
 
 ## 161.1 · 原仓库布局样式对齐 / Upstream layouts and styles
 
+已发布到原 HTTP 39445 端口，135 个文件及深链/MIME核对通过；本机 Chromium15组流程/120组布局、Firefox14组流程/60组布局、公网 Chromium14组流程/120组布局通过。源码2263ae2；完整回执见文档47。
+
+Published on the existing HTTP port with 135 files and deep links/MIME verified. Local Chromium passes 15 flows/120 layouts, Firefox 14/60, and public Chromium 14/120. Frozen source2263ae2; exact receipts in document47.
+
 [修复] 工作台直接复用 dsh-media-desk 五视图、完整 CSS 及官方宿主明暗令牌，恢复散落／信息流、悬浮工具栏、左侧对话和右侧 Bento；保留三语、本机草稿、明确审核、原件备份及原媒体任务保护。来源和本轮实际验收／发布状态见[文档47](docs/studio/47-原仓库布局样式对齐.md)。
 
 Directly reuse the pinned dsh-media-desk views, full CSS and official host theme tokens. Restore the scatter/feed wall, floating controls and left-chat/right-bento studio while retaining three languages, local drafts, explicit review, originals, backups and immutable media tasks. Source and actual acceptance/publication status: [document47](docs/studio/47-原仓库布局样式对齐.md).
