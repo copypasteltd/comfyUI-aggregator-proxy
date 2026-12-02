@@ -133,6 +133,7 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await goto('library');
     await page.getByText('视频、音频与 3D 交互示意', { exact: true }).click();
     const demo = page.locator('.studio-demo-gallery:not(.studio-workflow-gallery)');
+    await demo.locator('video').waitFor();
     assert.equal(await demo.locator('video,audio').count(), 2);
     for (const kind of ['video','audio']) {
         await demo.locator(kind).evaluate(async node => { node.muted = true; await node.play(); });
