@@ -1,0 +1,663 @@
+{
+  "passed": true,
+  "release": "166.1",
+  "source_revision": "cb13f58227e371f6d4f6b12dbf4f133a28923730",
+  "source_sha256": "35e0a9b58cfd249f9ca09b91cf451c51a7cdd9cc0ee47f1ee00e06356022892d",
+  "deployed_html_verified": true,
+  "scope": "Current public 166.1 UI with owned synthetic documents, models and tasks. Existing test browser profile only. No new real provider generation, user browser or customer data is used. The workflow gallery reuses authorized historical robot outputs and labels its simplified mesh.",
+  "screenshots": [
+    {
+      "name": "01-inspiration-desktop",
+      "route": "desk?view=home",
+      "description": "灵感首页",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/01-inspiration-desktop.png",
+      "bytes": 312049,
+      "sha256": "60cf751134af5e6439bcc2b7c05d0f3efdd68f055645251de57e007edff78cb4"
+    },
+    {
+      "name": "02-content-desktop",
+      "route": "desk?view=content",
+      "description": "内容看板",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/02-content-desktop.png",
+      "bytes": 251105,
+      "sha256": "1301dfd2389f8172486cc222cf1b8eb96081f8bea92a5ca4d9f4f13b8e421f5a"
+    },
+    {
+      "name": "03-schedule-desktop",
+      "route": "desk?view=schedule",
+      "description": "排期月历",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/03-schedule-desktop.png",
+      "bytes": 108144,
+      "sha256": "9e40e3b40d7233ee5668c89dcb72d97a11b86f8448ff78a7799458212fc86eab"
+    },
+    {
+      "name": "04-insights-desktop",
+      "route": "desk?view=insights",
+      "description": "复盘统计",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/04-insights-desktop.png",
+      "bytes": 215706,
+      "sha256": "fe141dcacda761bb579d60303077806d47ba65def8810c125e94370a4f4d362c"
+    },
+    {
+      "name": "05-styles-desktop",
+      "route": "desk?view=styles",
+      "description": "风格与规则",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/05-styles-desktop.png",
+      "bytes": 248921,
+      "sha256": "a812301d1c5a7715fc03823ac285aae80c573ccbfaa323cc55ab87a1068eb3e9"
+    },
+    {
+      "name": "06-canvases-desktop",
+      "route": "canvas",
+      "description": "画布项目",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/06-canvases-desktop.png",
+      "bytes": 82868,
+      "sha256": "7985eadb8127f6015ceed840c7a908645d23903ad1b617ca1a4dc86e603f3007"
+    },
+    {
+      "name": "08-models-desktop",
+      "route": "models",
+      "description": "模型目录",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/08-models-desktop.png",
+      "bytes": 139597,
+      "sha256": "b14123fdb653b0f536a2bc0be6745fcedccdda652e29b64ac74591d4377c9b5c"
+    },
+    {
+      "name": "09-tasks-desktop",
+      "route": "tasks",
+      "description": "任务记录",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/09-tasks-desktop.png",
+      "bytes": 91255,
+      "sha256": "2da96299af21f2eb585483e1d3675f83c0dc6ab8ddbf548852e0a32ad4ede6d2"
+    },
+    {
+      "name": "10-assets-desktop",
+      "route": "assets",
+      "description": "素材原件",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/10-assets-desktop.png",
+      "bytes": 44720,
+      "sha256": "be18dcb4b759c523cc445dcf9ce1f06adb4dac41b8433c422e88745af60e9885"
+    },
+    {
+      "name": "11-examples-desktop",
+      "route": "library",
+      "description": "创作案例",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/11-examples-desktop.png",
+      "bytes": 84997,
+      "sha256": "3a7405b3dbbf93920971c1b9ebd997a7248762ea2cbeaaa21f4e6a195655bf55"
+    },
+    {
+      "name": "12-media-settings-desktop",
+      "route": "config",
+      "description": "媒体服务设置",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/12-media-settings-desktop.png",
+      "bytes": 118053,
+      "sha256": "f3ea1a05eeeeab40dcbd63d1efcd775883aeca3b67be015798f2af9672c56655"
+    },
+    {
+      "name": "13-writing-settings-desktop",
+      "route": "config?tab=writing",
+      "description": "文字AI设置",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/13-writing-settings-desktop.png",
+      "bytes": 51435,
+      "sha256": "c23f224a24492a3bc582e4c178a943555fbceb8d9dba2a8206e7b4e192180ba2"
+    },
+    {
+      "name": "14-appearance-desktop",
+      "route": "config?tab=appearance",
+      "description": "外观与语言",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/14-appearance-desktop.png",
+      "bytes": 31863,
+      "sha256": "442f59e530d1433efa7a2d816b3c331fbb8f6373da4998cfc2b1e77393dbe807"
+    },
+    {
+      "name": "15-data-backups-desktop",
+      "route": "config?tab=data",
+      "description": "数据与备份",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/15-data-backups-desktop.png",
+      "bytes": 47586,
+      "sha256": "49617cc70519769fd1ac05733f6b12f4c97983c84975fd83536e2d8325fca7e4"
+    },
+    {
+      "name": "16-storage-desktop",
+      "route": "storage",
+      "description": "本机存储",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/16-storage-desktop.png",
+      "bytes": 87328,
+      "sha256": "2201cd8dedee96db023b29302bf89d88eb2021c25578d1e29e50c6ad750ce64a"
+    },
+    {
+      "name": "17-task-access-desktop",
+      "route": "task-access",
+      "description": "已知任务接管",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/17-task-access-desktop.png",
+      "bytes": 59859,
+      "sha256": "4c0e8e8c21e75d9f6d683b56dc3228e1ff73bdf3d2ddd2ab87e189eac5855118"
+    },
+    {
+      "name": "21-generation-form",
+      "route": "canvas/ySbXr9aFdBCSZU_9bIkox",
+      "description": "媒体生成表单（未提交）",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/21-generation-form.png",
+      "bytes": 101807,
+      "sha256": "a4fad01b9953dbc5d525914b35394111d56055c2e0cf5f9c0978cd7255a4c06d"
+    },
+    {
+      "name": "07-canvas-editor-desktop",
+      "route": "canvas/ySbXr9aFdBCSZU_9bIkox",
+      "description": "画布编辑器与工具栏：产品摄影案例",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/07-canvas-editor-desktop.png",
+      "bytes": 250215,
+      "sha256": "850c471ad4f897ee4f15320e4bfdd9e79c0912f3f7c2f03801baa77f4c247620"
+    },
+    {
+      "name": "22-model-usage",
+      "route": "models",
+      "description": "模型规格、输入要求与使用说明",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/22-model-usage.png",
+      "bytes": 167798,
+      "sha256": "b6e283cf5ce75b857cd2c9ce39b417824a1535d05e2e5d0f164d1e80ebdeac53"
+    },
+    {
+      "name": "23-model-comparison",
+      "route": "models",
+      "description": "模型能力对照",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/23-model-comparison.png",
+      "bytes": 186010,
+      "sha256": "91c14070d20a386bc588ac0a3f055c54889ff3743fadd1f77d245270a9897fe2"
+    },
+    {
+      "name": "29-real-workflows",
+      "route": "library",
+      "description": "真实验收机器人案例（历史原件与明确标注的3D预览）",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/29-real-workflows.png",
+      "bytes": 262787,
+      "sha256": "d9d4b9317add7326919e69704885fbc2439259233eacadeef1e1e01c027816c2"
+    },
+    {
+      "name": "28-media-showcase",
+      "route": "library",
+      "description": "本地合成的多媒体交互示意",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/28-media-showcase.png",
+      "bytes": 191632,
+      "sha256": "acf147e27c790221215729ff3903a02de864a9d6e1c7e51318346bba5f259434"
+    },
+    {
+      "name": "20-content-studio",
+      "route": "desk?idea=example",
+      "description": "左侧对话与右侧成稿编辑",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/20-content-studio.png",
+      "bytes": 206293,
+      "sha256": "9210f4d795629382e9855e839554075b3be434d47d37c8ec641185547aedccdc"
+    },
+    {
+      "name": "30-content-table",
+      "route": "desk?view=content",
+      "description": "内容表格、缩略图与分页",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/30-content-table.png",
+      "bytes": 215790,
+      "sha256": "4b0a9858f661f2b278df6b2c5a4b68a0375c846bc5c3dec7d6cadb2be5ac5d48"
+    },
+    {
+      "name": "24-quick-settings",
+      "route": "desk",
+      "description": "快捷设置弹窗",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/24-quick-settings.png",
+      "bytes": 264940,
+      "sha256": "9fba1af7563f7eea8b4d5647b3ff7478a5a4404c47cf7d2736b721cd107a38bf"
+    },
+    {
+      "name": "18-maintenance-desktop",
+      "route": "maintenance.html",
+      "description": "独立安全清理页面",
+      "width": 1440,
+      "height": 1000,
+      "file": "docs/media/readme-1661/18-maintenance-desktop.png",
+      "bytes": 71830,
+      "sha256": "faa2a4b83e0fbde474263d5ab5a29f8a271206a5e520db7b07b2bebb8734e0ff"
+    },
+    {
+      "name": "01-inspiration-mobile-dark",
+      "route": "desk?view=home",
+      "description": "灵感首页 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/01-inspiration-mobile-dark.png",
+      "bytes": 113544,
+      "sha256": "295252563f55ec6d23f7d31dacc97aa69d5f022acc3a023b0a89078f17a5b438"
+    },
+    {
+      "name": "02-content-mobile-dark",
+      "route": "desk?view=content",
+      "description": "内容看板 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/02-content-mobile-dark.png",
+      "bytes": 76092,
+      "sha256": "56c37ddcfeaeb47c2954f71edbc27fc3ffecf6d5614bb639bbd4f117360cce4a"
+    },
+    {
+      "name": "03-schedule-mobile-dark",
+      "route": "desk?view=schedule",
+      "description": "排期月历 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/03-schedule-mobile-dark.png",
+      "bytes": 30049,
+      "sha256": "6262c2c032b26abb01c0e7e416a20d1fdb1d172ef9bc92a5aa70e43a52bdd639"
+    },
+    {
+      "name": "04-insights-mobile-dark",
+      "route": "desk?view=insights",
+      "description": "复盘统计 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/04-insights-mobile-dark.png",
+      "bytes": 91461,
+      "sha256": "9f127a3d3eb053ce879133373075ea6a91dcdfef3fd6fb64415e2d4c2eda8a3f"
+    },
+    {
+      "name": "05-styles-mobile-dark",
+      "route": "desk?view=styles",
+      "description": "风格与规则 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/05-styles-mobile-dark.png",
+      "bytes": 101747,
+      "sha256": "09d8388f7f642e2723024262b8fa1ddd9d90cb82a5e16de9453db79571b7d5b8"
+    },
+    {
+      "name": "06-canvases-mobile-dark",
+      "route": "canvas",
+      "description": "画布项目 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/06-canvases-mobile-dark.png",
+      "bytes": 37270,
+      "sha256": "bcf282084c774d7769e2dd1b90b03a753fc8b957dfffbafeed974fd2033d5812"
+    },
+    {
+      "name": "07-canvas-editor-mobile-dark",
+      "route": "canvas/ySbXr9aFdBCSZU_9bIkox",
+      "description": "画布编辑器 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/07-canvas-editor-mobile-dark.png",
+      "bytes": 35093,
+      "sha256": "3cdabde802d44c9936eff0fc72940bebe0b66b609b060496b552c0df653c849e"
+    },
+    {
+      "name": "08-models-mobile-dark",
+      "route": "models",
+      "description": "模型目录 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/08-models-mobile-dark.png",
+      "bytes": 57334,
+      "sha256": "49292d7bc6973bd7c75686dbd3e4bfad8e26a7e796c5929a05ef648520092559"
+    },
+    {
+      "name": "09-tasks-mobile-dark",
+      "route": "tasks",
+      "description": "任务记录 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/09-tasks-mobile-dark.png",
+      "bytes": 55480,
+      "sha256": "edaf93bc2ec400a13b672e1e146b4cdf65a1d57020123ff2c6156699386acdcc"
+    },
+    {
+      "name": "10-assets-mobile-dark",
+      "route": "assets",
+      "description": "素材原件 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/10-assets-mobile-dark.png",
+      "bytes": 38966,
+      "sha256": "45758804f3bedfd12ba603ad038bb4e627e1b62a3d2213295c13169261347b0b"
+    },
+    {
+      "name": "11-examples-mobile-dark",
+      "route": "library",
+      "description": "创作案例 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/11-examples-mobile-dark.png",
+      "bytes": 40545,
+      "sha256": "c717ca516566d03da9f7a64114bc0094e32aaeecb2d41875408807f1f37522cc"
+    },
+    {
+      "name": "12-media-settings-mobile-dark",
+      "route": "config",
+      "description": "媒体服务设置 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/12-media-settings-mobile-dark.png",
+      "bytes": 49679,
+      "sha256": "d682715f8568356d7b3e14569db33dfe7575f654bee3fcf5a5e52aa75038cfc3"
+    },
+    {
+      "name": "13-writing-settings-mobile-dark",
+      "route": "config?tab=writing",
+      "description": "文字AI设置 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/13-writing-settings-mobile-dark.png",
+      "bytes": 40732,
+      "sha256": "855dde4c85ad8ceb262be62ba5af4dfd6f621411444d7d443f9a99b6869a8c49"
+    },
+    {
+      "name": "14-appearance-mobile-dark",
+      "route": "config?tab=appearance",
+      "description": "外观与语言 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/14-appearance-mobile-dark.png",
+      "bytes": 23138,
+      "sha256": "f82d51b970b58b88b5e8355f8c57fda64fb884b8d0bed852a7c97245b1d5b1dd"
+    },
+    {
+      "name": "15-data-backups-mobile-dark",
+      "route": "config?tab=data",
+      "description": "数据与备份 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/15-data-backups-mobile-dark.png",
+      "bytes": 37168,
+      "sha256": "9d35552e01dbc83458ccab04043ca833019b673ae52098e0d1b3ec22ffebfd52"
+    },
+    {
+      "name": "16-storage-mobile-dark",
+      "route": "storage",
+      "description": "本机存储 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/16-storage-mobile-dark.png",
+      "bytes": 55457,
+      "sha256": "0412fc7f63d9379b0c0ddfb5e975a4930660abef2e647e84836f6ebb1fe37dbd"
+    },
+    {
+      "name": "17-task-access-mobile-dark",
+      "route": "task-access",
+      "description": "已知任务接管 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/17-task-access-mobile-dark.png",
+      "bytes": 51944,
+      "sha256": "d1195495126366abbaea61267e7b7049e3077f80eec2199abd83688eaa3439ed"
+    },
+    {
+      "name": "31-mobile-filter-summary",
+      "route": "models",
+      "description": "手机当前筛选与逐项移除",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/31-mobile-filter-summary.png",
+      "bytes": 44385,
+      "sha256": "6358d8a008f9ed880b29865f7e22a52ffa4927b67c636e61fb7fa3b12593e7ee"
+    },
+    {
+      "name": "25-english-mobile",
+      "route": "desk",
+      "description": "en-US · 手机宽度",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/25-english-mobile.png",
+      "bytes": 108754,
+      "sha256": "053b1832cca433f4592a729fa56474f8fbf53b291ed9bd371dba58cc2f27b43c"
+    },
+    {
+      "name": "26-russian-mobile",
+      "route": "desk",
+      "description": "ru-RU · 手机宽度",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/26-russian-mobile.png",
+      "bytes": 109244,
+      "sha256": "7d8b9bd48db4dd2250b75b016dc37cb9f835b65825ae366aad55b333513dd788"
+    },
+    {
+      "name": "18-maintenance-mobile-dark",
+      "route": "maintenance.html",
+      "description": "安全清理 · 手机宽度深色",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/18-maintenance-mobile-dark.png",
+      "bytes": 46320,
+      "sha256": "abb71aa9127d38b8234bf38ec152615c113d0cf3abb409518faa6aebdde70d4d"
+    },
+    {
+      "name": "27-ai-review",
+      "route": "desk?idea=synthetic-review",
+      "description": "文字AI建议审核（同一166.1冻结构建验收截图）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/27-ai-review.png",
+      "bytes": 235703,
+      "sha256": "244cae7ad16eaf6bbb198b8e014a0285a1c60e0f28689b0b66af052563759d45",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/desktop-ai-review.png"
+    },
+    {
+      "name": "32-connection-conflict-retains-draft",
+      "route": "config",
+      "description": "多标签名称冲突与保留的草稿（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/32-connection-conflict-retains-draft.png",
+      "bytes": 104972,
+      "sha256": "eef4f801d33c95c618b91b727daa78f4ebf6454fca7240dc22b93e47a3120a95",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/connection-conflict-retains-draft.png"
+    },
+    {
+      "name": "33-manual-transfer-history-retained",
+      "route": "config?tab=data",
+      "description": "手动展开的传输记录与键盘焦点（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/33-manual-transfer-history-retained.png",
+      "bytes": 55141,
+      "sha256": "d786ebec6d5828b8087728b4e1dad5bd017d22455878e6ae132ecb96e13c94d3",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/manual-transfer-history-retained.png"
+    },
+    {
+      "name": "34-compact-mobile-filter-summary",
+      "route": "models",
+      "description": "长筛选摘要紧凑显示（同一166.1原生回归）",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/34-compact-mobile-filter-summary.png",
+      "bytes": 46964,
+      "sha256": "ac086bb244cb9b5a5dfd0ff274ef9ceff6bf3016a1ee92b5e9b27fd1f2e4067c",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/compact-mobile-filter-summary.png"
+    },
+    {
+      "name": "35-native-large-task-history",
+      "route": "tasks",
+      "description": "5000条合成原生任务历史（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/35-native-large-task-history.png",
+      "bytes": 77187,
+      "sha256": "8a39ee8566c8de1a8094c7c7628ce6a60a8433772dbcfe4ecb99df794ad6e1db",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/native-large-task-history.png"
+    },
+    {
+      "name": "36-historical-inputs-and-reuse",
+      "route": "library",
+      "description": "历史原始输入与现有画布复用（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/36-historical-inputs-and-reuse.png",
+      "bytes": 189267,
+      "sha256": "8ade6b41e5713a949dc2d3f26015c4623436bb44e03fca2968514750c8ca772d",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/historical-inputs-and-reuse.png"
+    },
+    {
+      "name": "37-readonly-identity-retained",
+      "route": "config",
+      "description": "其他连接更新后本机只读身份保持（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/37-readonly-identity-retained.png",
+      "bytes": 94367,
+      "sha256": "e85b12d2a14c3bbe958134ecdbde210792ea2ebfc07fc5490bcae02e970c4290",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/readonly-identity-retained.png"
+    },
+    {
+      "name": "38-stable-historical-gallery",
+      "route": "library",
+      "description": "图片加载前后位置稳定的案例图库（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/38-stable-historical-gallery.png",
+      "bytes": 158382,
+      "sha256": "cc4d26b003e9324f9ef26e5f45250c9a2bc18425f2c09e77b52ce8ba90d15a22",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/stable-historical-gallery.png"
+    },
+    {
+      "name": "39-preparing-example-with-stop",
+      "route": "library",
+      "description": "案例准备与停止入口（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/39-preparing-example-with-stop.png",
+      "bytes": 172069,
+      "sha256": "4ce2ecd4be0a33bb6caa9261fa381435b05993c4863840a2e89ce29c989d59e7",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/preparing-example-with-stop.png"
+    },
+    {
+      "name": "40-mobile-case-touch-controls",
+      "route": "library",
+      "description": "手机案例操作与透明触控范围（同一166.1原生回归）",
+      "width": 390,
+      "height": 844,
+      "file": "docs/media/readme-1661/40-mobile-case-touch-controls.png",
+      "bytes": 87269,
+      "sha256": "2c7a53731cd60a06d6728cf4c31918e5e4cdf856d40c04e3b634227d4dd4f236",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/mobile-case-touch-controls.png"
+    },
+    {
+      "name": "41-current-case-matching",
+      "route": "library",
+      "description": "实时匹配模型与参数差异（同一166.1原生回归）",
+      "width": 1280,
+      "height": 900,
+      "file": "docs/media/readme-1661/41-current-case-matching.png",
+      "bytes": 160907,
+      "sha256": "f1451f003a9498f1fe99a04bda506d0403405928345967981a3ea081ce27e6c2",
+      "source_browser_report": "docs/research/studio-implementation/delivery-1661-chromium.json",
+      "source_capture": ".local/studio166/chromium3/screenshots/current-case-matching.png"
+    }
+  ],
+  "submissions": [],
+  "blocked_writes": [],
+  "errors": [],
+  "cleanup": {
+    "page_closed": true,
+    "browser_closed": true,
+    "fixture_server_closed": true
+  },
+  "real_gpu_posts": 0,
+  "real_llm_posts": 0,
+  "application_source_modified": false,
+  "browser_engine": "chromium",
+  "native_browser": {
+    "engine": "chromium",
+    "node": "22.14.0",
+    "sdk_version": "1.63.0",
+    "sdk_metadata_sha256": "545d52f8382c391e605562c330e9c1c534a16045898203037a49bb8bd769a946",
+    "native_revision": "1243",
+    "executable": "C:\\Users\\carzy\\AppData\\Local\\ms-playwright\\chromium-1243\\chrome-win64\\chrome.exe",
+    "isolated_profiles": 1,
+    "runtime_alias_verified": true,
+    "test_observation_timeout_ms": 20000,
+    "product_timeouts_changed": false
+  },
+  "browser_version": "153.0.8010.12",
+  "historical_media_playback": [
+    {
+      "kind": "VIDEO",
+      "duration": 1.625,
+      "current_time": 0.01058,
+      "src": "http://43.165.167.179:39445/studio/workflow-examples/text-video.mp4"
+    },
+    {
+      "kind": "AUDIO",
+      "duration": 30,
+      "current_time": 0.012077,
+      "src": "http://43.165.167.179:39445/studio/workflow-examples/audio.flac"
+    }
+  ],
+  "resource_close_errors": [],
+  "tour": {
+    "file": "docs/media/readme-1661/current-workspace-tour.gif",
+    "kind": "screenshot slideshow; not continuous screen recording",
+    "bytes": 8538338,
+    "sha256": "eba97a887322ef24d21582aad30d33ac776b4a6b461e993cc251535b5fcfba5e",
+    "full_decode_passed": true
+  },
+  "physical_mobile_tested": false,
+  "fresh_screenshots": 47,
+  "same_build_review_screenshot": 11,
+  "all_screenshots_current_release": true
+}

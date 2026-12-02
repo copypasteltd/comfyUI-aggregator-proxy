@@ -1,20 +1,20 @@
-# Lime Creator Desk · Infinite Canvas
+# Creator Desk · Infinite Canvas
 
-[中文](README.md) · [Open workspace](http://43.165.167.179:39445/studio/desk) · [Complete manual and screenshot index](docs/studio/55-当前系统使用手册与完整截图.md)
+[中文](README.md) · [Open workspace](http://43.165.167.179:39445/studio/desk) · [Complete manual and screenshot index](docs/studio/57-当前系统使用手册与完整截图.md)
 
 An independent Web adaptation of **infinite-canvas**, using the **dsh-media-desk** inspiration, content, schedule, insights and style interfaces. Canvas, models, tasks, assets, examples and settings share one sidebar and workspace. Chinese, English, Russian and light/dark themes are available.
 
-**The deployed application is 165.1.** Review items 01–08 are implemented and verified. Items 09 (physical phones) and 10 (an actual user-configured writing provider) remain resource-dependent. 367 unit checks, translations, types and build pass, with 1080 layout checks and 119 verified public files. See the [implementation record](docs/studio/54-多标签配置与任务交互整轮优化.md).
+**The deployed application is 166.1.** Items 01–06 are implemented and verified. Physical phones (07) and an actual configured writing provider (08) remain resource-dependent. 375 unit checks, translations, types and build pass, with 1080 layout checks and 119 verified public files. See the [implementation record](docs/studio/56-本机只读身份与案例准备优化.md).
 
 ## Preview
 
 | Inspiration | Canvas editor |
 | --- | --- |
-| ![Inspiration](docs/studio/media/readme-1651/01-inspiration-desktop.png) | ![Canvas](docs/studio/media/readme-1651/07-canvas-editor-desktop.png) |
+| ![Inspiration](docs/studio/media/readme-1661/01-inspiration-desktop.png) | ![Canvas](docs/studio/media/readme-1661/07-canvas-editor-desktop.png) |
 
 | Model catalog | Writing AI settings |
 | --- | --- |
-| ![Models](docs/studio/media/readme-1651/08-models-desktop.png) | ![Writing settings](docs/studio/media/readme-1651/13-writing-settings-desktop.png) |
+| ![Models](docs/studio/media/readme-1661/08-models-desktop.png) | ![Writing settings](docs/studio/media/readme-1661/13-writing-settings-desktop.png) |
 
 ## Architecture and boundaries
 
@@ -81,48 +81,48 @@ An explicit writing call sends selected content, samples and enabled rules, plus
 
 ## Complete current-system screenshots
 
-**53 current-release screenshots:** 47 fresh captures and 6 functional screenshots from the same frozen 165.1 build. See the [complete index](docs/studio/55-当前系统使用手册与完整截图.md).
+**58 current-release screenshots:** 47 fresh captures and 11 functional screenshots from the same 166.1 build. See the [complete index](docs/studio/57-当前系统使用手册与完整截图.md).
 
-These are actual 165.1 interfaces, with deployed page bytes verified. Models, text and tasks use isolated example data. `.example` origins are documentation fixtures, not service addresses to enter. Your Key's live catalog determines model count and permissions. Mobile images use a 390×844 browser viewport; actual iPhone/Android devices are currently unavailable and are not claimed as accepted.
+These are actual 166.1 interfaces, with deployed page bytes verified. Models, text and tasks use isolated example data. `.example` origins are documentation fixtures, not service addresses to enter. Your Key's live catalog determines model count and permissions. Mobile images use a 390×844 browser viewport; actual iPhone/Android devices are currently unavailable and are not claimed as accepted.
 
 <details>
 <summary>All 18 desktop views</summary>
 
 | Inspiration | Content board |
 | --- | --- |
-| ![Inspiration](docs/studio/media/readme-1651/01-inspiration-desktop.png) | ![Content board](docs/studio/media/readme-1651/02-content-desktop.png) |
+| ![Inspiration](docs/studio/media/readme-1661/01-inspiration-desktop.png) | ![Content board](docs/studio/media/readme-1661/02-content-desktop.png) |
 
 | Schedule | Insights |
 | --- | --- |
-| ![Schedule](docs/studio/media/readme-1651/03-schedule-desktop.png) | ![Insights](docs/studio/media/readme-1651/04-insights-desktop.png) |
+| ![Schedule](docs/studio/media/readme-1661/03-schedule-desktop.png) | ![Insights](docs/studio/media/readme-1661/04-insights-desktop.png) |
 
 | Styles and rules | Canvas projects |
 | --- | --- |
-| ![Styles and rules](docs/studio/media/readme-1651/05-styles-desktop.png) | ![Canvas projects](docs/studio/media/readme-1651/06-canvases-desktop.png) |
+| ![Styles and rules](docs/studio/media/readme-1661/05-styles-desktop.png) | ![Canvas projects](docs/studio/media/readme-1661/06-canvases-desktop.png) |
 
 | Canvas editor | Model catalog |
 | --- | --- |
-| ![Canvas editor](docs/studio/media/readme-1651/07-canvas-editor-desktop.png) | ![Model catalog](docs/studio/media/readme-1651/08-models-desktop.png) |
+| ![Canvas editor](docs/studio/media/readme-1661/07-canvas-editor-desktop.png) | ![Model catalog](docs/studio/media/readme-1661/08-models-desktop.png) |
 
 | Task history | Assets and originals |
 | --- | --- |
-| ![Task history](docs/studio/media/readme-1651/09-tasks-desktop.png) | ![Assets and originals](docs/studio/media/readme-1651/10-assets-desktop.png) |
+| ![Task history](docs/studio/media/readme-1661/09-tasks-desktop.png) | ![Assets and originals](docs/studio/media/readme-1661/10-assets-desktop.png) |
 
 | Examples | Media connection |
 | --- | --- |
-| ![Examples](docs/studio/media/readme-1651/11-examples-desktop.png) | ![Media connection](docs/studio/media/readme-1651/12-media-settings-desktop.png) |
+| ![Examples](docs/studio/media/readme-1661/11-examples-desktop.png) | ![Media connection](docs/studio/media/readme-1661/12-media-settings-desktop.png) |
 
 | Writing AI settings | Appearance and language |
 | --- | --- |
-| ![Writing AI settings](docs/studio/media/readme-1651/13-writing-settings-desktop.png) | ![Appearance and language](docs/studio/media/readme-1651/14-appearance-desktop.png) |
+| ![Writing AI settings](docs/studio/media/readme-1661/13-writing-settings-desktop.png) | ![Appearance and language](docs/studio/media/readme-1661/14-appearance-desktop.png) |
 
 | Data and backups | Local storage |
 | --- | --- |
-| ![Data and backups](docs/studio/media/readme-1651/15-data-backups-desktop.png) | ![Local storage](docs/studio/media/readme-1651/16-storage-desktop.png) |
+| ![Data and backups](docs/studio/media/readme-1661/15-data-backups-desktop.png) | ![Local storage](docs/studio/media/readme-1661/16-storage-desktop.png) |
 
 | Known-task access | Safe cleanup |
 | --- | --- |
-| ![Known-task access](docs/studio/media/readme-1651/17-task-access-desktop.png) | ![Safe cleanup](docs/studio/media/readme-1651/18-maintenance-desktop.png) |
+| ![Known-task access](docs/studio/media/readme-1661/17-task-access-desktop.png) | ![Safe cleanup](docs/studio/media/readme-1661/18-maintenance-desktop.png) |
 
 </details>
 
@@ -131,39 +131,39 @@ These are actual 165.1 interfaces, with deployed page bytes verified. Models, te
 
 | Inspiration | Content board |
 | --- | --- |
-| ![Inspiration](docs/studio/media/readme-1651/01-inspiration-mobile-dark.png) | ![Content board](docs/studio/media/readme-1651/02-content-mobile-dark.png) |
+| ![Inspiration](docs/studio/media/readme-1661/01-inspiration-mobile-dark.png) | ![Content board](docs/studio/media/readme-1661/02-content-mobile-dark.png) |
 
 | Schedule | Insights |
 | --- | --- |
-| ![Schedule](docs/studio/media/readme-1651/03-schedule-mobile-dark.png) | ![Insights](docs/studio/media/readme-1651/04-insights-mobile-dark.png) |
+| ![Schedule](docs/studio/media/readme-1661/03-schedule-mobile-dark.png) | ![Insights](docs/studio/media/readme-1661/04-insights-mobile-dark.png) |
 
 | Styles and rules | Canvas projects |
 | --- | --- |
-| ![Styles and rules](docs/studio/media/readme-1651/05-styles-mobile-dark.png) | ![Canvas projects](docs/studio/media/readme-1651/06-canvases-mobile-dark.png) |
+| ![Styles and rules](docs/studio/media/readme-1661/05-styles-mobile-dark.png) | ![Canvas projects](docs/studio/media/readme-1661/06-canvases-mobile-dark.png) |
 
 | Canvas editor | Model catalog |
 | --- | --- |
-| ![Canvas editor](docs/studio/media/readme-1651/07-canvas-editor-mobile-dark.png) | ![Model catalog](docs/studio/media/readme-1651/08-models-mobile-dark.png) |
+| ![Canvas editor](docs/studio/media/readme-1661/07-canvas-editor-mobile-dark.png) | ![Model catalog](docs/studio/media/readme-1661/08-models-mobile-dark.png) |
 
 | Task history | Assets and originals |
 | --- | --- |
-| ![Task history](docs/studio/media/readme-1651/09-tasks-mobile-dark.png) | ![Assets and originals](docs/studio/media/readme-1651/10-assets-mobile-dark.png) |
+| ![Task history](docs/studio/media/readme-1661/09-tasks-mobile-dark.png) | ![Assets and originals](docs/studio/media/readme-1661/10-assets-mobile-dark.png) |
 
 | Examples | Media connection |
 | --- | --- |
-| ![Examples](docs/studio/media/readme-1651/11-examples-mobile-dark.png) | ![Media connection](docs/studio/media/readme-1651/12-media-settings-mobile-dark.png) |
+| ![Examples](docs/studio/media/readme-1661/11-examples-mobile-dark.png) | ![Media connection](docs/studio/media/readme-1661/12-media-settings-mobile-dark.png) |
 
 | Writing AI settings | Appearance and language |
 | --- | --- |
-| ![Writing AI settings](docs/studio/media/readme-1651/13-writing-settings-mobile-dark.png) | ![Appearance and language](docs/studio/media/readme-1651/14-appearance-mobile-dark.png) |
+| ![Writing AI settings](docs/studio/media/readme-1661/13-writing-settings-mobile-dark.png) | ![Appearance and language](docs/studio/media/readme-1661/14-appearance-mobile-dark.png) |
 
 | Data and backups | Local storage |
 | --- | --- |
-| ![Data and backups](docs/studio/media/readme-1651/15-data-backups-mobile-dark.png) | ![Local storage](docs/studio/media/readme-1651/16-storage-mobile-dark.png) |
+| ![Data and backups](docs/studio/media/readme-1661/15-data-backups-mobile-dark.png) | ![Local storage](docs/studio/media/readme-1661/16-storage-mobile-dark.png) |
 
 | Known-task access | Safe cleanup |
 | --- | --- |
-| ![Known-task access](docs/studio/media/readme-1651/17-task-access-mobile-dark.png) | ![Safe cleanup](docs/studio/media/readme-1651/18-maintenance-mobile-dark.png) |
+| ![Known-task access](docs/studio/media/readme-1661/17-task-access-mobile-dark.png) | ![Safe cleanup](docs/studio/media/readme-1661/18-maintenance-mobile-dark.png) |
 
 </details>
 
@@ -172,15 +172,15 @@ These are actual 165.1 interfaces, with deployed page bytes verified. Models, te
 
 | Content studio: chat and draft | Media generation form, before submission |
 | --- | --- |
-| ![Content studio: chat and draft](docs/studio/media/readme-1651/20-content-studio.png) | ![Media generation form, before submission](docs/studio/media/readme-1651/21-generation-form.png) |
+| ![Content studio: chat and draft](docs/studio/media/readme-1661/20-content-studio.png) | ![Media generation form, before submission](docs/studio/media/readme-1661/21-generation-form.png) |
 
 | Model inputs, presets and usage | Model comparison |
 | --- | --- |
-| ![Model inputs, presets and usage](docs/studio/media/readme-1651/22-model-usage.png) | ![Model comparison](docs/studio/media/readme-1651/23-model-comparison.png) |
+| ![Model inputs, presets and usage](docs/studio/media/readme-1661/22-model-usage.png) | ![Model comparison](docs/studio/media/readme-1661/23-model-comparison.png) |
 
 | Quick settings | Writing AI proposal review, same-release synthetic response |
 | --- | --- |
-| ![Quick settings](docs/studio/media/readme-1651/24-quick-settings.png) | ![Writing AI proposal review, same-release synthetic response](docs/studio/media/readme-1651/27-ai-review.png) |
+| ![Quick settings](docs/studio/media/readme-1661/24-quick-settings.png) | ![Writing AI proposal review, same-release synthetic response](docs/studio/media/readme-1661/27-ai-review.png) |
 
 </details>
 
@@ -189,45 +189,60 @@ These are actual 165.1 interfaces, with deployed page bytes verified. Models, te
 
 | English | Русский |
 | --- | --- |
-| ![English](docs/studio/media/readme-1651/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1651/26-russian-mobile.png) |
+| ![English](docs/studio/media/readme-1661/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1661/26-russian-mobile.png) |
 
 </details>
 
 ### GIF and recording
 
-![Video, audio and 3D interaction demos](docs/studio/media/readme-1651/28-media-showcase.png)
+![Video, audio and 3D interaction demos](docs/studio/media/readme-1661/28-media-showcase.png)
 
 
-![Actual workflow samples](docs/studio/media/readme-1651/29-real-workflows.png)
+![Actual workflow samples](docs/studio/media/readme-1661/29-real-workflows.png)
 
-![Content table and thumbnails](docs/studio/media/readme-1651/30-content-table.png)
+![Content table and thumbnails](docs/studio/media/readme-1661/30-content-table.png)
 
-![Mobile filter summary](docs/studio/media/readme-1651/31-mobile-filter-summary.png)
+![Mobile filter summary](docs/studio/media/readme-1661/31-mobile-filter-summary.png)
 
 <details>
-<summary>165.1 · 连接、传输、筛选与案例 / Connections, transfers, filters and examples</summary>
+<summary>166.1 · 连接、传输、筛选与案例 / Connections, transfers, filters and examples</summary>
 
-![连接冲突与草稿 / Connection conflict and draft](docs/studio/media/readme-1651/32-connection-conflict-retains-draft.png)
+![连接冲突与草稿 / Connection conflict and draft](docs/studio/media/readme-1661/32-connection-conflict-retains-draft.png)
 
-![手动传输记录 / Manual transfer history](docs/studio/media/readme-1651/33-manual-transfer-history-retained.png)
+![手动传输记录 / Manual transfer history](docs/studio/media/readme-1661/33-manual-transfer-history-retained.png)
 
-![手机长筛选 / Long mobile filter](docs/studio/media/readme-1651/34-compact-mobile-filter-summary.png)
+![手机长筛选 / Long mobile filter](docs/studio/media/readme-1661/34-compact-mobile-filter-summary.png)
 
-![5000条合成任务历史 / 5000 synthetic task records](docs/studio/media/readme-1651/35-native-large-task-history.png)
+![5000条合成任务历史 / 5000 synthetic task records](docs/studio/media/readme-1661/35-native-large-task-history.png)
 
-![历史输入与案例复用 / Historical input and reuse](docs/studio/media/readme-1651/36-historical-inputs-and-reuse.png)
+![历史输入与案例复用 / Historical input and reuse](docs/studio/media/readme-1661/36-historical-inputs-and-reuse.png)
 
 </details>
 
-![Current workspace screenshot tour](docs/studio/media/readme-1651/current-workspace-tour.gif)
+<details>
+<summary>166.1 · 本机只读、案例准备与匹配 / Read-only access, preparation and matching</summary>
 
-[Recorded 165.1 workflow MP4](docs/studio/media/studio-1651/delivery-demo.mp4) · [Recording GIF](docs/studio/media/studio-1651/delivery-demo.gif) · [Screenshot provenance and hashes](docs/studio/research/studio-implementation/readme-gallery-1651.json). The embedded tour is composed of screenshots; the recording uses synthetic API replies and does not establish real LLM/GPU acceptance.
+![本机只读身份 / Local read-only access](docs/studio/media/readme-1661/37-readonly-identity-retained.png)
+
+![稳定的图片布局 / Stable image layout](docs/studio/media/readme-1661/38-stable-historical-gallery.png)
+
+![案例准备与停止 / Sample preparation and stop](docs/studio/media/readme-1661/39-preparing-example-with-stop.png)
+
+![手机案例触控 / Mobile sample controls](docs/studio/media/readme-1661/40-mobile-case-touch-controls.png)
+
+![当前模型匹配与差异 / Current model matching and differences](docs/studio/media/readme-1661/41-current-case-matching.png)
+
+</details>
+
+![Current workspace screenshot tour](docs/studio/media/readme-1661/current-workspace-tour.gif)
+
+[Recorded 166.1 workflow MP4](docs/studio/media/studio-1661/delivery-demo.mp4) · [Recording GIF](docs/studio/media/studio-1661/delivery-demo.gif) · [Screenshot provenance and hashes](docs/studio/research/studio-implementation/readme-gallery-1661.json). The embedded tour is composed of screenshots; the recording uses synthetic API replies and does not establish real LLM/GPU acceptance.
 
 ## Fixes and acceptance limits
 
-Connection saves merge atomically against the latest record. Conflicting names require review while retaining this tab’s inputs and Key; list synchronization never switches its active service. Connection options show active use and unsaved drafts, with individual review/discard controls. Final task notifications are no longer stranded; immutable-body summaries are cached and changed records are ordered incrementally. Manually opened transfer history and interaction focus stay available. Table titles support Enter and Space; long mobile filters expand to the complete original value. Four historical samples expose complete input/parameters and reuse the existing canvas and generation form with the current authorized model and preset. The 3D sample uses its original robot input image. Copying and opening never create a generation job.
+Read-only access is checked against its own connection profile, so renaming another profile no longer clears it. Sample preparation shows progress and a stop control; leaving prevents later file responses from creating a project or redirecting, including route transitions before the old component unmounts. Historical parameters are checked against the current schema. Unsupported, out-of-range or incorrectly typed values are not inherited; differences are listed and original values remain copyable. Output-only audio descriptions no longer cause false request-specification warnings. Historical images reserve their layout space. Mobile and touch actions retain their visual style with transparent targets of at least 44px. Samples show current matching models, specifications, differences and explanations when disconnected or unmatched.
 
-Physical phones (09) and an actual user-configured writing provider (10) remain unavailable. Viewport checks, synthetic APIs and historical GPU samples do not replace them. Task measurements retain the initial database snapshot and make no all-device capacity claim. See [all 10 items and evidence](docs/studio/54-多标签配置与任务交互整轮优化.md).
+Physical phones (07) and an actual configured writing provider (08) remain unavailable. Responsive layouts, synthetic APIs and historical GPU samples do not replace them. Already committed projects and originals remain saved; stopping preparation never blindly deletes across stores. See [document 56](docs/studio/56-本机只读身份与案例准备优化.md).
 
 ## Native development and static deployment
 
@@ -261,7 +276,7 @@ With matching native browsers installed, run `npm run smoke -- --browser=chromiu
 | --- | --- |
 | `web/` | Current Web source and static build |
 | `docs/studio/` | Project documents, screenshots, demos and public receipts |
-| [Manual and complete gallery 55](docs/studio/55-当前系统使用手册与完整截图.md) | Current design, all screenshots, behavior and known issues |
+| [Manual and complete gallery 57](docs/studio/57-当前系统使用手册与完整截图.md) | Current design, all screenshots, behavior and known issues |
 | [Shared-workspace delivery 48](docs/studio/48-全站工作区一体化修复.md) | Exact162.2 implementation, build and public acceptance |
 | [Iteration constraints](docs/studio/20261201迭代文档.md) / [implementation 46](docs/studio/46-20261201迭代实现与交付.md) | Scope, editorial flows and implementation background |
 | [API/deployment 21](docs/studio/21-独立画布部署与使用.md) / [progress 10](docs/studio/10-开发进度与交付记录.md) | Existing endpoints and release history |

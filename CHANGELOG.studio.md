@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 166.1 · 本机只读与案例准备 / Read-only access and sample preparation
+
+本机只读身份按自己的连接记录核对，其他连接的名称更新不会使其退出。案例准备提供加载提示和停止入口；离开页面时停止未完成操作，导航切换期间也不会在文件返回后强制跳回。历史参数通过当前Schema检查，越界、类型错误或不支持的值不会自动继承，未沿用字段明确显示，原始值仍可复制；音频输出说明不再误报为请求规格变化。历史图片预留显示区域，加载前后按钮保持稳定。手机和触摸操作扩展透明点击范围至至少44px，保留视觉尺寸。案例提前展示当前匹配模型、规格与差异，未连接或未匹配时说明原因。 375项单元、1080组布局和119个公网文件通过。07/08待资源。双语说明、文档56/57及58张当前截图更新。
+
+Read-only access is checked against its own connection profile, so renaming another profile no longer clears it. Sample preparation shows progress and a stop control; leaving prevents later file responses from creating a project or redirecting, including route transitions before the old component unmounts. Historical parameters are checked against the current schema. Unsupported, out-of-range or incorrectly typed values are not inherited; differences are listed and original values remain copyable. Output-only audio descriptions no longer cause false request-specification warnings. Historical images reserve their layout space. Mobile and touch actions retain their visual style with transparent targets of at least 44px. Samples show current matching models, specifications, differences and explanations when disconnected or unmatched. 375 unit checks, 1080 layouts and 119 public files pass. Physical phones and an actual writing provider remain pending. See documents56/57 and 58 current screenshots.
+
 ## 165.1 · 连接并发与任务交互 / Connection concurrency and task interaction
 
 多标签连接配置按最新记录原子合并，同一连接的名称冲突须核对，保留本页输入与Key；列表同步不会自动切换正在使用的服务。连接列表标明正在使用及未保存草稿，可分别查看或放弃。任务刷新收尾不再遗漏通知，冻结正文的摘要复用解析结果、单条变动增量排序。手动展开的已完成传输记录及交互中的焦点保持，自动成功提示沿用原规则。内容表格标题可用Enter和Space打开；手机长筛选紧凑显示并可展开完整值。4个真实历史案例可查看及复制完整输入、参数，复用现有画布与生成表单；实际模型与规格取自当前目录，3D使用历史原始机器人源图片。复制和打开均不创建生成任务。 367项单元、1080组布局及119个公网文件通过。09/10仍待资源。文档54、手册55及53张当前截图已更新。
