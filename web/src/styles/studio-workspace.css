@@ -144,5 +144,11 @@ body[data-c="studio"] .studio-page :is(.text-stone-500,.text-stone-400), body[da
 .studio-filter-summary .ant-tag { display:flex; align-items:center; max-width:100%; white-space:normal; overflow-wrap:anywhere; margin:0; padding-inline:10px 0; }
 .studio-filter-summary button { flex:none; min-width:44px; min-height:44px; border:0; background:transparent; color:inherit; cursor:pointer; }
 .studio-filter-summary button:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; border-radius:6px; }
+.studio-filter-summary .ant-tag > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.studio-filter-summary[data-full=true] .ant-tag > span { overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+.studio-filter-summary-toggle { align-self:start; min-height:44px; }
+.md-root .md-table-open { color:inherit; background:transparent; text-align:inherit; cursor:pointer; padding:4px 0; min-height:44px; }
+.studio-connection-drafts summary { min-height:44px; cursor:pointer; padding-block:10px; }
+.studio-connection-drafts .studio-actions { margin-block:6px; }
 .studio-model-description { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .md-content-table { min-width:0; }

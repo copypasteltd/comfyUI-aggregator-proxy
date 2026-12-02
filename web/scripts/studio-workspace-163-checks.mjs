@@ -37,8 +37,10 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await goto('library');
     await page.evaluate(() => { document.getElementById('studio-content').scrollTop = 350; });
     await observe(() => page.evaluate(() => document.getElementById('studio-content').scrollTop >= 300));
-    await goto('config');
-    assert.equal(await page.locator('#studio-content').evaluate(node => node.scrollTop), 0);
+    // Use an unvisited media-tab URL: the plain config route above may retain
+    // its own native scroll position after filling the longer connection form.
+    await goto('config?tab=media');
+    await observe(() => page.locator('#studio-content').evaluate(node => node.scrollTop === 0));
     await goto('library');
     await observe(() => page.locator('#studio-content').evaluate(node => node.scrollTop >= 300));
     await goto('models');

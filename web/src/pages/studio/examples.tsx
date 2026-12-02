@@ -4,7 +4,8 @@ import { Alert, Button, Tag } from "antd";
 import { AudioLines, Box, Clapperboard, Image, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { nanoid } from "nanoid";
-import { exampleModel, localizedStudioExamples, type StudioExample } from "@/lib/studio-examples";
+import { exampleModel, localizedStudioExamples, workflowExamples, type StudioExample } from "@/lib/studio-examples";
+import { useCopyText } from "@/hooks/use-copy-text";
 import { describePreset, taskLabels } from "@/services/api/aggregator/capabilities";
 import { firstAllowedPreset } from "@/services/api/aggregator/composer";
 import { flushStudioDocuments } from "@/services/studio-persistence";
@@ -34,17 +35,22 @@ function DemoModel({ url = demoUrl("geometry.glb"), label = s("查看 3D 示意"
     return <>{error && <p role="alert">{s(error)}</p>}{data ? <Suspense fallback={<p role="status">{s("正在解析三维原件…")}</p>}><DemoModelViewer data={data} /></Suspense> : <Button loading={load} onClick={() => { setError(""); setLoad(true); }}>{label}</Button>}</>;
 }
 
-function WorkflowGallery() {
+function WorkflowActions({ id, openExample, disabled }: { id: string; openExample: (example: StudioExample) => Promise<void>; disabled: boolean }) {
+    const example = workflowExamples.find(example => example.id === id)!, copyText = useCopyText();
+    const reference = { historical_model: example.historicalModel, input: example.references ? { source_image: { file: example.files![0] } } : { prompt: example.prompt }, parameters: example.parameters };
+    return <><details className="studio-workflow-inputs"><summary>{s("查看完整历史输入与参数")}</summary><pre>{JSON.stringify(reference, null, 2)}</pre></details><div className="studio-actions">{example.prompt && <Button onClick={() => copyText(example.prompt)}>{s("复制描述")}</Button>}<Button onClick={() => copyText(JSON.stringify(reference, null, 2))}>{s("复制历史参数")}</Button><Button disabled={disabled} onClick={() => void openExample(example)}>{s("用此案例创建画布")}</Button></div></>;
+}
+function WorkflowGallery({ openExample, disabled }: { openExample: (example: StudioExample) => Promise<void>; disabled: boolean }) {
     const [open, setOpen] = useState(false);
     const url = (file: string) => `${import.meta.env.BASE_URL}workflow-examples/${file}`;
     return <details className="studio-demo-gallery studio-card studio-workflow-gallery" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary>{s("真实工作流案例 · 图片、视频、音频与 3D")}</summary>
         <p className="studio-note">{s("项目自有机器人验收素材，生成于 2026-10-29；用于理解输入和输出。当前可用模型及规格以实时目录为准，打开预览不会发起生成。")}</p>
         {open && <div className="studio-demo-grid">
-            <figure><img loading="lazy" src={url("image.png")} alt={s("真实生成的白色机器人")} /><figcaption><b>{s("文生图")}</b><code>comfy-3080-image-lustify-krea2</code><p>{s("输入：机器人产品摄影描述；输出：1024×1024 PNG。")}</p></figcaption></figure>
-            <figure><video controls playsInline preload="none" src={url("text-video.mp4")} aria-label={s("真实工作流视频案例")} /><figcaption><b>{s("文生视频")}</b><code>comfy-5070-video-h3</code><p>{s("输入：机器人动作描述；输出：512×288 MP4，1.625 秒。")}</p></figcaption></figure>
-            <figure><audio controls preload="none" src={url("audio.flac")} aria-label={s("真实工作流音乐案例")} /><figcaption><b>{s("Workflow 音乐")}</b><code>comfy-3080-music-yue2</code><p>{s("输入：音乐工作流描述；输出：48 kHz 双声道 FLAC，约 30 秒。")}</p></figcaption></figure>
-            <figure><img loading="lazy" src={url("image.png")} alt={s("图片转 3D 的输入参考")} /><DemoModel url={url("mesh-preview.glb")} label={s("加载 3D 案例预览（6.1 MiB）")} /><figcaption><b>{s("图片转 3D")}</b><code>comfy-3080-3d-trellis2</code><p>{s("输入：上方机器人图片；输出：GLB 网格。这里展示简化预览，并非 73.4 MiB 原始文件；不含纹理。")}</p></figcaption></figure>
+            <figure><img loading="lazy" src={url("image.png")} alt={s("真实生成的白色机器人")} /><figcaption><b>{s("文生图")}</b><code>comfy-3080-image-lustify-krea2</code><p>{s("输入：机器人产品摄影描述；输出：1024×1024 PNG。")}</p></figcaption><WorkflowActions id="verified-image" openExample={openExample} disabled={disabled} /></figure>
+            <figure><video controls playsInline preload="none" src={url("text-video.mp4")} aria-label={s("真实工作流视频案例")} /><figcaption><b>{s("文生视频")}</b><code>comfy-5070-video-h3</code><p>{s("输入：机器人动作描述；输出：512×288 MP4，1.625 秒。")}</p></figcaption><WorkflowActions id="verified-video" openExample={openExample} disabled={disabled} /></figure>
+            <figure><audio controls preload="none" src={url("audio.flac")} aria-label={s("真实工作流音乐案例")} /><figcaption><b>{s("Workflow 音乐")}</b><code>comfy-3080-music-yue2</code><p>{s("输入：音乐工作流描述；输出：48 kHz 双声道 FLAC，约 30 秒。")}</p></figcaption><WorkflowActions id="verified-audio" openExample={openExample} disabled={disabled} /></figure>
+            <figure><img loading="lazy" src={url("image.png")} alt={s("图片转 3D 的输入参考")} /><DemoModel url={url("mesh-preview.glb")} label={s("加载 3D 案例预览（6.1 MiB）")} /><figcaption><b>{s("图片转 3D")}</b><code>comfy-3080-3d-trellis2</code><p>{s("输入：上方机器人图片；输出：GLB 网格。这里展示简化预览，并非 73.4 MiB 原始文件；不含纹理。")}</p></figcaption><WorkflowActions id="verified-3d" openExample={openExample} disabled={disabled} /></figure>
         </div>}
     </details>;
 }
@@ -74,8 +80,8 @@ export default function StudioExamplesPage() {
         opening.current = true; setBusy(example.id); setError("");
         try {
             await flushStudioDocuments();
-            const originals = await Promise.all((example.manualInputs ? [] : sampleFiles.slice(0, example.references)).map(async (name) => {
-                const response = await fetch(sampleUrl(name), { credentials: "omit" });
+            const originals = await Promise.all((example.manualInputs ? [] : example.files || sampleFiles.slice(0, example.references).map(name => `examples/${name}`)).map(async (name) => {
+                const response = await fetch(`${import.meta.env.BASE_URL}${name}`, { credentials: "omit" });
                 if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== "image/png") throw new Error(s("示例图片未能读取，请刷新页面后重试"));
                 const blob = await response.blob(), bitmap = await createImageBitmap(blob);
                 try { return { blob, width: bitmap.width, height: bitmap.height }; }
@@ -98,9 +104,9 @@ export default function StudioExamplesPage() {
         <header className="studio-page-heading"><span className="li-lab">{s("开始创作")}</span><h1>{s("从一个案例开始")}</h1><p>{s("选择创作方向，打开带有描述和参考素材的独立画布。你可以自由修改；确认表单并点击“创建任务”后，才会调用生成服务。")}</p></header>
         {error && <Alert role="alert" type="error" showIcon title={s("案例尚未打开")} description={s(error)} />}
         <p className="studio-note">{s("示例图片用于演示输入，不是本次生成效果。模型、规格和参考角色来自当前连接；未连接时也可打开案例画布。")}</p>
-        <WorkflowGallery /><DemoGallery />
+        <WorkflowGallery openExample={open} disabled={!hydrated || Boolean(busy)} /><DemoGallery />
         <section className="studio-examples-grid" aria-label={s("预设案例")}>
-            {localizedStudioExamples().map((example) => {
+            {localizedStudioExamples().filter(example => !example.historicalModel).map((example) => {
                 const model = catalog && exampleModel(example, catalog);
                 const Icon = example.taskType === "text_to_audio" ? AudioLines : example.taskType === "image_to_3d" ? Box : example.taskType.includes("video") ? Clapperboard : Image;
                 return <article key={example.id} className="studio-card studio-example-card" data-example-id={example.id}>

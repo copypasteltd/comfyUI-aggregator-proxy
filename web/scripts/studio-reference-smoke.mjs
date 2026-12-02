@@ -11,6 +11,7 @@ const webEngine = browserArgument('browser') || 'chromium', extended = process.a
 import { acceptanceApi } from './studio-smoke-api.mjs';
 import { verifyWorkspace } from './studio-workspace-checks.mjs';
 import { closeStudioDrawers } from './studio-browser-interactions.mjs';
+import { verifyWorkspace165 } from './studio-workspace-165-checks.mjs';
 import { verifyWorkspace164 } from './studio-workspace-164-checks.mjs';
 import { verifyWorkspace163 } from './studio-workspace-163-checks.mjs';
 import { buildReferenceFixture } from './studio-reference-fixture.mjs';
@@ -23,7 +24,7 @@ await mkdir(temporary, { recursive: true }); await mkdir(media, { recursive: tru
 const staticHashes = {};
 async function hashTree(folder) { for (const entry of await (await import('node:fs/promises')).readdir(folder, { withFileTypes: true })) { const file = path.join(folder, entry.name); if (entry.isDirectory()) await hashTree(file); else if (entry.isFile()) staticHashes[path.relative(dist, file).replaceAll('\\', '/')] = sha(await readFile(file)); } }
 await hashTree(dist);
-const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "164.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
+const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "165.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
 report.source_style_css_sha256 = sha(await readFile(path.join(web,'src/pages/studio/desk/dsh/styles.css')));assert.equal(report.source_style_css_sha256,'9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d');
 const reference = browserArgument('reference'); if (reference) await buildReferenceFixture({require,reference,web,temporary});
 const declaredBuild = browserArgument('build-report');
@@ -48,30 +49,30 @@ async function goto(route) {
     else await page.goto(target);
     await page.locator('.studio-shell').waitFor(); await page.evaluate(() => new Promise(requestAnimationFrame)); await page.locator('.studio-route-loading').waitFor({ state: 'hidden' });
 }
-async function choose(name, option) {
-    for (const wrapper of await page.locator('.ant-drawer-open .ant-drawer-content-wrapper').all()) await wrapper.evaluate(async node => { await new Promise(requestAnimationFrame); await Promise.all(node.getAnimations().map(animation => animation.finished.catch(() => {}))); });
-    const control = page.getByRole('combobox', { name, exact: true });
+async function choose(name, option, targetPage = page) {
+    for (const wrapper of await targetPage.locator('.ant-drawer-open .ant-drawer-content-wrapper').all()) await wrapper.evaluate(async node => { await new Promise(requestAnimationFrame); await Promise.all(node.getAnimations().map(animation => animation.finished.catch(() => {}))); });
+    const control = targetPage.getByRole('combobox', { name, exact: true });
     const filterPanel = control.locator('xpath=ancestor::section[contains(@class,"studio-filter-panel")]');
     if (!(await control.isVisible()) && await filterPanel.count()) await filterPanel.getByRole('button', { name: /筛选与排序/ }).click();
     await control.click();
     if ((await control.getAttribute('readonly')) === null) await control.fill(option);
-    const target = page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: option }).last();
+    const target = targetPage.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: option }).last();
     await target.waitFor();
     if (webEngine === 'firefox') {
         // Locator auto-scroll can reposition a portal between down/up in this
         // native Firefox fixture. Use a real pointer at the verified visible hit.
         await target.evaluate(async node => { const popup = node.closest('.ant-select-dropdown'); await new Promise(requestAnimationFrame); await Promise.all(popup.getAnimations({ subtree: true }).map(animation => animation.finished.catch(() => {}))); });
-        const box = await target.boundingBox(), viewport = page.viewportSize(); assert(box);
+        const box = await target.boundingBox(), viewport = targetPage.viewportSize(); assert(box);
         const left = Math.max(0, box.x), right = Math.min(viewport.width, box.x + box.width), top = Math.max(0, box.y), bottom = Math.min(viewport.height, box.y + box.height);
         assert(right > left && bottom > top, JSON.stringify({ name, option, box, viewport }));
         const point = { x: (left + right) / 2, y: (top + bottom) / 2 };
         (report.select_pointer_checks ||= []).push({ name, option, rectangle: box, point, viewport });
         assert(await target.evaluate((node, point) => node.contains(document.elementFromPoint(point.x, point.y)), point));
-        await page.mouse.click(point.x, point.y);
+        await targetPage.mouse.click(point.x, point.y);
     } else await target.click();
     report.pointer_mode = webEngine === 'firefox' ? 'verified_visible_native_coordinates' : 'native_locator_pointer';
     report.select_interaction = 'Ordinary native pointer; no keyboard substitution or script-dispatched events.';
-    await page.locator('.ant-select-dropdown:visible').waitFor({ state: 'hidden' });
+    await targetPage.locator('.ant-select-dropdown:visible').waitFor({ state: 'hidden' });
     assert((await control.evaluate(node => node.closest('.ant-select').textContent)).includes(option));
 }
 async function readState(key = 'comfy-studio:desk-v1') { return page.evaluate(key => new Promise((resolve, reject) => { const r = indexedDB.open('infinite-canvas'); r.onupgradeneeded = () => r.transaction.abort(); r.onerror = () => reject(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction('app_state'), read = tx.objectStore('app_state').get(key); read.onsuccess = () => resolve(read.result); tx.oncomplete = () => db.close(); }; }), key); }
@@ -149,7 +150,7 @@ try {
     await publicFixtureRoutes(context);
     await probeRoutes(context);
     page = await newOwnedPage(context); video = page.video(); await goto('desk'); await page.locator('.md-hero-input input').waitFor();
-    if (process.argv.includes('--review164-only')) {
+    if ((process.argv.includes('--review164-only') || process.argv.includes('--review165-only'))) {
         report.targeted_only = true;
         await goto('config');
         await page.getByPlaceholder('https://gen.sub2share.xyz').fill(browserApiOrigin);
@@ -157,7 +158,8 @@ try {
         await page.getByRole('checkbox').check();
         await page.getByRole('button', {name:'连接并读取模型',exact:true}).click();
         await page.getByRole('button', {name:'刷新目录',exact:true}).waitFor();
-        await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
+        if (process.argv.includes('--review165-only')) { await page.locator('.dsh-rail nav a[href$="/desk"]').click(); await page.locator('.md-hero-input input').fill('Native 165 review note'); await page.locator('.md-hero-input button').click(); await page.locator('[data-card]').first().waitFor(); await verifyWorkspace165({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe }); }
+        else await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
     } else {
     assert.equal(await page.locator('.studio-header').count(), 0); assert.equal(await page.locator('.md-nav button').count(), 5);
     assert.equal(writing.requests.length, 0); assert.equal(report.submissions.length, 0);
@@ -251,6 +253,7 @@ try {
     await verifyWorkspace({ page, goto, shot, report, layouts, check, context, newOwnedPage, origin });
     await verifyWorkspace163({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe, readState, localIntents });
     await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
+    await verifyWorkspace165({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe });
     const stateContext = await browser.newContext({ viewport: { width: 900, height: 700 } }); contexts.push(stateContext); await publicFixtureRoutes(stateContext); await probeRoutes(stateContext); const first = await newOwnedPage(stateContext), second = await newOwnedPage(stateContext);
     for (const tab of [first, second]) { await tab.goto(origin + '/blank'); await tab.evaluate(async () => { window.probe = await import('/probe.mjs'); await window.probe.useDeskStore.getState().hydrate(); await window.probe.useStudioLibraryStore.getState().hydrate(); }); }
     const stale = await first.evaluate(async () => { const store = window.probe.useStudioStore, catalog = revision => ({ models: [], policy: { scopes: [], limits: {}, revision }, releaseGuard: true }), responses = [], client = { fingerprint: 'synthetic', origin: 'https://fixture.invalid', catalog: () => new Promise(resolve => responses.push(resolve)) }; store.setState({ client, catalog: catalog(0) }); const a = store.getState().refreshCatalog(), b = store.getState().refreshCatalog(); responses[1](catalog(2)); await b; responses[0](catalog(1)); await a; return store.getState().catalog.policy.revision; }); assert.equal(stale, 2);

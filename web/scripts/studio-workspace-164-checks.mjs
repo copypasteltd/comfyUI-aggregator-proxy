@@ -99,14 +99,14 @@ export async function verifyWorkspace164({ page, goto, shot, report, check, cont
     check('164/06–07: active mobile filters have readable removable summaries; full published model descriptions remain in details');
 
     await goto('library');
-    await page.locator('.studio-workflow-gallery summary').click();
+    await page.locator('.studio-workflow-gallery > summary').click();
     await page.getByRole('img', { name: '真实生成的白色机器人', exact: true }).waitFor();
     assert.equal(await page.locator('.studio-workflow-gallery video').getAttribute('preload'), 'none');
     assert.equal(await page.locator('.studio-workflow-gallery audio').getAttribute('preload'), 'none');
     await page.getByRole('button', { name: '加载 3D 案例预览（6.1 MiB）', exact: true }).click();
     await page.locator('.studio-workflow-gallery canvas').waitFor();
     await shot('real-workflow-examples');
-    await page.locator('.studio-workflow-gallery summary').click();
+    await page.locator('.studio-workflow-gallery > summary').click();
     await observe(async () => (await page.locator('.studio-workflow-gallery video,audio,canvas').count()) === 0);
     assert.equal(report.submissions.length, submissions);
     report.review_164.additional_generation_submissions = 0;

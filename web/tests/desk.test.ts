@@ -8,7 +8,7 @@ import { callDeskWriter, writerEndpoint, writingRequest } from "../src/services/
 import { changeAppLocale } from "../src/i18n";
 import { s } from "../src/i18n/studio";
 import { studioMessages, studioResources } from "../src/i18n/studio-messages";
-import { localizedStudioExamples } from "../src/lib/studio-examples";
+import { localizedStudioExamples, studioExamples } from "../src/lib/studio-examples";
 import { deskPresetStyles } from "../src/lib/desk-presets";
 
 const plan = { title: "Title", format: "script" as const, body: "Full draft", coverText: "Cover", coverPrompt: "A green robot", images: [{ id: "image-1", caption: "Detail", prompt: "Robot detail" }], shots: [{ id: "shot-1", visual: "Wide", voice: "Hello", seconds: 5, prompt: "Wide robot shot" }] };
@@ -87,6 +87,6 @@ test("all managed message translations preserve interpolation fields; built-in e
     const fields = (value: string) => [...value.matchAll(/{{([^}]+)}}/g)].map(match => match[1]).sort();
     for (const [key, [en, ru]] of Object.entries(studioMessages)) { assert(en && ru, key); assert.deepEqual(fields(en), fields(key), key); assert.deepEqual(fields(ru), fields(key), key); }
     assert.equal(Object.keys(studioResources["zh-CN"]).length, Object.keys(studioResources["ru-RU"]).length);
-    try { for (const language of ["en-US", "ru-RU", "zh-CN"] as const) { await changeAppLocale(language); const examples = localizedStudioExamples(); assert.equal(examples.length, 13); assert.equal(deskPresetStyles(language).length, 15); if (language !== "zh-CN") for (const example of examples) assert(!/[\u3400-\u9fff]/.test(example.title + example.description + example.steps + example.prompt), example.id); } }
+    try { for (const language of ["en-US", "ru-RU", "zh-CN"] as const) { await changeAppLocale(language); const examples = localizedStudioExamples(); assert.equal(examples.length, studioExamples.length); assert.equal(examples.filter(example => !example.historicalModel).length, 13); assert.equal(deskPresetStyles(language).length, 15); if (language !== "zh-CN") for (const example of examples) assert(!/[\u3400-\u9fff]/.test(example.title + example.description + example.steps + example.prompt), example.id); } }
     finally { await changeAppLocale("zh-CN"); }
 });

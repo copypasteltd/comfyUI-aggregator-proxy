@@ -6,7 +6,7 @@ import { useStudioStore } from "@/stores/use-studio-store";
 import { NavLink } from "react-router-dom";
 import { normalizeOrigin } from "@/services/api/aggregator/client";
 import { connectionReport, diagnosticStageLabels } from "@/lib/studio-diagnostics";
-import { useStudioSettingsDrafts, updateSettingsDraft, clearSettingsDraft, selectMediaDraft, beginSettingsSave, finishSettingsSave, type MediaSettings } from "@/stores/use-studio-settings-drafts";
+import { useStudioSettingsDrafts, updateSettingsDraft, clearSettingsDraft, selectMediaDraft, beginSettingsSave, finishSettingsSave, reviewMediaDraft, discardMediaDraft, type MediaSettings } from "@/stores/use-studio-settings-drafts";
 import StudioConnectionStatus from "@/components/studio-connection-status";
 
 export default function MediaConnectionPanel() {
@@ -20,6 +20,9 @@ export default function MediaConnectionPanel() {
     const busy = state.loading || pending;
     const defaultOrigin = import.meta.env.VITE_AGGREGATOR_ORIGIN?.trim() || "https://gen.sub2share.xyz";
     const draft = useStudioSettingsDrafts(value => value.media);
+    const drafts = useStudioSettingsDrafts(value => value.mediaByProfile);
+    const connectedProfile = state.client && state.profiles.find(profile => profile.id === state.activeProfileId);
+    const nameConflict = Boolean(draft && active && draft.base.name !== active.name);
     const base: MediaSettings = { origin: active?.origin || defaultOrigin, name: active?.name || "", key: "", remember: false, selected: active?.id };
     const { origin, name, key, remember, selected } = draft?.value || base;
     const change = (patch: Partial<MediaSettings>) => {
@@ -32,13 +35,13 @@ export default function MediaConnectionPanel() {
         const token = beginSettingsSave("media"); if (!token) return;
         try {
             if (remove) { await state.removeProfile(selected); finishSettingsSave(token, base); if (useStudioSettingsDrafts.getState().mediaScope === token.scope) selectMediaDraft("new"); }
-            else { await state.renameProfile(selected, name); finishSettingsSave(token, { ...base, name }, true); }
+            else { await state.renameProfile(selected, name, draft?.base.name || base.name); finishSettingsSave(token, { ...base, name }, true); }
             message.success(remove ? s("已移除连接配置，项目、任务及原件仍保留；原 Key 可重新打开本机副本") : s("连接名称已保存"));
         } catch { finishSettingsSave(token); message.error(s("连接配置尚未保存，请重试")); }
     };
     const submit = async (event: React.FormEvent) => {
         event.preventDefault();
-        if (busy) return;
+        if (busy || nameConflict) return;
         if (scope === undefined) selectMediaDraft(selected || "new");
         const token = beginSettingsSave("media"); if (!token) return;
         try { await state.connect(origin, key, remember, name, selected); finishSettingsSave(token, { origin, name, key, remember, selected });
@@ -52,9 +55,12 @@ export default function MediaConnectionPanel() {
                 <h2><Link2 size={20} /> {s("服务连接")}</h2>
                 {pending && <p role="status">{s("正在保存；此后输入的更改仍会保留。")}</p>}
                 {draft && <Alert type="info" title={s("设置尚未保存；切换页面仍保留在本次会话中。")} action={<Button disabled={busy} onClick={() => clearSettingsDraft("media")}>{s("放弃未保存更改")}</Button>} />}
-                {state.profiles.length > 0 && <label>{s("已保存的连接")}<Select aria-label={s("已保存的连接")} value={selected} allowClear placeholder={s("新建连接")} options={state.profiles.map((profile) => ({ value: profile.id, label: `${profile.name} · ${profile.fingerprint.slice(0, 8)}` }))} onChange={(id) => {
+                {state.profiles.length > 0 && <label>{s("已保存的连接")}<Select aria-label={s("已保存的连接")} value={selected} allowClear placeholder={s("新建连接")} options={state.profiles.map((profile) => ({ value: profile.id, label: `${profile.name} · ${profile.fingerprint.slice(0, 8)}${profile.id === connectedProfile?.id ? ` · ${s("正在使用")}` : ""}${drafts[profile.id] ? ` · ${s("未保存草稿")}` : ""}` }))} onChange={(id) => {
                     selectMediaDraft(id || "new");
                 }} /></label>}
+                <p className="studio-note" aria-label={s("当前正在使用的连接")}>{connectedProfile ? s("正在使用：{{name}} · {{fingerprint}}", { name: connectedProfile.name, fingerprint: connectedProfile.fingerprint.slice(0, 8) }) : s("尚未连接生成服务")}{s("。选择连接只编辑设置，连接成功后才切换实际使用的服务。")}</p>
+                {Object.keys(drafts).length > 0 && <details className="studio-connection-drafts"><summary>{s("尚有 {{count}} 个连接草稿", { count: Object.keys(drafts).length })}</summary>{Object.keys(drafts).map(id => { const label = state.profiles.find(profile => profile.id === id)?.name || s(id === "new" ? "新建连接" : "已移除连接的草稿"); return <div className="studio-actions" key={id}><Button disabled={busy} onClick={() => selectMediaDraft(id)}>{s("查看 {{name}} 草稿", { name: label })}</Button><Button disabled={busy} onClick={() => discardMediaDraft(id)}>{s("放弃 {{name}} 草稿", { name: label })}</Button></div>; })}</details>}
+                {nameConflict && <Alert type="warning" showIcon title={s("连接名称已在其他标签页更新：{{name}}", { name: active?.name })} description={s("核对后可以保留当前输入再保存，或放弃本页草稿。表单中的 Key 不会自动替换。")} action={<Button disabled={busy} onClick={() => reviewMediaDraft(scope || selectedId || "new", base)}>{s("已核对，保留我的输入")}</Button>} />}
                 <label>{s("连接名称")}<Input disabled={busy || !state.hydrated} value={name} onChange={(event) => change({ name: event.target.value })} placeholder={s("例如：我的 ComfyUI 服务")} autoComplete="off" /></label>
                 {selected && <div className="studio-actions"><Button disabled={busy} onClick={() => void editConnection()}>{s("保存名称")}</Button><Popconfirm title={s("移除此连接配置？")} description={s("删除保存的 Key 并退出此连接，保留本机作品与任务。")} onConfirm={() => editConnection(true)}><Button disabled={busy} danger>{s("移除连接")}</Button></Popconfirm></div>}
                 <label>{s("服务地址")}<Input disabled={busy || !state.hydrated} required value={origin} onChange={(event) => change({ origin: event.target.value })} placeholder="https://gen.sub2share.xyz" inputMode="url" autoComplete="url" /></label>
@@ -64,7 +70,7 @@ export default function MediaConnectionPanel() {
                 <Checkbox disabled={busy} checked={remember} onChange={(event) => change({ remember: event.target.checked })}>{s("在此浏览器保存 API Key（仅限可信设备）")}</Checkbox>
                 <p className="studio-note">{s("默认仅在当前页面内存中使用。勾选后，Key 会保存在此浏览器的本地数据库；退出连接会移除当前连接保存的 Key。")}</p>
                 {state.error && <Alert title={s("连接未完成")} description={s(state.error)} type="error" showIcon />}
-                <Button htmlType="submit" type="primary" size="large" loading={busy} icon={<ArrowRight size={17} />}>{s("连接并读取模型")}</Button>
+                <Button htmlType="submit" type="primary" size="large" loading={busy} disabled={nameConflict} icon={<ArrowRight size={17} />}>{s("连接并读取模型")}</Button>
             </form>
             <section className="studio-card studio-connection-summary">
                 <StudioConnectionStatus linked={false} />

@@ -44,6 +44,7 @@ test("task refresh reads changed IDs, ignores unrelated stores, removes unreadab
     await refresh.request({ version: 1, results: ["result"] });
     assert.equal(calls.length, 1);
     const pending = refresh.request({ version: 1, intents: ["old"] });
+    await Promise.resolve(); // The old read must have started before the next event.
     void refresh.request({ version: 1, intents: ["new", "new"] });
     release!([]); await new Promise(resolve => setTimeout(resolve, 0));
     assert.deepEqual(calls, [undefined, ["old"], ["new"]]);

@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import localforage from "localforage";
+import { changeProfiles, readProfiles, renameSavedProfile, subscribeProfiles, type StudioProfile, type StudioConnections } from "@/services/studio-profiles";
+export type { StudioProfile } from "@/services/studio-profiles";
 import { nanoid } from "nanoid";
 import { AggregatorClient, normalizeOrigin } from "@/services/api/aggregator/client";
 import type { Catalog } from "@/services/api/aggregator/types";
@@ -7,7 +8,6 @@ import type { IdentityRef } from "@/services/aggregator-journal";
 import { catalogChanges, type CatalogChanges } from "@/lib/studio-catalog";
 import { connectionDiagnostic, type ConnectionDiagnostic } from "@/lib/studio-diagnostics";
 
-export type StudioProfile = { id: string; name: string; origin: string; fingerprint: string; savedKey?: string };
 type StudioState = {
     hydrated: boolean;
     profiles: StudioProfile[];
@@ -24,16 +24,28 @@ type StudioState = {
     connect: (origin: string, key: string, remember: boolean, name?: string, profileId?: string) => Promise<void>;
     disconnect: () => Promise<void>;
     refreshCatalog: () => Promise<void>;
-    renameProfile: (id: string, name: string) => Promise<void>;
+    renameProfile: (id: string, name: string, expectedName?: string) => Promise<void>;
     removeProfile: (id: string) => Promise<void>;
     dismissCatalogChanges: () => void;
 };
-const storage = localforage.createInstance({ name: "comfy-aggregator-studio", storeName: "profiles", driver: localforage.INDEXEDDB });
 let connectionRevision = 0;
 let catalogRevision = 0;
 let refreshing: AbortController | undefined;
 let hydration: Promise<void> | undefined;
-const saveProfiles = (profiles: StudioProfile[], activeProfileId: string) => storage.setItem("connections", { version: 1, profiles, activeProfileId });
+let watching = false, profileRead = 0;
+function applyProfiles(snapshot: StudioConnections) {
+    const state = useStudioStore.getState(), active = snapshot.profiles.find(profile => profile.id === state.activeProfileId);
+    const identity = state.client || (state.loading ? null : state.localIdentity);
+    if (identity && (!active || active.origin !== identity.origin || active.fingerprint !== identity.fingerprint)) {
+        refreshing?.abort(); ++connectionRevision;
+        useStudioStore.setState({ profiles: snapshot.profiles, activeProfileId: snapshot.activeProfileId, client: null, localIdentity: null, catalog: null, loading: false, catalogCheckedAt: undefined, diagnostic: undefined, error: "连接已在其他标签页移除，请重新选择" });
+    } else useStudioStore.setState({ profiles: snapshot.profiles, ...(!identity && !state.loading ? { activeProfileId: active ? state.activeProfileId : snapshot.activeProfileId } : {}) });
+}
+async function syncProfiles() {
+    const current = ++profileRead;
+    try { const snapshot = await readProfiles(); if (current === profileRead) applyProfiles(snapshot); }
+    catch (error) { if (current === profileRead) useStudioStore.setState({ error: error instanceof Error ? error.message : "连接配置读取失败" }); }
+}
 
 export const useStudioStore = create<StudioState>((set, get) => ({
     hydrated: false, profiles: [], activeProfileId: "", client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null,
@@ -41,13 +53,11 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     hydrate: () => {
         hydration ||= (async () => {
             try {
-                const saved = await storage.getItem<{ version: number; profiles: StudioProfile[]; activeProfileId: string }>("connections");
-                if (saved) {
-                    if (saved.version !== 1 || !Array.isArray(saved.profiles) || !saved.profiles.every((profile) => typeof profile.id === "string" && typeof profile.origin === "string" && typeof profile.fingerprint === "string" && (!profile.savedKey || typeof profile.savedKey === "string"))) throw new Error("连接配置版本不受支持，原数据已保留");
-                    set({ profiles: saved.profiles, activeProfileId: saved.activeProfileId });
-                    const active = saved.profiles.find((profile) => profile.id === saved.activeProfileId);
-                    if (active?.savedKey) await get().connect(active.origin, active.savedKey, true, active.name, active.id);
-                }
+                if (!watching) { watching = true; subscribeProfiles(() => void syncProfiles()); }
+                const saved = await readProfiles();
+                set({ profiles: saved.profiles, activeProfileId: saved.activeProfileId });
+                const active = saved.profiles.find(profile => profile.id === saved.activeProfileId);
+                if (active?.savedKey) await get().connect(active.origin, active.savedKey, true, active.name, active.id);
             } catch (error) { set({ error: error instanceof Error ? error.message : "连接配置读取失败" }); }
             finally { set({ hydrated: true }); }
         })();
@@ -56,6 +66,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     connect: async (origin, key, remember, name, profileId) => {
         refreshing?.abort();
         const revision = ++connectionRevision;
+        const selected = get().profiles.find(profile => profile.id === profileId);
         set({ loading: true, error: "", client: null, localIdentity: null, catalog: null, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
         try {
             const client = new AggregatorClient(origin, key);
@@ -65,14 +76,22 @@ export const useStudioStore = create<StudioState>((set, get) => ({
             set({ localIdentity: { profileId: profile.id, origin: client.origin, fingerprint: client.fingerprint } });
             const catalog = await client.catalog();
             if (revision !== connectionRevision) return;
-            const previous = get().profiles.find((profile) => profile.id === profileId);
-            const profiles = [...get().profiles.filter((item) => item.id !== profile.id).map((item) => {
-                if (item.id !== previous?.id) return item;
-                const { savedKey: _oldKey, ...metadata } = item;
-                return metadata;
-            }), profile];
-            await saveProfiles(profiles, profile.id);
-            if (revision === connectionRevision) set({ profiles, activeProfileId: profile.id, client, catalog, catalogCheckedAt: Date.now() });
+            const saved = await changeProfiles(latest => {
+                if (revision !== connectionRevision) throw new Error("连接操作已停止，输入仍保留");
+                const previous = latest.profiles.find(item => item.id === profileId);
+                if (selected && (!previous || previous.fingerprint !== selected.fingerprint || previous.origin !== selected.origin)) throw new Error("此连接已在其他标签页修改，请核对后重试");
+                const same = latest.profiles.find(item => item.origin === client.origin && item.fingerprint === client.fingerprint);
+                const nameEdited = name !== undefined && name.trim() !== selected?.name;
+                if (nameEdited && previous && selected && previous.name !== selected.name) throw new Error("此连接已在其他标签页修改，请核对后重试");
+                const merged = { ...profile, id: same?.id || profile.id, name: nameEdited ? profile.name : same?.name || profile.name };
+                const profiles = latest.profiles.filter(item => item.id !== merged.id).map(item => {
+                    if (item.id !== previous?.id) return item;
+                    const { savedKey: _oldKey, ...metadata } = item; return metadata;
+                });
+                return { ...latest, profiles: [...profiles, merged], activeProfileId: merged.id };
+            });
+            ++profileRead;
+            if (revision === connectionRevision) set({ profiles: saved.profiles, activeProfileId: saved.activeProfileId, localIdentity: { profileId: saved.activeProfileId, origin: client.origin, fingerprint: client.fingerprint }, client, catalog, catalogCheckedAt: Date.now() });
         } catch (error) {
             if (revision === connectionRevision) set({ error: error instanceof Error ? error.message : "连接失败", diagnostic: connectionDiagnostic(error) });
             throw error;
@@ -81,18 +100,24 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     disconnect: async () => {
         refreshing?.abort();
         ++connectionRevision;
-        const profiles = get().profiles.map(({ savedKey: _key, ...profile }) => profile.id === get().activeProfileId ? profile : { ...profile, ...( _key ? { savedKey: _key } : {}) });
-        set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", profiles, catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
-        await saveProfiles(profiles, get().activeProfileId);
+        const id = get().activeProfileId;
+        set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
+        const saved = await changeProfiles(latest => ({ ...latest, profiles: latest.profiles.map(profile => { if (profile.id !== id) return profile; const { savedKey: _key, ...metadata } = profile; return metadata; }) }));
+        ++profileRead; applyProfiles(saved);
     },
-    renameProfile: async (id, name) => {
-        const profiles = get().profiles.map((profile) => profile.id === id ? { ...profile, name: name.trim() || new URL(profile.origin).host } : profile);
-        await saveProfiles(profiles, get().activeProfileId); set({ profiles });
+    renameProfile: async (id, name, expectedName) => {
+        const previous = get().profiles.find(profile => profile.id === id);
+        const saved = await changeProfiles(latest => renameSavedProfile(latest, id, name, expectedName ?? previous?.name ?? ""));
+        ++profileRead; applyProfiles(saved);
     },
     removeProfile: async (id) => {
-        if (get().activeProfileId === id) await get().disconnect();
-        const profiles = get().profiles.filter((profile) => profile.id !== id), activeProfileId = get().activeProfileId === id ? "" : get().activeProfileId;
-        await saveProfiles(profiles, activeProfileId); set({ profiles, activeProfileId });
+        const previous = get().profiles.find(profile => profile.id === id);
+        const saved = await changeProfiles(latest => {
+            const current = latest.profiles.find(profile => profile.id === id);
+            if (!current || !previous || current.name !== previous.name || current.origin !== previous.origin || current.fingerprint !== previous.fingerprint) throw new Error("此连接已在其他标签页修改，请核对后重试");
+            return { ...latest, profiles: latest.profiles.filter(profile => profile.id !== id), activeProfileId: latest.activeProfileId === id ? "" : latest.activeProfileId };
+        });
+        ++profileRead; applyProfiles(saved);
     },
     refreshCatalog: async () => {
         const { client } = get();

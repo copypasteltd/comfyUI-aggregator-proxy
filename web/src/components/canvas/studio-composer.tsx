@@ -18,7 +18,7 @@ import { CanvasNodeType, type CanvasNodeData } from "@/types/canvas";
 import { getImageBlob } from "@/services/image-storage";
 import { getMediaBlob } from "@/services/file-storage";
 import StudioReferencePreview from "./studio-reference-preview";
-import { exampleModel, studioExamples } from "@/lib/studio-examples";
+import { exampleModel, exampleDefaults, studioExamples } from "@/lib/studio-examples";
 import { canReadTask } from "@/services/studio-task-access";
 import { modelPreferenceKey, useStudioLibraryStore } from "@/stores/use-studio-library-store";
 import { presetIndexFor, samePublishedModel } from "@/lib/studio-catalog";
@@ -126,10 +126,11 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
         const example = studioExamples.find((item) => item.id === draft.exampleId);
         const suggested = draft.preferredModel ? suggestComposerModel(models, catalog.policy, draft.preferredModel) : example ? exampleModel(example, catalog) : draft.taskType ? exampleModel({ taskType: draft.taskType, references: imageCount }, catalog) : suggestComposerModel(models, catalog.policy, undefined, draft.media, imageCount);
         const previous = draft.request;
-        const matched = previous && suggested ? suggested.usage.presets.findIndex((preset) => Object.entries(preset).every(([name, value]) => previous.parameters[name] === value)) : suggested ? firstAllowedPreset(suggested, catalog.policy) : -1;
+        const sample = example && suggested ? exampleDefaults(example, suggested, catalog.policy) : undefined;
+        const matched = previous && suggested ? suggested.usage.presets.findIndex((preset) => Object.entries(preset).every(([name, value]) => previous.parameters[name] === value)) : sample?.presetIndex ?? (suggested ? firstAllowedPreset(suggested, catalog.policy) : -1);
         const copiedInput = previous ? Object.fromEntries(Object.entries(previous.input).filter(([name]) => !structuredInputFields.includes(name))) : { prompt: draft.prompt };
         const fixed = suggested?.usage.presets[matched] || {};
-        setModelId(suggested?.id || ""); setSelectedPreset(suggested?.usage.presets[matched]); setConfirmedModel(suggested); setCount(1); setInput(copiedInput); setParameters(previous ? Object.fromEntries(Object.entries(previous.parameters).filter(([name]) => name !== "n" && !(name in fixed))) : {}); setTexts(previous?.input.texts as Record<string, string> || example?.texts || {}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError(previous && matched < 0 ? s("原任务的规格已不在当前目录，请重新选择合法规格") : "");
+        setModelId(suggested?.id || ""); setSelectedPreset(suggested?.usage.presets[matched]); setConfirmedModel(suggested); setCount(1); setInput(copiedInput); setParameters(previous ? Object.fromEntries(Object.entries(previous.parameters).filter(([name]) => name !== "n" && !(name in fixed))) : sample?.parameters || {}); setTexts(previous?.input.texts as Record<string, string> || example?.texts || {}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError(previous && matched < 0 ? s("原任务的规格已不在当前目录，请重新选择合法规格") : sample?.usesCurrentSpecification ? s("历史规格与当前目录不同，已选当前可用规格，请核对后再提交。") : "");
         initializedDraft.current = draft.id;
         setFormReady(formKey + ":" + draft.id);
     // Initialize once per explicit creation, after a restoring catalog becomes available.

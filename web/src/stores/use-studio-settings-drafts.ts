@@ -23,12 +23,26 @@ export function updateSettingsDraft<K extends keyof Settings>(kind: K, value: Se
 export function selectMediaDraft(scope: string) {
     useStudioSettingsDrafts.setState(state => ({ mediaScope: scope, media: state.mediaByProfile[scope] }));
 }
+export function reviewMediaDraft(scope: string, base: MediaSettings) {
+    useStudioSettingsDrafts.setState(state => {
+        const current = state.mediaByProfile[scope]; if (!current || state.pending.media) return {};
+        const draft = { ...current, base, revision: ++revision };
+        return { mediaByProfile: { ...state.mediaByProfile, [scope]: draft }, ...(state.mediaScope === scope ? { media: draft } : {}) };
+    });
+}
 export function clearSettingsDraft(kind: keyof Settings) {
     useStudioSettingsDrafts.setState(state => {
         if (state.pending[kind]) return {};
         if (kind === "writing") return { writing: undefined };
         const mediaByProfile = { ...state.mediaByProfile }; delete mediaByProfile[state.mediaScope || "new"];
         return { media: undefined, mediaByProfile };
+    });
+}
+export function discardMediaDraft(scope: string) {
+    useStudioSettingsDrafts.setState(state => {
+        if (state.pending.media) return {};
+        const mediaByProfile = { ...state.mediaByProfile }; delete mediaByProfile[scope];
+        return { mediaByProfile, ...(state.mediaScope === scope ? { media: undefined } : {}) };
     });
 }
 // Only the submitted revision can be cleared by an asynchronous save. A later

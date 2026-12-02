@@ -130,10 +130,10 @@ function Table({ items }) {
           {pageItems(sorted, page).map((item) => {
             const poster = posterOf(item)
             return (
-              <tr key={item.id} data-card={item.id} onClick={() => openItem(item.id)} tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter') openItem(item.id) }}>
+              <tr key={item.id} data-card={item.id} onClick={() => openItem(item.id)}>
                 <td className="md-table-title">
                   <span className="md-thumb">{poster ? <img src={poster} alt="" loading="lazy" /> : <span>{item.title.slice(0, 1)}</span>}</span>
-                  <span><strong>{item.title}</strong><small>{item.parentId ? `${t('分支')} · ` : ''}{t(KIND_LABEL[item.kind])}{item.source ? ` · ${item.source}` : ''}</small></span>
+                  <span><button type="button" className="md-table-open" onClick={event => { event.stopPropagation(); openItem(item.id) }}><strong>{item.title}</strong></button><small>{item.parentId ? `${t('分支')} · ` : ''}{t(KIND_LABEL[item.kind])}{item.source ? ` · ${item.source}` : ''}</small></span>
                 </td>
                 <td><span className={`md-status status-${item.status}`}>{t(STATUS_LABEL[item.status])}</span></td>
                 <td>{item.platform ? t(item.platform) : '—'}</td>

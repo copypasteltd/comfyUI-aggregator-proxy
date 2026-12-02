@@ -14,6 +14,7 @@ export function useStudioConnectionStatus() {
     const state = useStudioStore(), online = useSyncExternalStore(subscribe, () => navigator.onLine !== false);
     const label = !online ? s("浏览器离线") : state.loading ? s("正在检查连接") : state.diagnostic || state.error ? s("最近检查未通过") : state.client && state.catalogCheckedAt ? s("上次验证成功") : state.client ? s("连接已配置") : state.localIdentity ? s("本机只读") : s("连接服务");
     const healthy = online && Boolean(state.client && state.catalogCheckedAt && !state.error && !state.diagnostic);
-    const detail = [state.client?.origin, state.catalogCheckedAt ? s("上次检查：{{time}}", { time: new Date(state.catalogCheckedAt).toLocaleString(studioLocale()) }) : "", state.diagnostic?.status ? `HTTP ${state.diagnostic.status}` : ""].filter(Boolean).join(" · ");
+    const profile = state.profiles.find(profile => profile.id === state.activeProfileId);
+    const detail = [state.client && profile ? `${profile.name} · ${profile.fingerprint.slice(0, 8)}` : "", state.client?.origin, state.catalogCheckedAt ? s("上次检查：{{time}}", { time: new Date(state.catalogCheckedAt).toLocaleString(studioLocale()) }) : "", state.diagnostic?.status ? `HTTP ${state.diagnostic.status}` : ""].filter(Boolean).join(" · ");
     return { state, label, healthy, detail };
 }

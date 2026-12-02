@@ -1,9 +1,16 @@
 import { s } from "@/i18n/studio";
-import type { AssetKind, Catalog, CatalogModel, TaskType } from "@/services/api/aggregator/types";
+import type { AccessPolicy, AssetKind, Catalog, CatalogModel, JsonObject, TaskType } from "@/services/api/aggregator/types";
 import { firstAllowedPreset } from "@/services/api/aggregator/composer";
 import { composerSlots } from "@/services/api/aggregator/inputs";
+import { presetPolicyReason, schemaProperties } from "@/services/api/aggregator/capabilities";
 
-export type StudioExample = { id: string; title: string; description: string; taskType: TaskType; references: number; prompt: string; steps: string; manualInputs?: boolean; kinds?: AssetKind[]; texts?: Record<string, string> };
+export type StudioExample = { id: string; title: string; description: string; taskType: TaskType; references: number; prompt: string; steps: string; manualInputs?: boolean; kinds?: AssetKind[]; texts?: Record<string, string>; historicalModel?: string; parameters?: JsonObject; files?: string[] };
+export const workflowExamples: StudioExample[] = [
+    { id: "verified-image", title: "真实案例：机器人摄影", description: "历史图片工作流的完整描述与参数。", taskType: "text_to_image", references: 0, prompt: "A single friendly small ivory ceramic toy robot with orange circular ears, full body centered, isolated on a plain pale gray background, studio product photograph, simple geometric shape, clean soft lighting, no text, no logo", parameters: { n: 1, size: "1024x1024", quality: "standard" }, historicalModel: "comfy-3080-image-lustify-krea2", steps: "历史参数用于参考；实际模型与规格按当前授权目录选择。" },
+    { id: "verified-video", title: "真实案例：机器人短镜头", description: "历史视频工作流的完整描述与参数。", taskType: "text_to_video", references: 0, prompt: "A friendly ivory ceramic toy robot with orange ears on a plain studio background, gentle natural motion, fixed camera, soft light, no text, no logo.", parameters: { quality: "standard", size: "512x288", seconds: 1.625, n: 1, seed: 7313101 }, historicalModel: "comfy-5070-video-h3", steps: "历史参数用于参考；实际模型与规格按当前授权目录选择。" },
+    { id: "verified-audio", title: "真实案例：温暖器乐", description: "历史音乐工作流的完整描述与参数。", taskType: "text_to_audio", references: 0, prompt: "Instrumental gentle ambient chamber music, warm acoustic strings and soft piano melody, calm welcoming studio atmosphere, natural dynamics, no vocals.", parameters: { quality: "standard", seconds: 30, n: 1, seed: 7313101 }, historicalModel: "comfy-3080-music-yue2", steps: "历史参数用于参考；实际模型与规格按当前授权目录选择。" },
+    { id: "verified-3d", title: "真实案例：机器人转 3D", description: "使用历史验收中的机器人源图片创建三维草稿。", taskType: "image_to_3d", references: 1, prompt: "", parameters: { quality: "standard", n: 1, seed: 7313101 }, files: ["workflow-examples/image.png"], historicalModel: "comfy-3080-3d-trellis2", steps: "历史参数用于参考；实际模型与规格按当前授权目录选择。" },
+];
 export const studioExamples: StudioExample[] = [
     { id: "product-photo", title: "产品摄影", description: "从一段描述开始，设计干净的产品展示图。", taskType: "text_to_image", references: 0, prompt: "一台青柠绿色的圆润小机器人，白色无缝背景，柔和的摄影棚光线，正面三分之四视角，主体完整，产品摄影，无文字，无水印。", steps: "修改创作描述，选择服务公布的图像规格，再创建任务。" },
     { id: "product-edit", title: "换一个场景", description: "沿用一张物体图，尝试新的环境和光线。", taskType: "image_to_image", references: 1, prompt: "保留参考图中机器人的形状和颜色，将背景换成干净的浅灰色展台与柔和侧光，保持主体完整清晰，无文字。", steps: "示例图片可替换；源图片按模型公布的输入槽位绑定。" },
@@ -18,7 +25,15 @@ export const studioExamples: StudioExample[] = [
     { id: "voice-reference", title: "单人参考音频", description: "上传有权使用的声音样本及准确转写，再填写目标对白。", taskType: "text_to_audio", references: 0, kinds: ["audio"], manualInputs: true, prompt: "", texts: { dialogue: "你好，欢迎来到今天的创作分享。", speaker_1_transcript: "" }, steps: "需要你上传一份参考音频，并逐字填写该音频的转写。空转写不会替你推测，也不会自动提交。" },
     { id: "voice-dialogue", title: "双人参考对话", description: "分别绑定两份参考声音与转写，创作双人对话。", taskType: "text_to_audio", references: 0, kinds: ["audio", "audio"], manualInputs: true, prompt: "", texts: { dialogue: "[S1]今天我们聊聊新的创作计划。\n[S2]好啊，我们从一个简单的想法开始。", s1_text: "", s2_text: "" }, steps: "对白中的说话人标记以模型说明为准。先上传两份参考音频，再按各自槽位填写真实转写。" },
     { id: "object-multiview", title: "四视图转 3D", description: "用同一物体的正、背、左、右视图生成三维模型。", taskType: "image_to_3d", references: 4, manualInputs: true, prompt: "", steps: "请准备同一物体的四个真实视图，按前/后/左/右角色绑定。现有机器人示意图不构成四视图，案例不会自动填入。" },
+    ...workflowExamples,
 ];
+
+export function exampleDefaults(example: StudioExample, model: CatalogModel, policy: AccessPolicy) {
+    const requested = example.parameters || {}, first = firstAllowedPreset(model, policy);
+    const exact = model.usage.presets.findIndex(preset => !presetPolicyReason(model, preset, policy) && Object.entries(preset).every(([name, value]) => requested[name] === value));
+    const presetIndex = example.parameters && exact >= 0 ? exact : first, fixed = model.usage.presets[presetIndex] || {}, allowed = schemaProperties(model.usage, "parameters");
+    return { presetIndex, parameters: Object.fromEntries(Object.entries(requested).filter(([name]) => name !== "n" && name in allowed && !(name in fixed))), usesCurrentSpecification: Boolean(example.parameters && (exact < 0 || Object.keys(requested).some(name => name !== "n" && !(name in allowed)))) };
+}
 
 export function exampleModel(example: Pick<StudioExample, "taskType" | "references" | "kinds" | "texts">, catalog: Catalog): CatalogModel | undefined {
     return catalog.models.find((model) => model.task_type === example.taskType && !model.unavailable_reason
@@ -30,4 +45,4 @@ export function exampleModel(example: Pick<StudioExample, "taskType" | "referenc
         && composerSlots(model.usage).filter((slot) => slot.kind === "image" && slot.path !== "input.mask").length === example.references);
 }
 
-export function localizedStudioExamples(): StudioExample[] { return studioExamples.map((example) => ({ ...example, title: s(example.title), description: s(example.description), steps: s(example.steps), prompt: s(example.prompt), texts: example.texts && Object.fromEntries(Object.entries(example.texts).map(([key, value]) => [key, s(value)])) })); }
+export function localizedStudioExamples(): StudioExample[] { return studioExamples.map((example) => ({ ...example, title: s(example.title), description: s(example.description), steps: s(example.steps), prompt: example.historicalModel ? example.prompt : s(example.prompt), texts: example.texts && Object.fromEntries(Object.entries(example.texts).map(([key, value]) => [key, s(value)])) })); }
