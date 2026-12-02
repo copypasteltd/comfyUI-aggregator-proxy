@@ -35,8 +35,11 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     check('02: writing/media drafts survive tabs and routes in memory and do not change saved credentials');
 
     await goto('library');
+    await page.locator('.studio-examples-grid').waitFor();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await page.evaluate(() => { document.getElementById('studio-content').scrollTop = 350; });
     await observe(() => page.evaluate(() => document.getElementById('studio-content').scrollTop >= 300));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     // Use an unvisited media-tab URL: the plain config route above may retain
     // its own native scroll position after filling the longer connection form.
     await goto('config?tab=media');
@@ -64,6 +67,7 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await goto('config?tab=writing');
     await page.getByRole('tab', { name: '文字 AI 设置', exact: true }).focus();
     await page.keyboard.press('End');
+    await page.locator('#settings-data[aria-selected=true]').waitFor();
     assert.equal(await page.locator('[role=tab][aria-selected=true]').innerText(), '数据与备份');
     assert.equal(await page.locator('[role=tab]:not([tabindex="-1"])').count(), 1);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'settings-data');
