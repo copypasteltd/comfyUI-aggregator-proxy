@@ -38,14 +38,15 @@ function DemoModel({ url = demoUrl("geometry.glb"), label = s("查看 3D 示意"
 function ExampleAvailability({ example }: { example: StudioExample }) {
     const catalog = useStudioStore(state => state.catalog);
     const [checked, setChecked] = useState<{ example: StudioExample; catalog: Catalog; match?: ExampleMatch; error?: string }>();
+    const [attempt, setAttempt] = useState(0);
     useEffect(() => {
-        let active = true;
+        let active = true; setChecked(undefined);
         if (catalog) void resolveExample(example, catalog).then(match => { if (active) setChecked({ example, catalog, match }); }).catch(() => { if (active) setChecked({ example, catalog, error: "案例参数暂时无法核对，请重试" }); });
         return () => { active = false; };
-    }, [example, catalog]);
+    }, [example, catalog, attempt]);
     const current = checked?.example === example && checked.catalog === catalog ? checked : undefined;
     const { model, defaults, reason, issues } = current?.match || {};
-    return <div className="studio-example-availability" role="status" aria-busy={Boolean(catalog && !current)}>{!catalog ? s("连接服务后，自动匹配已授权模型与合法规格。") : !current ? s("正在核对当前案例参数…") : current.error ? s(current.error) : model && defaults ? <><b>{s("当前匹配模型：")}{model.usage.display_name}</b><span>{describePreset(model.usage.presets[defaults.presetIndex])}</span>{example.historicalModel && <span>{s(defaults.usesCurrentSpecification ? "使用当前规格，请核对历史差异" : "历史请求参数与当前规格一致")}</span>}{defaults.changedParameters.length > 0 && <span>{s("未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。", { fields: defaults.changedParameters.join(", ") })}</span>}{!catalog.releaseGuard && <span>{s("当前服务仅支持查看，案例仍可编辑")}</span>}</> : <><b>{s(reason || "案例输入不符合当前模型约束，请查看模型说明")}</b>{issues?.length && <span>{issues.join("；")}</span>}<span>{s("仍可打开并编辑画布，连接匹配模型后再生成。")}</span></>}</div>;
+    return <div className="studio-example-availability" role="status" aria-busy={Boolean(catalog && !current)}>{!catalog ? s("连接服务后，自动匹配已授权模型与合法规格。") : !current ? s("正在核对当前案例参数…") : current.error ? <>{s(current.error)}<Button onClick={() => setAttempt(value => value + 1)}>{s("重试案例校验")}</Button></> : model && defaults ? <><b>{s("当前匹配模型：")}{model.usage.display_name}</b><span>{describePreset(model.usage.presets[defaults.presetIndex])}</span>{example.historicalModel && <span>{s(defaults.usesCurrentSpecification ? "使用当前规格，请核对历史差异" : "历史请求参数与当前规格一致")}</span>}{defaults.changedParameters.length > 0 && <span>{s("未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。", { fields: defaults.changedParameters.join(", ") })}</span>}{!catalog.releaseGuard && <span>{s("当前服务仅支持查看，案例仍可编辑")}</span>}</> : <><b>{s(reason || "案例输入不符合当前模型约束，请查看模型说明")}</b>{issues?.length && <span>{issues.join("；")}</span>}<span>{s("仍可打开并编辑画布，连接匹配模型后再生成。")}</span></>}</div>;
 }
 function WorkflowActions({ id, openExample, disabled, busy }: { id: string; openExample: (example: StudioExample) => Promise<void>; disabled: boolean; busy?: string }) {
     const example = workflowExamples.find(example => example.id === id)!, copyText = useCopyText();

@@ -67,6 +67,11 @@ export async function joinCatalog(models: PublishedModel[], capabilities: Capabi
             if (!usage || !["1.0", "1.1"].includes(usage.schema_version) || !taskTypes.includes(usage.task_type) || usage.task_type !== capability.task_type) throw new Error("缺少受支持的模型用法说明");
             if (!/^[a-f0-9]{64}$/.test(capability.release?.digest || "")) throw new Error("缺少明确的发布版本");
             if (!usage.presets?.length || !usage.parameter_details?.length || !usage.references?.slots || !usage.output?.media_types?.length) throw new Error("模型规格或输入槽位不完整");
+            if (!Array.isArray(usage.presets) || !usage.presets.every(object) || !Array.isArray(usage.parameter_details) || !usage.parameter_details.every(item => object(item) && typeof item.path === "string" && typeof item.description === "string")
+                || !Array.isArray(usage.notes) || !usage.notes.every(note => typeof note === "string") || !Array.isArray(usage.tags) || !usage.tags.every(tag => typeof tag === "string")
+                || !Array.isArray(usage.required_scopes) || !usage.required_scopes.every(scope => typeof scope === "string") || !Array.isArray(usage.references.slots) || !usage.references.slots.every(slot => object(slot) && typeof slot.path === "string" && typeof slot.description === "string")
+                || !Array.isArray(usage.output.media_types) || !usage.output.media_types.every(mime => typeof mime === "string") || !Array.isArray(usage.references.media_types) || !usage.references.media_types.every(mime => typeof mime === "string")
+                || typeof usage.display_name !== "string" || typeof usage.description !== "string" || !object(usage.defaults) || !object(usage.request_schema)) throw new Error("模型规格或输入槽位不完整");
             if (usage.schema_version === "1.1" && (!Array.isArray(usage.input_slots) || !Array.isArray(usage.text_slots))) throw new Error("命名输入说明不完整");
             const named = usage.input_slots || [], texts = usage.text_slots || [];
             if (new Set(named.map((slot) => slot.name)).size !== named.length || named.some((slot) => !/^[a-z][a-z0-9_]{0,31}$/.test(slot.name) || !["image", "video", "audio", "model"].includes(slot.kind) || !slot.label || !Array.isArray(slot.mime_types) || !slot.mime_types.length || !Number.isSafeInteger(slot.max_bytes) || slot.max_bytes <= 0)) throw new Error("命名素材说明不受支持");

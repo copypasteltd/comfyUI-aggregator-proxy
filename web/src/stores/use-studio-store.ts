@@ -20,9 +20,11 @@ type StudioState = {
     catalogChanges: CatalogChanges | null;
     catalogCheckedAt?: number;
     diagnostic?: ConnectionDiagnostic;
+    keyRemovals: { identity: IdentityRef; pending: boolean }[];
     hydrate: () => Promise<void>;
     connect: (origin: string, key: string, remember: boolean, name?: string, profileId?: string) => Promise<void>;
     disconnect: () => Promise<void>;
+    retryKeyRemoval: (identity: IdentityRef) => Promise<void>;
     refreshCatalog: () => Promise<void>;
     renameProfile: (id: string, name: string, expectedName?: string) => Promise<void>;
     removeProfile: (id: string) => Promise<void>;
@@ -50,7 +52,7 @@ async function syncProfiles() {
 }
 
 export const useStudioStore = create<StudioState>((set, get) => ({
-    hydrated: false, profiles: [], activeProfileId: "", client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null,
+    hydrated: false, profiles: [], activeProfileId: "", client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null, keyRemovals: [],
     dismissCatalogChanges: () => set({ catalogChanges: null }),
     hydrate: () => {
         hydration ||= (async () => {
@@ -108,8 +110,22 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         ++connectionRevision;
         const state = get(), identity = state.client ? { profileId: state.activeProfileId, origin: state.client.origin, fingerprint: state.client.fingerprint } : state.localIdentity || undefined;
         set({ client: null, localIdentity: null, catalog: null, loading: false, error: "", catalogChanges: null, diagnostic: undefined, catalogCheckedAt: undefined });
-        const saved = await changeProfiles(latest => forgetProfileKey(latest, identity));
-        ++profileRead; applyProfiles(saved);
+        if (!identity) return;
+        if (!get().keyRemovals.some(item => item.identity.profileId === identity.profileId && item.identity.origin === identity.origin && item.identity.fingerprint === identity.fingerprint)) set(state => ({ keyRemovals: [...state.keyRemovals, { identity, pending: false }] }));
+        await get().retryKeyRemoval(identity);
+    },
+    retryKeyRemoval: async (identity) => {
+        const item = get().keyRemovals.find(item => item.identity.profileId === identity.profileId && item.identity.origin === identity.origin && item.identity.fingerprint === identity.fingerprint);
+        if (!item || item.pending) return;
+        const working = { ...item, pending: true };
+        set(state => ({ keyRemovals: state.keyRemovals.map(value => value === item ? working : value) }));
+        try {
+            const saved = await changeProfiles(latest => forgetProfileKey(latest, identity));
+            ++profileRead; applyProfiles(saved);
+            set(state => ({ keyRemovals: state.keyRemovals.filter(value => value !== working) }));
+        } catch {
+            set(state => ({ keyRemovals: state.keyRemovals.map(value => value === working ? { ...working, pending: false } : value) }));
+        }
     },
     renameProfile: async (id, name, expectedName) => {
         const previous = get().profiles.find(profile => profile.id === id);

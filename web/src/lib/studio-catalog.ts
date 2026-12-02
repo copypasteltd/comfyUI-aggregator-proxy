@@ -27,7 +27,7 @@ export function samePublishedModel(before: CatalogModel | undefined, after: Cata
 
 export type ModelFilters = { type: string; kind: string; tag: string; preset: string; input: string };
 export function matchesModel(model: CatalogModel, filters: ModelFilters): boolean {
-    const usage = model.usage, slots = usage ? composerSlots(usage) : [];
+    const usage = model.unavailable_reason ? undefined : model.usage, slots = usage ? composerSlots(usage) : [];
     return (filters.type === "all" || model.task_type === filters.type)
         && (filters.kind === "all" || (filters.kind === "none" ? slots.every((slot) => !slot.required) : slots.some((slot) => slot.kind === filters.kind)))
         && (filters.tag === "all" || Boolean(usage?.tags.includes(filters.tag)))

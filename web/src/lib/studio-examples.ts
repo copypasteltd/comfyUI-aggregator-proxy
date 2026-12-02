@@ -29,11 +29,11 @@ export const studioExamples: StudioExample[] = [
     ...workflowExamples,
 ];
 
-export async function exampleDefaults(example: StudioExample, model: CatalogModel, policy: AccessPolicy) {
+export async function exampleDefaults(example: StudioExample, model: CatalogModel, policy: AccessPolicy, selectedPreset?: number) {
     const requested = example.parameters || {}, first = firstAllowedPreset(model, policy);
     const allowed = schemaProperties(model.usage, "parameters");
     const exact = model.usage.presets.findIndex(preset => !presetPolicyReason(model, preset, policy) && Object.entries(preset).filter(([name]) => name in allowed).every(([name, value]) => requested[name] === value));
-    const presetIndex = example.parameters && exact >= 0 ? exact : first, fixed = model.usage.presets[presetIndex] || {}, parameters: JsonObject = {}, changedParameters: string[] = [];
+    const presetIndex = selectedPreset ?? (example.parameters && exact >= 0 ? exact : first), fixed = model.usage.presets[presetIndex] || {}, parameters: JsonObject = {}, changedParameters: string[] = [];
     for (const [name, value] of Object.entries(requested)) {
         if (name === "n") continue;
         if (!(name in allowed) || name in fixed && value !== fixed[name]) { changedParameters.push(name); continue; }
@@ -42,7 +42,7 @@ export async function exampleDefaults(example: StudioExample, model: CatalogMode
         const checked = await validateModelSchema(model.usage.request_schema, { ...model.usage.example_request, model: model.id, task_type: model.task_type, parameters: { ...presetParameters(model.usage, fixed), ...candidate } });
         if (checked.valid) parameters[name] = value; else changedParameters.push(name);
     }
-    return { presetIndex, parameters, changedParameters, usesCurrentSpecification: Boolean(example.parameters && (exact < 0 || changedParameters.length)) };
+    return { presetIndex, parameters, changedParameters, usesCurrentSpecification: Boolean(example.parameters && (exact < 0 || presetIndex !== exact || changedParameters.length)) };
 }
 
 export function exampleMatchReason(example: StudioExample, catalog: Catalog) {
@@ -80,10 +80,19 @@ export async function resolveExample(example: StudioExample, catalog: Catalog): 
         }
         const input = example.prompt && "prompt" in schemaProperties(model.usage, "input") ? { prompt: example.prompt } : {};
         const references = Object.fromEntries(composerSlots(model.usage).map((slot, index) => [slot.path, { assetId: `asset_example_preflight_${index}` }]));
-        let request;
-        try { request = buildComposerRequest(model, defaults.presetIndex, { input, parameters: defaults.parameters, references, texts }); }
-        catch (error) { return { model, defaults, issues: [error instanceof Error ? error.message : "案例输入不符合当前模型约束，请查看模型说明"] }; }
-        return { model, defaults, issues: await validateJob(model, request) };
+        let rejected: { model: CatalogModel; defaults: typeof defaults; issues: string[] } | undefined;
+        const indexes = [defaults.presetIndex, ...model.usage.presets.map((_, index) => index).filter(index => index !== defaults.presetIndex)];
+        for (const index of indexes) {
+            if (index < 0 || presetPolicyReason(model, model.usage.presets[index], catalog.policy)) continue;
+            const current = index === defaults.presetIndex ? defaults : await exampleDefaults(example, model, catalog.policy, index);
+            let request;
+            try { request = buildComposerRequest(model, index, { input, parameters: current.parameters, references, texts }); }
+            catch (error) { rejected ||= { model, defaults: current, issues: [error instanceof Error ? error.message : "案例输入不符合当前模型约束，请查看模型说明"] }; continue; }
+            const issues = await validateJob(model, request);
+            if (!issues.length) return { model, defaults: current, issues };
+            rejected ||= { model, defaults: current, issues };
+        }
+        return rejected!;
     };
     const preferred = candidates.find(model => model.id === example.historicalModel);
     const historical = preferred && await prepare(preferred);

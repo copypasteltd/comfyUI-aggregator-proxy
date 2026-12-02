@@ -6,7 +6,7 @@ import { useStudioStore } from "@/stores/use-studio-store";
 import { NavLink } from "react-router-dom";
 import { normalizeOrigin } from "@/services/api/aggregator/client";
 import { connectionReport, diagnosticStageLabels } from "@/lib/studio-diagnostics";
-import { useStudioSettingsDrafts, updateSettingsDraft, clearSettingsDraft, selectMediaDraft, beginSettingsSave, finishSettingsSave, reviewMediaDraft, discardMediaDraft, type MediaSettings } from "@/stores/use-studio-settings-drafts";
+import { useStudioSettingsDrafts, updateSettingsDraft, clearSettingsDraft, selectMediaDraft, beginSettingsSave, finishSettingsSave, mediaSaveStillSelected, reviewMediaDraft, discardMediaDraft, type MediaSettings } from "@/stores/use-studio-settings-drafts";
 import StudioConnectionStatus from "@/components/studio-connection-status";
 
 export default function MediaConnectionPanel() {
@@ -34,7 +34,7 @@ export default function MediaConnectionPanel() {
         if (scope === undefined) selectMediaDraft(selected);
         const token = beginSettingsSave("media"); if (!token) return;
         try {
-            if (remove) { await state.removeProfile(selected); finishSettingsSave(token, base); if (useStudioSettingsDrafts.getState().mediaScope === token.scope) selectMediaDraft("new"); }
+            if (remove) { await state.removeProfile(selected); const follow = mediaSaveStillSelected(token); finishSettingsSave(token, base); if (follow) selectMediaDraft("new"); }
             else { await state.renameProfile(selected, name, draft?.base.name || base.name); finishSettingsSave(token, { ...base, name }, true); }
             message.success(remove ? s("已移除连接配置，项目、任务及原件仍保留；原 Key 可重新打开本机副本") : s("连接名称已保存"));
         } catch { finishSettingsSave(token); message.error(s("连接配置尚未保存，请重试")); }
@@ -44,12 +44,13 @@ export default function MediaConnectionPanel() {
         if (busy || nameConflict) return;
         if (scope === undefined) selectMediaDraft(selected || "new");
         const token = beginSettingsSave("media"); if (!token) return;
-        try { await state.connect(origin, key, remember, name, selected); finishSettingsSave(token, { origin, name, key, remember, selected });
-            if (!useStudioSettingsDrafts.getState().media) selectMediaDraft(useStudioStore.getState().activeProfileId || "new");
+        try { await state.connect(origin, key, remember, name, selected); const follow = mediaSaveStillSelected(token); finishSettingsSave(token, { origin, name, key, remember, selected });
+            if (follow && !useStudioSettingsDrafts.getState().media) selectMediaDraft(useStudioStore.getState().activeProfileId || "new");
         } catch { finishSettingsSave(token); /* The shared error below never logs credentials. */ }
     };
     return <main className="studio-page studio-connection-page">
         <div className="studio-page-heading"><span className="li-lab">{s("我的生成服务")}</span><h1>{s("连接创作能力")}</h1><p>{s("使用管理员分配的业务 API Key，读取你有权调用的模型、工作流说明和输出规格。")}</p></div>
+        {state.keyRemovals.map(item => <Alert key={item.identity.origin + item.identity.fingerprint} type={item.pending ? "info" : "warning"} showIcon role="alert" title={s(item.pending ? "正在移除此身份保存的 Key" : "当前会话已断开，但保存的 Key 尚未移除")} description={<>{item.identity.origin} · {item.identity.fingerprint.slice(0, 8)}<br />{s("刷新页面后可能自动连接。重试只移除此身份保存的 Key，不影响其他连接及作品。")}</>} action={<Button loading={item.pending} onClick={() => void state.retryKeyRemoval(item.identity)}>{s("重试移除保存的 Key")}</Button>} />)}
         <div className="studio-connection-grid">
             <form onSubmit={submit} className="studio-card studio-form">
                 <h2><Link2 size={20} /> {s("服务连接")}</h2>
@@ -78,7 +79,7 @@ export default function MediaConnectionPanel() {
                 {state.client ? <><p className="studio-break">{state.client.origin}</p><div className="studio-metric"><b className="li-d">{state.catalog?.models.length || 0}</b><span>{s("当前授权的已发布模型")}</span></div><p>{s("目录表示当前授权能力；任务能否开始执行仍取决于队列、设备和额度。")}</p>
                     {!state.catalog?.releaseGuard && <Alert title={s("此服务当前仅可查看模型")} description={s("该 API 未声明提交所需的发布校验能力。请使用已支持此能力的原服务；画布不会修改 API。")} type="warning" showIcon />}
                     <div className="studio-actions"><Button icon={<RefreshCw size={15} />} loading={busy} onClick={() => void state.refreshCatalog()}>{s("刷新目录")}</Button><Button icon={<LogOut size={15} />} onClick={() => void state.disconnect().catch(() => {})}>{s("退出连接")}</Button><a className="studio-inline-link" href={`${state.client.origin}/admin/`} target="_blank" rel="noopener noreferrer">{s("打开管理后台")}</a></div>
-                    <div className="studio-actions"><Tag>{s("目录协议：")}{[...new Set(state.catalog?.models.map((model) => model.usage.schema_version))].join(" / ")}</Tag><Tag>{s("原提交查询：")}{state.catalog?.submissionLookup ? s("支持") : s("未声明")}</Tag></div>
+                    <div className="studio-actions"><Tag>{s("目录协议：")}{[...new Set(state.catalog?.models.filter(model => !model.unavailable_reason).map(model => model.usage.schema_version))].join(" / ")}</Tag><Tag>{s("原提交查询：")}{state.catalog?.submissionLookup ? s("支持") : s("未声明")}</Tag></div>
                     <p>{s("授权范围：")}{state.catalog?.policy.scopes.join("、") || s("目录未声明")}{s("。每个模型的发布版本及说明可在模型详情查看。")}</p>
                 </> : state.localIdentity ? <><Alert type="info" showIcon title={s("本机原件已可读取")} description={s("服务暂未连接。可以查看对应 Key 已保存的本机原件，生成和云端操作需连接成功。")} /><div className="studio-actions"><NavLink to="/assets" className="studio-inline-link">{s("查看本机原件")}</NavLink><Button icon={<LogOut size={15} />} onClick={() => void state.disconnect().catch(() => {})}>{s("退出连接")}</Button></div></> : <p>{s("图片、视频、音频和 3D 使用同一套任务与素材流程。选择模型、添加参考、提交后即可继续整理画布。")}</p>}
                 <div className="studio-scope-note">{s("业务 Key 用于生成和内容访问。渠道、Workflow、队列与 Key 的管理仍由 Admin 完成。")}</div>
