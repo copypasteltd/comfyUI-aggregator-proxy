@@ -13,6 +13,7 @@ import { verifyWorkspace } from './studio-workspace-checks.mjs';
 import { closeStudioDrawers } from './studio-browser-interactions.mjs';
 import { verifyWorkspace165 } from './studio-workspace-165-checks.mjs';
 import { verifyWorkspace166 } from './studio-workspace-166-checks.mjs';
+import { verifyWorkspace167 } from './studio-workspace-167-checks.mjs';
 import { verifyWorkspace164 } from './studio-workspace-164-checks.mjs';
 import { verifyWorkspace163 } from './studio-workspace-163-checks.mjs';
 import { buildReferenceFixture } from './studio-reference-fixture.mjs';
@@ -25,7 +26,7 @@ await mkdir(temporary, { recursive: true }); await mkdir(media, { recursive: tru
 const staticHashes = {};
 async function hashTree(folder) { for (const entry of await (await import('node:fs/promises')).readdir(folder, { withFileTypes: true })) { const file = path.join(folder, entry.name); if (entry.isDirectory()) await hashTree(file); else if (entry.isFile()) staticHashes[path.relative(dist, file).replaceAll('\\', '/')] = sha(await readFile(file)); } }
 await hashTree(dist);
-const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "166.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
+const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "167.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
 report.source_style_css_sha256 = sha(await readFile(path.join(web,'src/pages/studio/desk/dsh/styles.css')));assert.equal(report.source_style_css_sha256,'9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d');
 const reference = browserArgument('reference'); if (reference) await buildReferenceFixture({require,reference,web,temporary});
 const declaredBuild = browserArgument('build-report');
@@ -151,7 +152,7 @@ try {
     await publicFixtureRoutes(context);
     await probeRoutes(context);
     page = await newOwnedPage(context); video = page.video(); await goto('desk'); await page.locator('.md-hero-input input').waitFor();
-    if (['--review164-only','--review165-only','--review166-only'].some(flag=>process.argv.includes(flag))) {
+    if (['--review164-only','--review165-only','--review166-only','--review167-only'].some(flag=>process.argv.includes(flag))) {
         report.targeted_only = true;
         await goto('config');
         await page.getByPlaceholder('https://gen.sub2share.xyz').fill(browserApiOrigin);
@@ -159,7 +160,8 @@ try {
         await page.getByRole('checkbox').check();
         await page.getByRole('button', {name:'连接并读取模型',exact:true}).click();
         await page.getByRole('button', {name:'刷新目录',exact:true}).waitFor();
-        if (process.argv.includes('--review166-only')) await verifyWorkspace166({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe });
+        if (process.argv.includes('--review167-only')) await verifyWorkspace167({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe, api });
+        else if (process.argv.includes('--review166-only')) await verifyWorkspace166({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe });
         else if (process.argv.includes('--review165-only')) { await page.locator('.dsh-rail nav a[href$="/desk"]').click(); await page.locator('.md-hero-input input').fill('Native 165 review note'); await page.locator('.md-hero-input button').click(); await page.locator('[data-card]').first().waitFor(); await verifyWorkspace165({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe }); }
         else await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
     } else {
@@ -257,6 +259,7 @@ try {
     await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
     await verifyWorkspace165({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe });
     await verifyWorkspace166({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe });
+    await verifyWorkspace167({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe, api });
     const stateContext = await browser.newContext({ viewport: { width: 900, height: 700 } }); contexts.push(stateContext); await publicFixtureRoutes(stateContext); await probeRoutes(stateContext); const first = await newOwnedPage(stateContext), second = await newOwnedPage(stateContext);
     for (const tab of [first, second]) { await tab.goto(origin + '/blank'); await tab.evaluate(async () => { window.probe = await import('/probe.mjs'); await window.probe.useDeskStore.getState().hydrate(); await window.probe.useStudioLibraryStore.getState().hydrate(); }); }
     const stale = await first.evaluate(async () => { const store = window.probe.useStudioStore, catalog = revision => ({ models: [], policy: { scopes: [], limits: {}, revision }, releaseGuard: true }), responses = [], client = { fingerprint: 'synthetic', origin: 'https://fixture.invalid', catalog: () => new Promise(resolve => responses.push(resolve)) }; store.setState({ client, catalog: catalog(0) }); const a = store.getState().refreshCatalog(), b = store.getState().refreshCatalog(); responses[1](catalog(2)); await b; responses[0](catalog(1)); await a; return store.getState().catalog.policy.revision; }); assert.equal(stale, 2);

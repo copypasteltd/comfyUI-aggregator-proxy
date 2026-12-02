@@ -34,6 +34,7 @@ export async function verifyWorkspace166({page,goto,shot,report,check,context,ne
     try {
         await page.goto(origin+'/studio/library');await page.locator('.studio-examples-grid').waitFor();await page.locator('.studio-workflow-gallery > summary').click();
         const figure=page.locator('.studio-workflow-gallery figure').first(),button=figure.getByRole('button',{name:'用此案例创建画布',exact:true}),image=figure.locator('img');
+        await observe(async()=>await page.locator('.studio-workflow-gallery .studio-example-availability[aria-busy=true]').count()===0);
         await button.scrollIntoViewIfNeeded();await observe(async()=>seen);
         const before=await image.evaluate(node=>({height:node.getBoundingClientRect().height,natural:node.naturalWidth,button:node.closest('figure').querySelector('.studio-actions button:last-child').getBoundingClientRect().top}));
         releaseImage();await image.evaluate(node=>node.decode());await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

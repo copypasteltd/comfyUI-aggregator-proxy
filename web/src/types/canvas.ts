@@ -91,6 +91,7 @@ export type CanvasNodeMetadata = {
     studioContentId?: string;
     studioExpiresAt?: number;
     studioExampleId?: string;
+    studioExampleTexts?: Record<string, string>;
 };
 
 export type CanvasNodeData = {

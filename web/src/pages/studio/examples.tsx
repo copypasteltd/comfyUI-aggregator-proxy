@@ -4,7 +4,8 @@ import { Alert, Button, Tag } from "antd";
 import { AudioLines, Box, Clapperboard, Image, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { nanoid } from "nanoid";
-import { exampleModel, exampleDefaults, exampleMatchReason, localizedStudioExamples, workflowExamples, type StudioExample } from "@/lib/studio-examples";
+import { resolveExample, localizedStudioExamples, workflowExamples, type ExampleMatch, type StudioExample } from "@/lib/studio-examples";
+import type { Catalog } from "@/services/api/aggregator/types";
 import { useCopyText } from "@/hooks/use-copy-text";
 import { describePreset, taskLabels } from "@/services/api/aggregator/capabilities";
 import { flushStudioDocuments } from "@/services/studio-persistence";
@@ -35,14 +36,16 @@ function DemoModel({ url = demoUrl("geometry.glb"), label = s("查看 3D 示意"
 }
 
 function ExampleAvailability({ example }: { example: StudioExample }) {
-    const catalog = useStudioStore(state => state.catalog), model = catalog && exampleModel(example, catalog);
-    const [defaults, setDefaults] = useState<Awaited<ReturnType<typeof exampleDefaults>>>(), [error, setError] = useState("");
+    const catalog = useStudioStore(state => state.catalog);
+    const [checked, setChecked] = useState<{ example: StudioExample; catalog: Catalog; match?: ExampleMatch; error?: string }>();
     useEffect(() => {
-        let active = true; setDefaults(undefined); setError("");
-        if (model && catalog) void exampleDefaults(example, model, catalog.policy).then(value => { if (active) setDefaults(value); }).catch(() => { if (active) setError(s("案例参数暂时无法核对，请重试")); });
+        let active = true;
+        if (catalog) void resolveExample(example, catalog).then(match => { if (active) setChecked({ example, catalog, match }); }).catch(() => { if (active) setChecked({ example, catalog, error: "案例参数暂时无法核对，请重试" }); });
         return () => { active = false; };
-    }, [example, model, catalog]);
-    return <div className="studio-example-availability" role="status" aria-busy={Boolean(model && !defaults && !error)}>{model && catalog ? <><b>{s("当前匹配模型：")}{model.usage.display_name}</b>{defaults ? <><span>{describePreset(model.usage.presets[defaults.presetIndex])}</span>{example.historicalModel && <span>{s(defaults.usesCurrentSpecification ? "使用当前规格，请核对历史差异" : "历史请求参数与当前规格一致")}</span>}{defaults.changedParameters.length > 0 && <span>{s("未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。", { fields: defaults.changedParameters.join(", ") })}</span>}</> : <span>{error || s("正在核对当前案例参数…")}</span>}{!catalog.releaseGuard && <span>{s("当前服务仅支持查看，案例仍可编辑")}</span>}</> : catalog ? <><b>{s(exampleMatchReason(example, catalog))}</b><span>{s("仍可打开并编辑画布，连接匹配模型后再生成。")}</span></> : s("连接服务后，自动匹配已授权模型与合法规格。")}</div>;
+    }, [example, catalog]);
+    const current = checked?.example === example && checked.catalog === catalog ? checked : undefined;
+    const { model, defaults, reason, issues } = current?.match || {};
+    return <div className="studio-example-availability" role="status" aria-busy={Boolean(catalog && !current)}>{!catalog ? s("连接服务后，自动匹配已授权模型与合法规格。") : !current ? s("正在核对当前案例参数…") : current.error ? s(current.error) : model && defaults ? <><b>{s("当前匹配模型：")}{model.usage.display_name}</b><span>{describePreset(model.usage.presets[defaults.presetIndex])}</span>{example.historicalModel && <span>{s(defaults.usesCurrentSpecification ? "使用当前规格，请核对历史差异" : "历史请求参数与当前规格一致")}</span>}{defaults.changedParameters.length > 0 && <span>{s("未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。", { fields: defaults.changedParameters.join(", ") })}</span>}{!catalog.releaseGuard && <span>{s("当前服务仅支持查看，案例仍可编辑")}</span>}</> : <><b>{s(reason || "案例输入不符合当前模型约束，请查看模型说明")}</b>{issues?.length && <span>{issues.join("；")}</span>}<span>{s("仍可打开并编辑画布，连接匹配模型后再生成。")}</span></>}</div>;
 }
 function WorkflowActions({ id, openExample, disabled, busy }: { id: string; openExample: (example: StudioExample) => Promise<void>; disabled: boolean; busy?: string }) {
     const example = workflowExamples.find(example => example.id === id)!, copyText = useCopyText();
@@ -108,7 +111,7 @@ export default function StudioExamplesPage() {
                 checkCurrentPage();
                 nodes.push({ id: nanoid(), type: CanvasNodeType.Image, title: index ? s("参考 B · 机器人造型") : s("参考 A · 机器人主体"), position: { x: 0, y: index * 420 }, width: 250, height: 250 * original.height / original.width, metadata: { storageKey: key, mimeType: "image/png", bytes: original.blob.size, naturalWidth: original.width, naturalHeight: original.height, status: "success", studioExampleId: example.id } });
             }
-            nodes.push({ id: nanoid(), type: CanvasNodeType.Text, title: s("创作描述"), position: { x: example.references ? 320 : 0, y: 0 }, width: 350, height: 300, metadata: { content: example.prompt || example.steps, status: "success", studioExampleId: example.id } });
+            nodes.push({ id: nanoid(), type: CanvasNodeType.Text, title: s("创作描述"), position: { x: example.references ? 320 : 0, y: 0 }, width: 350, height: 300, metadata: { content: example.prompt || example.steps, status: "success", studioExampleId: example.id, ...(example.texts ? { studioExampleTexts: { ...example.texts } } : {}) } });
             checkCurrentPage();
             const id = useCanvasStore.getState().importProject({ title: s("{{p0}} · 案例", {p0: example.title}), nodes, connections: [], viewport: { x: 40, y: 40, k: 0.8 }, backgroundMode: "dots" });
             await flushStudioDocuments();

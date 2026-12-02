@@ -2,6 +2,12 @@ import localforage from "localforage";
 
 export type StudioProfile = { id: string; name: string; origin: string; fingerprint: string; savedKey?: string };
 export type StudioConnections = { version: 1; profiles: StudioProfile[]; activeProfileId: string };
+export function forgetProfileKey(latest: StudioConnections, identity?: { profileId?: string; origin: string; fingerprint: string }) {
+    return { ...latest, profiles: latest.profiles.map(profile => {
+        if (!identity || profile.id !== identity.profileId || profile.origin !== identity.origin || profile.fingerprint !== identity.fingerprint) return profile;
+        const { savedKey: _key, ...metadata } = profile; return metadata;
+    }) };
+}
 export function profileIdentityRemoved(previous: StudioProfile[], next: StudioProfile[], id: string | undefined, identity: Pick<StudioProfile, "origin" | "fingerprint">) {
     const matches = (profile: StudioProfile) => profile.id === id && profile.origin === identity.origin && profile.fingerprint === identity.fingerprint;
     return previous.some(matches) && !next.some(matches);

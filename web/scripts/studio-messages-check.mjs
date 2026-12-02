@@ -22,6 +22,11 @@ try {
                 let key;
                 if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 's' && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) key = node.arguments[0].text;
                 if (ts.isJsxAttribute(node) && node.name.getText(source) === 'label' && node.initializer && ts.isStringLiteral(node.initializer) && node.parent.parent.tagName?.getText(source) === 'DeskText') key = node.initializer.text;
+                if (ts.isVariableDeclaration(node) && ['fieldLabels', 'textLabels'].includes(node.name.getText(source)) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {
+                    for (const property of node.initializer.properties) if (ts.isPropertyAssignment(property) && ts.isStringLiteral(property.initializer)) {
+                        const value = property.initializer.text; used.add(value); if (!studioMessages[value]) missing.push({ file: path.relative(web, file), key: value });
+                    }
+                }
                 if (key && /[\u3400-\u9fff]/.test(key)) { used.add(key); if (!studioMessages[key]) missing.push({ file: path.relative(web, file), line: source.getLineAndCharacterOfPosition(node.pos).line + 1, key }); }
                 ts.forEachChild(node, walk);
             } walk(source);

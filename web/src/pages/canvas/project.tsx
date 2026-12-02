@@ -6,7 +6,7 @@ import { Group, Video } from "lucide-react";
 import { saveAs } from "file-saver";
 import { useTranslation } from "react-i18next";
 import { MANAGED_STUDIO } from "@/constant/studio";
-import { studioExamples } from "@/lib/studio-examples";
+import { studioExamples, localizeStudioExample } from "@/lib/studio-examples";
 import StudioComposer from "@/components/canvas/studio-composer";
 import "@/components/canvas/studio-result-node";
 import { useStudioComposerStore } from "@/stores/use-studio-composer-store";
@@ -608,7 +608,8 @@ function InfiniteCanvasPage() {
         const sources = example ? nodesRef.current.filter((node) => node.metadata?.studioExampleId === example.id && (node.type === CanvasNodeType.Image || (example.taskType !== "image_to_3d" && node.type === CanvasNodeType.Text))) : selected;
         const prompt = example?.taskType === "image_to_3d" ? "" : sources.find((node) => node.type === CanvasNodeType.Text)?.metadata?.content || example?.prompt || "";
         const center = getCanvasCenter();
-        useStudioComposerStore.getState().open({ position: { x: center.x - 170, y: center.y - 130 }, preferredModel, sources, prompt, taskType: example?.taskType, exampleId: example?.id });
+        const texts = example ? sources.find(node => node.metadata?.studioExampleTexts)?.metadata?.studioExampleTexts || localizeStudioExample(example).texts : undefined;
+        useStudioComposerStore.getState().open({ position: { x: center.x - 170, y: center.y - 130 }, preferredModel, sources, prompt, taskType: example?.taskType, exampleId: example?.id, texts });
     }, [getCanvasCenter]);
     const openedStudioModel = useRef("");
     useEffect(() => {

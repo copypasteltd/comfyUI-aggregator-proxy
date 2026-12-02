@@ -1,8 +1,8 @@
 import { s } from "@/i18n/studio";
 import type { AccessPolicy, AssetKind, Catalog, CatalogModel, JsonObject, TaskType } from "@/services/api/aggregator/types";
-import { firstAllowedPreset } from "@/services/api/aggregator/composer";
+import { buildComposerRequest, firstAllowedPreset } from "@/services/api/aggregator/composer";
 import { composerSlots } from "@/services/api/aggregator/inputs";
-import { presetParameters, presetPolicyReason, schemaProperties } from "@/services/api/aggregator/capabilities";
+import { presetParameters, presetPolicyReason, schemaProperties, validateJob } from "@/services/api/aggregator/capabilities";
 import { validateModelSchema } from "@/services/api/aggregator/schema-rpc";
 
 export type StudioExample = { id: string; title: string; description: string; taskType: TaskType; references: number; prompt: string; steps: string; manualInputs?: boolean; kinds?: AssetKind[]; texts?: Record<string, string>; historicalModel?: string; parameters?: JsonObject; files?: string[] };
@@ -54,8 +54,8 @@ export function exampleMatchReason(example: StudioExample, catalog: Catalog) {
     return "现有模型的参考或专用输入要求与案例不同";
 }
 
-export function exampleModel(example: Pick<StudioExample, "taskType" | "references" | "kinds" | "texts">, catalog: Catalog): CatalogModel | undefined {
-    return catalog.models.find((model) => model.task_type === example.taskType && !model.unavailable_reason
+function exampleCandidates(example: Pick<StudioExample, "taskType" | "references" | "kinds" | "texts">, catalog: Catalog): CatalogModel[] {
+    return catalog.models.filter((model) => model.task_type === example.taskType && !model.unavailable_reason
         && firstAllowedPreset(model, catalog.policy) >= 0
         && !model.usage.context?.required
         && !model.usage.text_slots?.some((slot) => slot.required && !(slot.name in (example.texts || {})))
@@ -64,4 +64,38 @@ export function exampleModel(example: Pick<StudioExample, "taskType" | "referenc
         && composerSlots(model.usage).filter((slot) => slot.kind === "image" && slot.path !== "input.mask").length === example.references);
 }
 
-export function localizedStudioExamples(): StudioExample[] { return studioExamples.map((example) => ({ ...example, title: s(example.title), description: s(example.description), steps: s(example.steps), prompt: example.historicalModel ? example.prompt : s(example.prompt), texts: example.texts && Object.fromEntries(Object.entries(example.texts).map(([key, value]) => [key, s(value)])) })); }
+export function exampleModel(example: Pick<StudioExample, "taskType" | "references" | "kinds" | "texts">, catalog: Catalog): CatalogModel | undefined { return exampleCandidates(example, catalog)[0]; }
+
+export type ExampleMatch = { model?: CatalogModel; defaults?: Awaited<ReturnType<typeof exampleDefaults>>; reason?: string; issues?: string[] };
+export async function resolveExample(example: StudioExample, catalog: Catalog): Promise<ExampleMatch> {
+    const candidates = exampleCandidates(example, catalog);
+    if (!candidates.length) return { reason: exampleMatchReason(example, catalog) };
+    const prepare = async (model: CatalogModel) => {
+        const defaults = await exampleDefaults(example, model, catalog.policy), texts = { ...example.texts };
+        // Missing personal originals/transcripts remain empty in the actual
+        // editor. Only this read-only schema check uses published placeholders.
+        if (example.manualInputs) for (const slot of model.usage.text_slots || []) {
+            const published = (model.usage.example_request.input.texts as JsonObject | undefined)?.[slot.name];
+            if (slot.required && !texts[slot.name] && typeof published === "string") texts[slot.name] = published;
+        }
+        const input = example.prompt && "prompt" in schemaProperties(model.usage, "input") ? { prompt: example.prompt } : {};
+        const references = Object.fromEntries(composerSlots(model.usage).map((slot, index) => [slot.path, { assetId: `asset_example_preflight_${index}` }]));
+        let request;
+        try { request = buildComposerRequest(model, defaults.presetIndex, { input, parameters: defaults.parameters, references, texts }); }
+        catch (error) { return { model, defaults, issues: [error instanceof Error ? error.message : "案例输入不符合当前模型约束，请查看模型说明"] }; }
+        return { model, defaults, issues: await validateJob(model, request) };
+    };
+    const preferred = candidates.find(model => model.id === example.historicalModel);
+    const historical = preferred && await prepare(preferred);
+    if (historical && !historical.issues.length && !historical.defaults.usesCurrentSpecification) return historical;
+    let issues: string[] | undefined;
+    for (const model of candidates) {
+        const match = model === preferred ? historical! : await prepare(model);
+        if (!match.issues.length) return match;
+        issues ||= match.issues;
+    }
+    return { reason: "案例输入不符合当前模型约束，请查看模型说明", issues };
+}
+
+export function localizeStudioExample(example: StudioExample): StudioExample { return { ...example, title: s(example.title), description: s(example.description), steps: s(example.steps), prompt: example.historicalModel ? example.prompt : s(example.prompt), texts: example.texts && Object.fromEntries(Object.entries(example.texts).map(([key, value]) => [key, s(value)])) }; }
+export function localizedStudioExamples(): StudioExample[] { return studioExamples.map(localizeStudioExample); }

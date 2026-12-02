@@ -88,14 +88,31 @@ export class AggregatorClient {
     }
 
     async catalog(signal?: AbortSignal): Promise<Catalog> {
+        signal?.throwIfAborted();
+        if (!signal) return this.readCatalog();
+        // Ending a connection also releases its form while local schema work
+        // finishes. The original operation can no longer publish a result.
+        return new Promise((resolve, reject) => {
+            const abort = () => reject(signal.reason);
+            signal.addEventListener("abort", abort, { once: true });
+            this.readCatalog(signal).then(value => { signal.removeEventListener("abort", abort); resolve(value); }, error => { signal.removeEventListener("abort", abort); reject(error); });
+        });
+    }
+
+    private async readCatalog(signal?: AbortSignal): Promise<Catalog> {
         const policy = await this.json<AccessPolicy>("/v1/access-policy", { signal });
+        signal?.throwIfAborted();
         if (!Array.isArray(policy.data.scopes) || !object(policy.data.limits)) throw new Error("业务权限说明不完整");
         const rpm = policy.data.limits.rpm;
         if (rpm) this.policyRpm = rpm.mode === "unlimited" ? null : rpm.value ?? 0;
         const models = await this.json<{ data: PublishedModel[] }>("/v1/models", { signal });
+        signal?.throwIfAborted();
         const capabilities = await this.json<{ data: Capability[] }>("/v1/capabilities", { signal });
+        signal?.throwIfAborted();
         if (!Array.isArray(models.data.data) || !Array.isArray(capabilities.data.data)) throw new Error("模型目录格式不受支持");
-        return { policy: policy.data, models: await joinCatalog(models.data.data, capabilities.data.data, policy.data.scopes), releaseGuard: policy.studioContract === "1", submissionLookup: policy.submissionLookup === "1" };
+        const joined = await joinCatalog(models.data.data, capabilities.data.data, policy.data.scopes);
+        signal?.throwIfAborted();
+        return { policy: policy.data, models: joined, releaseGuard: policy.studioContract === "1", submissionLookup: policy.submissionLookup === "1" };
     }
 
     async createJob(body: string, idempotencyKey: string, releaseDigest: string, signal?: AbortSignal): Promise<ApiResult<RemoteJob>> {
