@@ -5,8 +5,11 @@ import { closeStudioDrawers } from './studio-browser-interactions.mjs';
 export async function verifyWorkspace165({page,goto,shot,report,check,context,newOwnedPage,origin,browserApiOrigin,choose,observe}) {
     const openHistorical=async figure=>{
         const button=figure.getByRole('button',{name:'用此案例创建画布',exact:true});
-        await button.scrollIntoViewIfNeeded();
-        await figure.evaluate(async node=>{await Promise.all([...node.closest('.studio-workflow-gallery').querySelectorAll('img')].map(img=>img.decode()));await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+        for(const image of await figure.locator('img').all()) {
+            await image.scrollIntoViewIfNeeded();await observe(async()=>await image.evaluate(node=>node.complete&&node.naturalWidth>0));await image.evaluate(node=>node.decode());
+        }
+        await observe(async()=>await figure.locator('.studio-example-availability[aria-busy=true]').count()===0);
+        await figure.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
         await button.scrollIntoViewIfNeeded();assert(await button.isEnabled());
         const box=await button.boundingBox(),viewport=page.viewportSize();assert(box);
         const left=Math.max(0,box.x),right=Math.min(viewport.width,box.x+box.width),top=Math.max(0,box.y),bottom=Math.min(viewport.height,box.y+box.height);assert(right>left&&bottom>top);
