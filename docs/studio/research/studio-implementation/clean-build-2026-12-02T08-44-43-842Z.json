@@ -1,0 +1,52 @@
+{
+  "passed": false,
+  "scope": "Final source units/type/build in an isolated tree using the exact unchanged dependency lock from the bound native empty-directory npm ci receipt; install not rerun, no canonical node_modules reuse or virtualization",
+  "stages": [
+    {
+      "name": "messages",
+      "exit_code": 1,
+      "seconds": 5.592,
+      "log_sha256": "6dcf0eeac97b6fef1f0a8e3ab1c7c19d5165e3e74d0be0c0d0e3ee59dd9c531c"
+    },
+    {
+      "name": "unit",
+      "exit_code": 1,
+      "seconds": 22.504,
+      "log_sha256": "27f8cf78ed8410bf08eda7409d28b096d7069a731393d216dc79eba7e6b97efa"
+    },
+    {
+      "name": "typecheck",
+      "exit_code": 2,
+      "seconds": 195.315,
+      "log_sha256": "2d82de3a8e58fe6328e459ae96051d6d8f935577a1c3a0743f37ded095f67a7a"
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "seconds": 254.457,
+      "log_sha256": "bae008f8c013a09c45e33d19b62222f8704391dd81c34a92e1badae37d18440e"
+    }
+  ],
+  "virtualization_used": false,
+  "force_or_peer_bypass": false,
+  "install_scripts_disabled": false,
+  "build_environment": {
+    "base": "/studio/",
+    "studio_mode": "managed",
+    "aggregator_origin": ""
+  },
+  "source_before": "d7d8c6b5f6e24a183d5da8df3fcf21d5c3b19630db1d6ea76437ba4732698509",
+  "clean_install_reused": {
+    "file": "docs/research/studio-implementation/clean-build-2026-12-01T15-36-37-790Z.json",
+    "sha256": "a17aa80293b387d963410c881f9abe45fdbe3c3b0b0b413fd4dff14362688a93",
+    "install_stage_passed": true,
+    "referenced_full_pipeline_passed": false
+  },
+  "copied_source_files": 418,
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "package_sha256": "d9271d0ddc9ec567dbf8df04f6269207954078d6b3134e7a01b6d0f644011bcd",
+  "lock_sha256": "edde08ef7dad8490e3ef73dbf01db4de5167d3bb52ede0525ef8dd1412983a98",
+  "failure": "unit failed; inspect the retained private log; messages failed; inspect the retained private log; typecheck failed; inspect the retained private log",
+  "private_logs": ".local/studio-isolated-builds/2026-12-02T08-44-43-842Z"
+}

@@ -8,7 +8,14 @@ export async function closeStudioDrawers(page) {
             const close = await drawer.$('.ant-drawer-close');
             assert(close, 'A visible drawer needs its ordinary close control');
             await close.click();
-            await drawer.waitForElementState('hidden');
+            // A force-rendered drawer keeps an empty, full-screen root after
+            // closing. Observe its own open state and finite exit animations.
+            await page.waitForFunction(node => !node.isConnected || !node.classList.contains('ant-drawer-open'), drawer);
+            await drawer.evaluate(async node => {
+                if (!node.isConnected) return;
+                await new Promise(requestAnimationFrame);
+                await Promise.all(node.getAnimations({ subtree: true }).filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {})));
+            });
         } finally { await drawer.dispose(); }
     }
 }

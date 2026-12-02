@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 164.1 · 草稿、内容与列表 / Drafts, content and lists
+
+保存按提交修订号完成，旧操作不再覆盖新草稿；服务连接各自保留内存草稿。首页、内容看板和表格共享可见范围缩略图，表格每页12条并记住显示方式、排序及页码；任务页只刷新变动的任务。手机筛选有可移除摘要，模型卡片精简显示但保留完整原文详情。信息提示在明暗两种主题下使用清晰的文字与底色。普通成功通知5秒关闭，全部成功的传输5秒收起；错误、停止和撤销提示继续保留。案例增加项目自有的历史机器人真实图片、视频、音乐与明确标注的3D网格简化预览，打开不会新建任务。 353项单元及1080组布局通过，119个公网文件一致。11/12继续待资源；完整记录52与48张当前截图53已更新。
+
+Saves complete against the submitted draft revision, preserving later edits. Each connection keeps an isolated session draft. Home, board and table share visible thumbnails; tables paginate by 12 and retain mode, sort and page. Task events refresh only changed task IDs. Mobile filters have removable summaries, and compact model cards retain full source descriptions in details. Information notices use readable text and backgrounds in both themes. Success notices dismiss after 5 seconds; successful transfer lists collapse after 5 seconds. Errors, stops and undo controls remain visible. Project-owned historical robot image, video, music and explicitly labeled simplified 3D mesh samples load without creating jobs. 353 unit checks and 1080 layouts pass; all 119 public files match. Physical devices and an actual configured writing provider remain pending. See documents 52/53.
+
 ## 163.1 · 工作区交互与资源 / Workspace interaction and resources
 
 已发布01–13项：关闭跳转弹窗、会话配置草稿、列表位置恢复、三语模块标题、手机折叠筛选与键盘分栏、统一通知、最近连接状态、预览释放、路由恢复、只读本机任务、合成媒体展示及旧样式清理。349项检查及原生/公网回归通过；真机设备暂缺。完整记录见文档50，当前45张截图见手册51。
