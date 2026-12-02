@@ -34,6 +34,7 @@ export async function verifyWorkspace166({page,goto,shot,report,check,context,ne
     try {
         await page.goto(origin+'/studio/library');await page.locator('.studio-examples-grid').waitFor();await page.locator('.studio-workflow-gallery > summary').click();
         const figure=page.locator('.studio-workflow-gallery figure').first(),button=figure.getByRole('button',{name:'用此案例创建画布',exact:true}),image=figure.locator('img');
+        await figure.waitFor();
         await observe(async()=>await page.locator('.studio-workflow-gallery .studio-example-availability[aria-busy=true]').count()===0);
         await button.scrollIntoViewIfNeeded();await observe(async()=>seen);
         const before=await image.evaluate(node=>({height:node.getBoundingClientRect().height,natural:node.naturalWidth,button:node.closest('figure').querySelector('.studio-actions button:last-child').getBoundingClientRect().top}));
@@ -76,7 +77,7 @@ export async function verifyWorkspace166({page,goto,shot,report,check,context,ne
     check('166/05: mobile case actions retain their visual style, expose 44px touch height and copy through a real pointer outside the visible button edge');
 
     await page.setViewportSize({width:1280,height:900});await goto('config');if(await page.locator('.ant-select-clear').count())await page.locator('.ant-select-clear').click();await connect('166 matching A','synthetic-158-a');await goto('library');await page.locator('.studio-workflow-gallery > summary').click();
-    const gallery=page.locator('.studio-workflow-gallery');await observe(async()=>await gallery.locator('.studio-example-availability[aria-busy=true]').count()===0);assert.equal(await gallery.getByText('当前匹配模型：',{exact:false}).count(),4);
+    const gallery=page.locator('.studio-workflow-gallery');await gallery.locator('figure').first().waitFor();await observe(async()=>await gallery.locator('.studio-example-availability[aria-busy=true]').count()===0);assert.equal(await gallery.getByText('当前匹配模型：',{exact:false}).count(),4);
     await shot('current-case-matching');
     await page.evaluate(()=>{
         const original=Worker.prototype.postMessage,held=[];
@@ -93,6 +94,7 @@ export async function verifyWorkspace166({page,goto,shot,report,check,context,ne
     assert.equal(await page.locator('.ant-drawer-open').count(),0);
     await goto('library');
     await page.getByRole('link',{name:'设置',exact:true}).click();await page.getByRole('button',{name:'退出连接',exact:true}).click();await goto('library');await page.locator('.studio-workflow-gallery > summary').click();
+    await page.locator('.studio-workflow-gallery').getByText('连接服务后，自动匹配已授权模型与合法规格。',{exact:true}).first().waitFor();
     assert.equal(await page.locator('.studio-workflow-gallery').getByText('连接服务后，自动匹配已授权模型与合法规格。',{exact:true}).count(),4);
     report.review_166.matching={current_models_visible:4,disconnected_explanation:true,shared_parameter_check:true,initialization_blocks_edit_and_submit:true,closed_form_stays_closed_after_result:true};
     assert.equal(report.submissions.length,initial);report.review_166.additional_generation_submissions=0;

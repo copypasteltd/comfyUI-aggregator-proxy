@@ -1,20 +1,20 @@
 # 创作工作台 · 无限画布
 
-[English](README.en.md) · [打开工作台](http://43.165.167.179:39445/studio/desk) · [完整使用手册与截图索引](docs/studio/59-当前系统使用手册与完整截图.md)
+[English](README.en.md) · [打开工作台](http://43.165.167.179:39445/studio/desk) · [完整使用手册与截图索引](docs/studio/61-当前系统使用手册与完整截图.md)
 
 在开源 **infinite-canvas** 上二次改造的独立 Web 创作工作台，复用 **dsh-media-desk** 的灵感、内容、排期、复盘和风格界面，将画布、模型、任务、素材、案例与设置融入同一侧栏和工作区。支持中文、English、Русский及明暗主题。
 
-**当前线上版本为167.1。** 本轮01–05已实现并验证；06实际手机、07真实文字服务待资源。402项单元、三语、类型和构建通过，共1080组布局检查，119个公网文件逐一核对。详见[实现与验收](docs/studio/58-连接取消与案例匹配优化.md)。
+**当前线上版本为168.1。** 本轮01–05完成；06真实手机、07真实文字服务待资源。412项单元、三语、类型和构建通过，共1080组布局，119个公网文件核对一致。见[实现与验收](docs/studio/60-连接退出反馈与目录容错优化.md)。
 
 ## 页面预览
 
 | 灵感中心 | 画布编辑 |
 | --- | --- |
-| ![灵感中心](docs/studio/media/readme-1671/01-inspiration-desktop.png) | ![画布编辑](docs/studio/media/readme-1671/07-canvas-editor-desktop.png) |
+| ![灵感中心](docs/studio/media/readme-1681/01-inspiration-desktop.png) | ![画布编辑](docs/studio/media/readme-1681/07-canvas-editor-desktop.png) |
 
 | 模型目录 | 文字 AI 设置 |
 | --- | --- |
-| ![模型目录](docs/studio/media/readme-1671/08-models-desktop.png) | ![文字AI设置](docs/studio/media/readme-1671/13-writing-settings-desktop.png) |
+| ![模型目录](docs/studio/media/readme-1681/08-models-desktop.png) | ![文字AI设置](docs/studio/media/readme-1681/13-writing-settings-desktop.png) |
 
 ## 方案与边界
 
@@ -83,48 +83,48 @@ flowchart TD
 
 ## 完整当前系统截图
 
-共 **64张当前版本截图**：47张本轮补拍，17张来自同一167.1构建的功能回归。逐页路由见[完整截图索引](docs/studio/59-当前系统使用手册与完整截图.md)。
+共 **70张当前版本截图**：47张本轮补拍，23张来自同一168.1构建的功能回归。逐页路由见[完整截图索引](docs/studio/61-当前系统使用手册与完整截图.md)。
 
-截图由当前167.1界面真实渲染，页面字节与线上版本核对一致。模型、文稿和任务使用独立演示数据，`.example`地址为测试服务示意，不能作为真实服务填写；模型数量及权限以你自己的实时目录为准。手机图为390×844浏览器窗口，实际iPhone/Android设备暂缺，不计作真机验收。
+截图由当前168.1界面真实渲染，页面字节与线上版本核对一致。模型、文稿和任务使用独立演示数据，`.example`地址为测试服务示意，不能作为真实服务填写；模型数量及权限以你自己的实时目录为准。手机图为390×844浏览器窗口，实际iPhone/Android设备暂缺，不计作真机验收。
 
 <details>
 <summary>全部18种桌面页面</summary>
 
 | 灵感首页 | 内容看板 |
 | --- | --- |
-| ![灵感首页](docs/studio/media/readme-1671/01-inspiration-desktop.png) | ![内容看板](docs/studio/media/readme-1671/02-content-desktop.png) |
+| ![灵感首页](docs/studio/media/readme-1681/01-inspiration-desktop.png) | ![内容看板](docs/studio/media/readme-1681/02-content-desktop.png) |
 
 | 排期月历 | 复盘统计 |
 | --- | --- |
-| ![排期月历](docs/studio/media/readme-1671/03-schedule-desktop.png) | ![复盘统计](docs/studio/media/readme-1671/04-insights-desktop.png) |
+| ![排期月历](docs/studio/media/readme-1681/03-schedule-desktop.png) | ![复盘统计](docs/studio/media/readme-1681/04-insights-desktop.png) |
 
 | 风格与规则 | 画布项目 |
 | --- | --- |
-| ![风格与规则](docs/studio/media/readme-1671/05-styles-desktop.png) | ![画布项目](docs/studio/media/readme-1671/06-canvases-desktop.png) |
+| ![风格与规则](docs/studio/media/readme-1681/05-styles-desktop.png) | ![画布项目](docs/studio/media/readme-1681/06-canvases-desktop.png) |
 
 | 画布编辑器 | 模型目录 |
 | --- | --- |
-| ![画布编辑器](docs/studio/media/readme-1671/07-canvas-editor-desktop.png) | ![模型目录](docs/studio/media/readme-1671/08-models-desktop.png) |
+| ![画布编辑器](docs/studio/media/readme-1681/07-canvas-editor-desktop.png) | ![模型目录](docs/studio/media/readme-1681/08-models-desktop.png) |
 
 | 任务记录 | 素材与原件 |
 | --- | --- |
-| ![任务记录](docs/studio/media/readme-1671/09-tasks-desktop.png) | ![素材与原件](docs/studio/media/readme-1671/10-assets-desktop.png) |
+| ![任务记录](docs/studio/media/readme-1681/09-tasks-desktop.png) | ![素材与原件](docs/studio/media/readme-1681/10-assets-desktop.png) |
 
 | 创作案例 | 媒体服务设置 |
 | --- | --- |
-| ![创作案例](docs/studio/media/readme-1671/11-examples-desktop.png) | ![媒体服务设置](docs/studio/media/readme-1671/12-media-settings-desktop.png) |
+| ![创作案例](docs/studio/media/readme-1681/11-examples-desktop.png) | ![媒体服务设置](docs/studio/media/readme-1681/12-media-settings-desktop.png) |
 
 | 文字 AI 设置 | 外观与语言 |
 | --- | --- |
-| ![文字 AI 设置](docs/studio/media/readme-1671/13-writing-settings-desktop.png) | ![外观与语言](docs/studio/media/readme-1671/14-appearance-desktop.png) |
+| ![文字 AI 设置](docs/studio/media/readme-1681/13-writing-settings-desktop.png) | ![外观与语言](docs/studio/media/readme-1681/14-appearance-desktop.png) |
 
 | 数据与备份 | 本机存储 |
 | --- | --- |
-| ![数据与备份](docs/studio/media/readme-1671/15-data-backups-desktop.png) | ![本机存储](docs/studio/media/readme-1671/16-storage-desktop.png) |
+| ![数据与备份](docs/studio/media/readme-1681/15-data-backups-desktop.png) | ![本机存储](docs/studio/media/readme-1681/16-storage-desktop.png) |
 
 | 已知任务接管 | 安全清理 |
 | --- | --- |
-| ![已知任务接管](docs/studio/media/readme-1671/17-task-access-desktop.png) | ![安全清理](docs/studio/media/readme-1671/18-maintenance-desktop.png) |
+| ![已知任务接管](docs/studio/media/readme-1681/17-task-access-desktop.png) | ![安全清理](docs/studio/media/readme-1681/18-maintenance-desktop.png) |
 
 </details>
 
@@ -133,39 +133,39 @@ flowchart TD
 
 | 灵感首页 | 内容看板 |
 | --- | --- |
-| ![灵感首页](docs/studio/media/readme-1671/01-inspiration-mobile-dark.png) | ![内容看板](docs/studio/media/readme-1671/02-content-mobile-dark.png) |
+| ![灵感首页](docs/studio/media/readme-1681/01-inspiration-mobile-dark.png) | ![内容看板](docs/studio/media/readme-1681/02-content-mobile-dark.png) |
 
 | 排期月历 | 复盘统计 |
 | --- | --- |
-| ![排期月历](docs/studio/media/readme-1671/03-schedule-mobile-dark.png) | ![复盘统计](docs/studio/media/readme-1671/04-insights-mobile-dark.png) |
+| ![排期月历](docs/studio/media/readme-1681/03-schedule-mobile-dark.png) | ![复盘统计](docs/studio/media/readme-1681/04-insights-mobile-dark.png) |
 
 | 风格与规则 | 画布项目 |
 | --- | --- |
-| ![风格与规则](docs/studio/media/readme-1671/05-styles-mobile-dark.png) | ![画布项目](docs/studio/media/readme-1671/06-canvases-mobile-dark.png) |
+| ![风格与规则](docs/studio/media/readme-1681/05-styles-mobile-dark.png) | ![画布项目](docs/studio/media/readme-1681/06-canvases-mobile-dark.png) |
 
 | 画布编辑器 | 模型目录 |
 | --- | --- |
-| ![画布编辑器](docs/studio/media/readme-1671/07-canvas-editor-mobile-dark.png) | ![模型目录](docs/studio/media/readme-1671/08-models-mobile-dark.png) |
+| ![画布编辑器](docs/studio/media/readme-1681/07-canvas-editor-mobile-dark.png) | ![模型目录](docs/studio/media/readme-1681/08-models-mobile-dark.png) |
 
 | 任务记录 | 素材与原件 |
 | --- | --- |
-| ![任务记录](docs/studio/media/readme-1671/09-tasks-mobile-dark.png) | ![素材与原件](docs/studio/media/readme-1671/10-assets-mobile-dark.png) |
+| ![任务记录](docs/studio/media/readme-1681/09-tasks-mobile-dark.png) | ![素材与原件](docs/studio/media/readme-1681/10-assets-mobile-dark.png) |
 
 | 创作案例 | 媒体服务设置 |
 | --- | --- |
-| ![创作案例](docs/studio/media/readme-1671/11-examples-mobile-dark.png) | ![媒体服务设置](docs/studio/media/readme-1671/12-media-settings-mobile-dark.png) |
+| ![创作案例](docs/studio/media/readme-1681/11-examples-mobile-dark.png) | ![媒体服务设置](docs/studio/media/readme-1681/12-media-settings-mobile-dark.png) |
 
 | 文字 AI 设置 | 外观与语言 |
 | --- | --- |
-| ![文字 AI 设置](docs/studio/media/readme-1671/13-writing-settings-mobile-dark.png) | ![外观与语言](docs/studio/media/readme-1671/14-appearance-mobile-dark.png) |
+| ![文字 AI 设置](docs/studio/media/readme-1681/13-writing-settings-mobile-dark.png) | ![外观与语言](docs/studio/media/readme-1681/14-appearance-mobile-dark.png) |
 
 | 数据与备份 | 本机存储 |
 | --- | --- |
-| ![数据与备份](docs/studio/media/readme-1671/15-data-backups-mobile-dark.png) | ![本机存储](docs/studio/media/readme-1671/16-storage-mobile-dark.png) |
+| ![数据与备份](docs/studio/media/readme-1681/15-data-backups-mobile-dark.png) | ![本机存储](docs/studio/media/readme-1681/16-storage-mobile-dark.png) |
 
 | 已知任务接管 | 安全清理 |
 | --- | --- |
-| ![已知任务接管](docs/studio/media/readme-1671/17-task-access-mobile-dark.png) | ![安全清理](docs/studio/media/readme-1671/18-maintenance-mobile-dark.png) |
+| ![已知任务接管](docs/studio/media/readme-1681/17-task-access-mobile-dark.png) | ![安全清理](docs/studio/media/readme-1681/18-maintenance-mobile-dark.png) |
 
 </details>
 
@@ -174,15 +174,15 @@ flowchart TD
 
 | 内容编辑：左侧对话与右侧成稿 | 媒体生成表单（未提交） |
 | --- | --- |
-| ![内容编辑：左侧对话与右侧成稿](docs/studio/media/readme-1671/20-content-studio.png) | ![媒体生成表单（未提交）](docs/studio/media/readme-1671/21-generation-form.png) |
+| ![内容编辑：左侧对话与右侧成稿](docs/studio/media/readme-1681/20-content-studio.png) | ![媒体生成表单（未提交）](docs/studio/media/readme-1681/21-generation-form.png) |
 
 | 模型输入、规格与调用说明 | 模型能力对照 |
 | --- | --- |
-| ![模型输入、规格与调用说明](docs/studio/media/readme-1671/22-model-usage.png) | ![模型能力对照](docs/studio/media/readme-1671/23-model-comparison.png) |
+| ![模型输入、规格与调用说明](docs/studio/media/readme-1681/22-model-usage.png) | ![模型能力对照](docs/studio/media/readme-1681/23-model-comparison.png) |
 
 | 快捷设置 | 文字 AI 建议审核（同版演示响应） |
 | --- | --- |
-| ![快捷设置](docs/studio/media/readme-1671/24-quick-settings.png) | ![文字 AI 建议审核（同版演示响应）](docs/studio/media/readme-1671/27-ai-review.png) |
+| ![快捷设置](docs/studio/media/readme-1681/24-quick-settings.png) | ![文字 AI 建议审核（同版演示响应）](docs/studio/media/readme-1681/27-ai-review.png) |
 
 </details>
 
@@ -191,77 +191,94 @@ flowchart TD
 
 | English | Русский |
 | --- | --- |
-| ![English](docs/studio/media/readme-1671/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1671/26-russian-mobile.png) |
+| ![English](docs/studio/media/readme-1681/25-english-mobile.png) | ![Русский](docs/studio/media/readme-1681/26-russian-mobile.png) |
 
 </details>
 
 ### GIF与操作录屏
 
-![视频、音频和3D交互示意](docs/studio/media/readme-1671/28-media-showcase.png)
+![视频、音频和3D交互示意](docs/studio/media/readme-1681/28-media-showcase.png)
 
 
-![真实工作流案例](docs/studio/media/readme-1671/29-real-workflows.png)
+![真实工作流案例](docs/studio/media/readme-1681/29-real-workflows.png)
 
-![内容表格与缩略图](docs/studio/media/readme-1671/30-content-table.png)
+![内容表格与缩略图](docs/studio/media/readme-1681/30-content-table.png)
 
-![手机筛选摘要](docs/studio/media/readme-1671/31-mobile-filter-summary.png)
+![手机筛选摘要](docs/studio/media/readme-1681/31-mobile-filter-summary.png)
 
 <details>
-<summary>167.1 · 连接、传输、筛选与案例 / Connections, transfers, filters and examples</summary>
+<summary>168.1 · 连接、传输、筛选与案例 / Connections, transfers, filters and examples</summary>
 
-![连接冲突与草稿 / Connection conflict and draft](docs/studio/media/readme-1671/32-connection-conflict-retains-draft.png)
+![连接冲突与草稿 / Connection conflict and draft](docs/studio/media/readme-1681/32-connection-conflict-retains-draft.png)
 
-![手动传输记录 / Manual transfer history](docs/studio/media/readme-1671/33-manual-transfer-history-retained.png)
+![手动传输记录 / Manual transfer history](docs/studio/media/readme-1681/33-manual-transfer-history-retained.png)
 
-![手机长筛选 / Long mobile filter](docs/studio/media/readme-1671/34-compact-mobile-filter-summary.png)
+![手机长筛选 / Long mobile filter](docs/studio/media/readme-1681/34-compact-mobile-filter-summary.png)
 
-![5000条合成任务历史 / 5000 synthetic task records](docs/studio/media/readme-1671/35-native-large-task-history.png)
+![5000条合成任务历史 / 5000 synthetic task records](docs/studio/media/readme-1681/35-native-large-task-history.png)
 
-![历史输入与案例复用 / Historical input and reuse](docs/studio/media/readme-1671/36-historical-inputs-and-reuse.png)
+![历史输入与案例复用 / Historical input and reuse](docs/studio/media/readme-1681/36-historical-inputs-and-reuse.png)
 
 </details>
 
 <details>
-<summary>167.1 · 本机只读、案例准备与匹配 / Read-only access, preparation and matching</summary>
+<summary>168.1 · 本机只读、案例准备与匹配 / Read-only access, preparation and matching</summary>
 
-![本机只读身份 / Local read-only access](docs/studio/media/readme-1671/37-readonly-identity-retained.png)
+![本机只读身份 / Local read-only access](docs/studio/media/readme-1681/37-readonly-identity-retained.png)
 
-![稳定的图片布局 / Stable image layout](docs/studio/media/readme-1671/38-stable-historical-gallery.png)
+![稳定的图片布局 / Stable image layout](docs/studio/media/readme-1681/38-stable-historical-gallery.png)
 
-![案例准备与停止 / Sample preparation and stop](docs/studio/media/readme-1671/39-preparing-example-with-stop.png)
+![案例准备与停止 / Sample preparation and stop](docs/studio/media/readme-1681/39-preparing-example-with-stop.png)
 
-![手机案例触控 / Mobile sample controls](docs/studio/media/readme-1671/40-mobile-case-touch-controls.png)
+![手机案例触控 / Mobile sample controls](docs/studio/media/readme-1681/40-mobile-case-touch-controls.png)
 
-![当前模型匹配与差异 / Current model matching and differences](docs/studio/media/readme-1671/41-current-case-matching.png)
+![当前模型匹配与差异 / Current model matching and differences](docs/studio/media/readme-1681/41-current-case-matching.png)
 
 </details>
 
 <details>
-<summary>167.1 · 连接取消、三语案例与输入匹配 / Cancellation, localized cases and input matching</summary>
+<summary>168.1 · 连接取消、三语案例与输入匹配 / Cancellation, localized cases and input matching</summary>
 
-![退出只处理当前身份 / Identity-scoped exit](docs/studio/media/readme-1671/42-identity-exit-scoped-key.png)
+![退出只处理当前身份 / Identity-scoped exit](docs/studio/media/readme-1681/42-identity-exit-scoped-key.png)
 
-![取消连接后继续编辑 / Continue after cancellation](docs/studio/media/readme-1671/43-connection-abort-unlocked.png)
+![取消连接后继续编辑 / Continue after cancellation](docs/studio/media/readme-1681/43-connection-abort-unlocked.png)
 
-![英文案例与字段 / English case and fields](docs/studio/media/readme-1671/44-localized-case-en-US.png)
+![英文案例与字段 / English case and fields](docs/studio/media/readme-1681/44-localized-case-en-US.png)
 
-![俄文案例与字段 / Russian case and fields](docs/studio/media/readme-1671/45-localized-case-ru-RU.png)
+![俄文案例与字段 / Russian case and fields](docs/studio/media/readme-1681/45-localized-case-ru-RU.png)
 
-![输入约束与合法回退 / Schema-compatible fallback](docs/studio/media/readme-1671/46-case-input-candidate-fallback.png)
+![输入约束与合法回退 / Schema-compatible fallback](docs/studio/media/readme-1681/46-case-input-candidate-fallback.png)
 
-![无匹配时保留手工编辑 / Editable unmatched case](docs/studio/media/readme-1671/47-case-input-requirements-explained.png)
+![无匹配时保留手工编辑 / Editable unmatched case](docs/studio/media/readme-1681/47-case-input-requirements-explained.png)
 
 </details>
 
-![当前工作区截图导览](docs/studio/media/readme-1671/current-workspace-tour.gif)
+<details>
+<summary>168.1 · 退出反馈、目录容错与就地重试 / Exit feedback, catalog isolation and retry</summary>
 
-[167.1实际操作录屏 MP4](docs/studio/media/studio-1671/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-1671/delivery-demo.gif) · [本次截图来源与摘要](docs/studio/research/studio-implementation/readme-gallery-1671.json)。上方导览GIF由截图组成；录屏使用合成接口响应，不代表真实LLM或GPU生成验收。
+![删除Key失败的提示与重试 / Saved-Key removal retry](docs/studio/media/readme-1681/48-key-removal-failure-retry.png)
+
+![编辑选择保留 / Editing selection retained](docs/studio/media/readme-1681/49-connection-selection-retained.png)
+
+![异常模型独立说明 / Unavailable model isolated](docs/studio/media/readme-1681/50-unavailable-model-isolated.png)
+
+![合法完整规格回退 / Legal preset fallback](docs/studio/media/readme-1681/51-legal-preset-fallback.png)
+
+![表单校验重试 / Form validation retry](docs/studio/media/readme-1681/52-case-form-validation-retry.png)
+
+![案例卡片重试 / Case card retry](docs/studio/media/readme-1681/53-case-card-validation-retry.png)
+
+</details>
+
+![当前工作区截图导览](docs/studio/media/readme-1681/current-workspace-tour.gif)
+
+[168.1实际操作录屏 MP4](docs/studio/media/studio-1681/delivery-demo.mp4) · [操作录屏 GIF](docs/studio/media/studio-1681/delivery-demo.gif) · [本次截图来源与摘要](docs/studio/research/studio-implementation/readme-gallery-1681.json)。上方导览GIF由截图组成；录屏使用合成接口响应，不代表真实LLM或GPU生成验收。
 
 ## 本轮修复与验收边界
 
-本轮01–05完成：退出连接精确处理当前身份保存的Key；首次目录连接可取消，网络及本机Schema等待停止后表单即可继续；自有音频/高级字段及案例文本完整三语，创建时保留文本快照，切换语言或恢复草稿不覆盖用户改稿；案例按实际输入Schema匹配，非法候选跳过并解释约束；当前授权且输入与规格完整匹配时优先历史模型。
+本轮01–05完成：退出后若保存的Key删除失败，明确说明刷新可能自动连接并允许按原身份重试，其他连接及作品保留；异常模型独立显示原因，不阻断设置及完整模型；异步A连接成功不重置后来选择的B；案例逐项检查授权完整规格并跳过不合法组合；案例卡片和表单提供就地校验重试，保留已有输入。
 
-06实际手机、07真实文字供应商仍待资源；响应式网页、合成协议和历史GPU案例不代替这两项验收。原API及存储合同保持原状。详见[文档58](docs/studio/58-连接取消与案例匹配优化.md)。
+06真实手机、07真实文字服务仍待资源；响应式窗口和合成接口不代替实际设备或供应商签收。原API和既有存储合同保留。见[文档60](docs/studio/60-连接退出反馈与目录容错优化.md)。
 
 ## 原生开发与静态部署
 
@@ -295,7 +312,7 @@ npm run build
 | --- | --- |
 | `web/` | 当前Web源码与静态构建 |
 | `docs/studio/` | 本项目文档、截图、演示和公开验收回执 |
-| [使用手册与完整截图59](docs/studio/59-当前系统使用手册与完整截图.md) | 当前167.1方案、全部截图、操作说明与边界 |
+| [使用手册与完整截图61](docs/studio/61-当前系统使用手册与完整截图.md) | 当前168.1方案、全部截图、操作说明与边界 |
 | [全站统一交付48](docs/studio/48-全站工作区一体化修复.md) | 162.2准确实现、构建与公网验收 |
 | [迭代约束](docs/studio/20261201迭代文档.md) / [使用与实现46](docs/studio/46-20261201迭代实现与交付.md) | 需求边界、内容流程与原有实现依据 |
 | [API与部署21](docs/studio/21-独立画布部署与使用.md) / [进度10](docs/studio/10-开发进度与交付记录.md) | 既有接口及历史交付 |

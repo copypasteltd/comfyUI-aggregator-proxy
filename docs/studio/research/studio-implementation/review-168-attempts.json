@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "scope": "Intermediate checks and final source-bound acceptance are separated. Native profiles and synthetic storage/catalog/validation errors only. No original API changes or real provider requests.",
+  "attempts": [
+    {
+      "file": ".local/studio168/chromium1/report.json",
+      "sha256": "3834361f0c1e320055d903503d1959108771c45808e501d4d0d06af48c11e490",
+      "passed": false,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "checks": 48,
+      "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '重试移除保存的 Key', exact: true })\u001b[22m\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/chromium2/report.json",
+      "sha256": "8a313d675ebbfc2de5a050e90f2a84a079935bf3a7cfeda9117c7834cadbb643",
+      "passed": true,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "checks": 55,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/firefox1/report.json",
+      "sha256": "2e52d92c342ceeac3eca239cd70d67fafb710572f826e491280c27629f406c64",
+      "passed": false,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "checks": 49,
+      "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.studio-model-drawer.ant-drawer-open').getByText('缺少受支持的模型用法说明', { exact: true }) to be visible\u001b[22m\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/firefox2/report.json",
+      "sha256": "d6a5b39252623d476f1b542e5b723d784017bbce1f0074311f8c8f6bb9b60a75",
+      "passed": true,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "checks": 54,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/key-diagnostic/report.json",
+      "sha256": "fdd0843611dec1f5cd0f2f82c61e1a969502c684f8e4eeaf9f34b297cb5dc3b9",
+      "passed": false,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "checks": 0,
+      "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '重试移除保存的 Key', exact: true })\u001b[22m\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/public1/report.json",
+      "sha256": "767fd8b3b7e72056e23d3405d8e68610c3f05e13210ba593981b0a20073b11fb",
+      "passed": false,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "checks": 42,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 4\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/public2/report.json",
+      "sha256": "dbcf2f9354542d4ea68e003bca556162262c98749f2a1bb6f75a15eeb05dd434",
+      "passed": false,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "checks": 42,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 4\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/public3/report.json",
+      "sha256": "ef68523a1d010d427ccf123f06d060baac76f87034c7e282843165fdf425308c",
+      "passed": true,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "checks": 54,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/review-debug2/report.json",
+      "sha256": "1da8c986285f257f54feef7a33a5aee5f77a74c5d88fdcc41ad1dc019a12ec10",
+      "passed": false,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "checks": 4,
+      "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.studio-composer').getByText('Synthetic 168 validation fault', { exact: true }) to be visible\u001b[22m\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio168/review-debug3/report.json",
+      "sha256": "f93c8ddf24c0249a1370eb9f7db2fffc0b3703bb5baa0596dfa0e59ced95f98f",
+      "passed": true,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "checks": 5,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    }
+  ],
+  "builds": [
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T18-43-54-557Z.json",
+      "passed": true,
+      "unit_tests": 412,
+      "failure": null,
+      "source_sha256": "828d3a2790ecb72b0d1c9cbda3d133bfcc691c125e92f75b8a89905d8ad6c7cf",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 5.08,
+          "log_sha256": "194621235130dd36e67b5f57ffc2be8fcc824bc0b11e977327ba91fe24a46c96"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 22.77,
+          "log_sha256": "205c9704f03a3f18d684084e0d79d62bb2fadefe1d29d4d8b4ede42c5c9e0b59"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 154.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 203.289,
+          "log_sha256": "3ed0af8dd9b22eb54b3de39f1bfa56a047154e5b2aa9056c612782ef8b39d344"
+        }
+      ]
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T18-59-23-873Z.json",
+      "passed": true,
+      "unit_tests": 412,
+      "failure": null,
+      "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 3.018,
+          "log_sha256": "194621235130dd36e67b5f57ffc2be8fcc824bc0b11e977327ba91fe24a46c96"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 9.362,
+          "log_sha256": "37da38a20362753fe9ac18bd85947f659d31db758aae23c74668b691a3d4c3b8"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 21.708,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 28.901,
+          "log_sha256": "b2b1e888db8741f86cb0ef5f314599f909f29c65102f2928723eebe72efc5e8e"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "scope": "Native acceptance selectors only; product behavior unchanged during debugging",
+      "details": [
+        "Chromium retained a loading-image prefix in the retry button accessible name after screenshot animation completion; match the actual name suffix and continue checking the native persisted keys and live client.",
+        "Ant Design Drawer className belongs to its panel section, under the open root. Locate that actual hierarchy.",
+        "Fault text shares its alert description with guidance. Locate the visible retry button inside the alert containing the injected fault, rather than requiring a separate exact text element."
+      ],
+      "public_gallery_correction": {
+        "tool": "docs/tools/verify_studio_public_168.mjs",
+        "shared_runner": "infinite-canvas/web/scripts/studio-workspace-166-checks.mjs",
+        "detail": "Wait for lazy-gallery content before the unchanged exact count of four. The frozen product/build is read-only; only verification readiness is adjusted and recorded in the public report."
+      },
+      "failed_attempts_retained": true,
+      "final_exact_build_acceptance_required": true
+    }
+  ],
+  "virtualization_used": false,
+  "physical_phone_acceptance": false,
+  "real_text_provider_acceptance": false
+}

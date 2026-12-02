@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "release_id": "canvas-20261203.168.1",
+  "at": "2026-12-02T19:31:47.321452+00:00",
+  "origin": "http://43.165.167.179:39445",
+  "api_origin": "https://gen.sub2share.xyz",
+  "source_revision": "8c2d5d5de3fd6bb36b89bb221f2c404f91c089a9",
+  "source_sha256": "38bca3a38570484f714a9f40e8476fa5115656f4171b5350f5e9cbdf281dcbd2",
+  "manifest_sha256": "236e98acfb58444e88afcf8850bb112baec791a599d1642a3e018caa61924ebe",
+  "package_sha256": "e8a2c5faba686777f996e722fd9159aa8964cb6cb3bd3af148822683245538f1",
+  "static_files_verified": 119,
+  "storage_contract": {
+    "format_version": 1,
+    "journal": {
+      "name": "comfy-aggregator-studio:journal",
+      "version": 5
+    },
+    "document_record": 1,
+    "task_record": 1,
+    "upload_record": 1,
+    "result_record": 1,
+    "controlled_media_record": 1,
+    "editor_record": 1,
+    "editor_marker_versions": [
+      1,
+      2
+    ],
+    "project_archive": 3
+  },
+  "unit_tests": 412,
+  "layout_checks": {
+    "chromium": 120,
+    "firefox": 60,
+    "public_chromium": 120
+  },
+  "workspace_checks": {
+    "chromium": 288,
+    "firefox": 144,
+    "public_chromium": 288
+  },
+  "maintenance_checks": {
+    "chromium": 24,
+    "firefox": 12,
+    "public_chromium": 24
+  },
+  "historical_workflow_samples": {
+    "generated_on": "2026-10-29",
+    "source_evidence": "live-media-131.json",
+    "scope": "Authorized project-owned historical acceptance samples; no new GPU requests; mesh is explicitly a display derivative. Original media retained privately.",
+    "cases": [
+      {
+        "mode": "image",
+        "model": "comfy-3080-image-lustify-krea2",
+        "file": "image.png",
+        "bytes": 965536,
+        "sha256": "f554fa6b2d39dd9384bddf9689ce1c352a3b30d6f8619cb0b19c014129ab181c",
+        "original_sha256": "f554fa6b2d39dd9384bddf9689ce1c352a3b30d6f8619cb0b19c014129ab181c",
+        "original_bytes": 965536,
+        "specification": {
+          "width": 1024,
+          "height": 1024
+        },
+        "derived_preview": false
+      },
+      {
+        "mode": "text-video",
+        "model": "comfy-5070-video-h3",
+        "file": "text-video.mp4",
+        "bytes": 59009,
+        "sha256": "48125306dc14b0c0d02be43861753c2dc2a73f39dc42d00fd8a071213615b02b",
+        "original_sha256": "48125306dc14b0c0d02be43861753c2dc2a73f39dc42d00fd8a071213615b02b",
+        "original_bytes": 59009,
+        "specification": {
+          "width": 512,
+          "height": 288,
+          "duration_milliseconds": 1625
+        },
+        "derived_preview": false
+      },
+      {
+        "mode": "model3d",
+        "model": "comfy-3080-3d-trellis2",
+        "file": "mesh-preview.glb",
+        "bytes": 6434380,
+        "sha256": "88590188867c3015fee4057cd5a17efe9940e7b2cf0b78a521093ea896ec9031",
+        "original_sha256": "bd9deb3277ad6b83f2d19d07df73510d8b9998b4ac88733dd8483a07163f5db2",
+        "original_bytes": 76942864,
+        "specification": {
+          "format": "glb",
+          "mesh_count": 1,
+          "has_textures": false,
+          "vertex_count": 1597077,
+          "texture_count": 0,
+          "material_count": 1,
+          "triangle_count": 3217656
+        },
+        "derived_preview": true
+      },
+      {
+        "mode": "audio",
+        "model": "comfy-3080-music-yue2",
+        "file": "audio.flac",
+        "bytes": 2233080,
+        "sha256": "caf2aa62e1903d7b5c4b068253f0b764536e5a19acd014b66b44d809e89d3a84",
+        "original_sha256": "caf2aa62e1903d7b5c4b068253f0b764536e5a19acd014b66b44d809e89d3a84",
+        "original_bytes": 2233080,
+        "specification": {
+          "codec": "flac",
+          "channels": 2,
+          "container": "flac",
+          "sample_rate": 48000,
+          "duration_milliseconds": 29952
+        },
+        "derived_preview": false
+      }
+    ]
+  },
+  "synthetic_jobs_per_engine": 5,
+  "real_llm_posts": 0,
+  "real_gpu_posts": 0,
+  "dependency_audit_remaining": 0,
+  "api_unchanged_during_static_publication": true,
+  "configuration_written": false,
+  "services_restarted": false,
+  "public_verification_adjustments": [
+    {
+      "file": "studio-workspace-166-checks.mjs",
+      "original_sha256": "4f59537e0d3c7c48ad6b55fe6e2f498b8c8b3e4ed5c053d6da13d5fe1abc249e",
+      "executed_sha256": "d04b37c76027503e46b1f0740a046c9dc2477c3588012e700a367bb1244ac7da",
+      "added_waits": [
+        "await page.locator('.studio-workflow-gallery').getByText('连接服务后，自动匹配已授权模型与合法规格。',{exact:true}).first().waitFor();",
+        "await gallery.locator('figure').first().waitFor();",
+        "await figure.waitFor();"
+      ],
+      "original_assertion_unchanged": true,
+      "product_or_frozen_build_modified": false,
+      "scope": "Wait for lazy gallery content before busy-state observation and the original exact four-item assertions. No timeout or product change."
+    }
+  ],
+  "public_verifier": {
+    "file": "docs/tools/verify_studio_public_168.mjs",
+    "sha256": "6af5162f8a0ee54cfc95c3e96d8da358fd75464a65fd09d21da025fe5a09483e"
+  },
+  "browser_resources_closed": true,
+  "virtualization_used": false,
+  "recovery_release": "canvas-20261203.168.0",
+  "recovery_performed": false,
+  "routes": {
+    "/studio/": 200,
+    "/studio/desk": 200,
+    "/studio/desk/": 200,
+    "/studio/desk?view=content": 200,
+    "/studio/desk?view=schedule": 200,
+    "/studio/desk?view=insights": 200,
+    "/studio/desk?view=styles": 200,
+    "/studio/canvas": 200,
+    "/studio/models": 200,
+    "/studio/models/": 200,
+    "/studio/tasks": 200,
+    "/studio/assets": 200,
+    "/studio/library": 200,
+    "/studio/config": 200,
+    "/studio/config?tab=writing": 200,
+    "/studio/config?tab=appearance": 200,
+    "/studio/config?tab=data": 200,
+    "/studio/storage": 200,
+    "/studio/task-access": 200,
+    "/studio/canvas/integration-route": 200,
+    "/v1/models": 404,
+    "/admin/": 404,
+    "/internal/v1/register": 404,
+    "/api/agents": 404
+  },
+  "evidence": {
+    "clean_install": {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-01T15-36-37-790Z.json",
+      "sha256": "a17aa80293b387d963410c881f9abe45fdbe3c3b0b0b413fd4dff14362688a93"
+    },
+    "build": {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T18-59-23-873Z.json",
+      "sha256": "802abe05b5a55b519707f6826f09862c21d5a48047cd4a59e8ec92468108bbde"
+    },
+    "package": {
+      "file": "docs/research/studio-implementation/independent-package-1681.json",
+      "sha256": "2474873d5409a30af170b4475783c146cffdf5ce5659d7d9b6bdf49c8bf1ffb7"
+    },
+    "chromium": {
+      "file": "docs/research/studio-implementation/delivery-1681-chromium.json",
+      "sha256": "8a313d675ebbfc2de5a050e90f2a84a079935bf3a7cfeda9117c7834cadbb643"
+    },
+    "firefox": {
+      "file": "docs/research/studio-implementation/delivery-1681-firefox.json",
+      "sha256": "d6a5b39252623d476f1b542e5b723d784017bbce1f0074311f8c8f6bb9b60a75"
+    },
+    "public_chromium": {
+      "file": "docs/research/studio-implementation/delivery-1681-public.json",
+      "sha256": "ef68523a1d010d427ccf123f06d060baac76f87034c7e282843165fdf425308c"
+    },
+    "dependencies": {
+      "file": "docs/research/studio-implementation/dependency-review-160.json",
+      "sha256": "0425022576a11d30699b2c4c42b8f2b7ec74f152bab5927edd6f893687659619"
+    },
+    "task_performance": {
+      "file": "docs/research/studio-implementation/task-performance-1651.json",
+      "sha256": "78ed65c7d1b5b4063c47e942250da2c22769d1f42ad78a362342fad603bda084"
+    },
+    "media": {
+      "file": "docs/research/studio-implementation/media-1681.json",
+      "sha256": "5116d4b503c5e2269874b2c057de7befa66b0aa41044e023b408dcf6966ba601"
+    },
+    "gallery": {
+      "file": "docs/research/studio-implementation/readme-gallery-1681.json",
+      "sha256": "b8598ca23624d3b22d5ec9809f8030f06d3d2281f7937ad48b45f8671d26bdf7"
+    },
+    "api_boundary": {
+      "file": "docs/research/studio-implementation/independent-api-boundary-570e6f25993f4c4e8f9841fa4e24ffb2.json",
+      "sha256": "7e46d804ccd6383d55b67f4d5d578c3022dab23de2c5f7f2f1164cb747f1374f"
+    }
+  },
+  "scope": "Independent Web creator desk. Real native stores and public static files; synthetic writing/media API requests only. Workflow samples reuse authorized historical outputs, with the simplified mesh explicitly labeled. Not user sign-off, real configured LLM, all-model GPU/fleet or physical iOS/Android/Safari acceptance. Pinned upstream CSS and measured same-browser styles are checked; full pixel identity and physical mobile are not claimed. Original Blob/journal-v5 contracts are retained."
+}

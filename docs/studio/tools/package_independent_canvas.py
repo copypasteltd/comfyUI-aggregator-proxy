@@ -131,7 +131,7 @@ def main():
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
         assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox'
-    if release in {'canvas-20261202.162.1', 'canvas-20261202.162.2', 'canvas-20261202.163.1', 'canvas-20261202.164.1', 'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1'}:
+    if release in {'canvas-20261202.162.1', 'canvas-20261202.162.2', 'canvas-20261202.163.1', 'canvas-20261202.164.1', 'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1', 'canvas-20261203.168.1'}:
         assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer'}
         assert browser['build_report'] == build_path.relative_to(ROOT).as_posix()
         assert browser['browser_engine'] == 'chromium' and len(browser['layout_checks']) == 120 and len(browser['workspace_checks']) == 288
@@ -150,7 +150,7 @@ def main():
             assert checked['release'] == '163.1' and len(checked['checks']) >= 25
             assert checked['review_163']['additional_generation_submissions'] == 0
             assert checked['review_163']['previews']['retained_after_leaving'] == 0
-    if release in {'canvas-20261202.164.1', 'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1'}:
+    if release in {'canvas-20261202.164.1', 'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1', 'canvas-20261203.168.1'}:
         for checked in [browser, iteration_reports['pointer'][1]]:
             assert checked['release'] == release.split('.', 1)[1] and len(checked['checks']) >= 32
             assert checked['review_163']['additional_generation_submissions'] == checked['review_164']['additional_generation_submissions'] == 0
@@ -159,7 +159,7 @@ def main():
             assert checked['review_164']['table']['mounted_rows'] == 12
             assert checked['review_164']['table']['mode_sort_page_retained']
             assert len(checked['info_alert_contrast']) == 2 and all(row['ratio'] >= 4.5 for row in checked['info_alert_contrast'])
-    if release in {'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1'}:
+    if release in {'canvas-20261202.165.1', 'canvas-20261202.166.1', 'canvas-20261203.167.1', 'canvas-20261203.168.1'}:
         for checked in [browser, iteration_reports['pointer'][1]]:
             review = checked['review_165']
             assert review['additional_generation_submissions'] == review['real_gpu_posts'] == 0
@@ -168,7 +168,7 @@ def main():
             assert review['filters']['full_value_retained'] and review['filters']['compact_height'] <= 52
             assert review['native_history']['synthetic_added'] == 5000 and review['native_history']['mounted_task_cards'] == 12
             assert all(review['examples'].values())
-    if release in {'canvas-20261202.166.1', 'canvas-20261203.167.1'}:
+    if release in {'canvas-20261202.166.1', 'canvas-20261203.167.1', 'canvas-20261203.168.1'}:
         for checked in [browser, iteration_reports['pointer'][1]]:
             review = checked['review_166']
             assert all(review['readonly_identity'].values()) and all(review['preparation'].values())
@@ -177,11 +177,17 @@ def main():
             assert review['matching']['current_models_visible'] == 4 and review['matching']['disconnected_explanation']
             assert review['matching']['initialization_blocks_edit_and_submit'] and review['matching']['closed_form_stays_closed_after_result']
             assert review['additional_generation_submissions'] == review['real_gpu_posts'] == 0
-    if release == 'canvas-20261203.167.1':
+    if release in {'canvas-20261203.167.1', 'canvas-20261203.168.1'}:
         for checked in [browser, iteration_reports['pointer'][1]]:
             review = checked['review_167']
             assert all(review['key_scope'].values()) and all(review['cancellation'].values()) and all(review['matching'].values())
             assert len(review['localization']) == 2 and all(all(value for name, value in row.items() if name != 'locale') for row in review['localization'])
+            assert review['additional_generation_submissions'] == review['real_gpu_posts'] == 0
+    if release == 'canvas-20261203.168.1':
+        for checked in [browser, iteration_reports['pointer'][1]]:
+            review = checked['review_168']
+            assert all(review['key_removal'].values()) and all(review['catalog'].values()) and all(review['selection'].values())
+            assert all(review['presets'].values()) and all(review['retry'].values())
             assert review['additional_generation_submissions'] == review['real_gpu_posts'] == 0
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build

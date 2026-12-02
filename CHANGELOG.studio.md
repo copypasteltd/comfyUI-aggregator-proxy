@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 168.1 · 退出反馈与目录容错 / Exit feedback and catalog recovery
+
+本轮01–05完成：退出后若保存的Key删除失败，明确说明刷新可能自动连接并允许按原身份重试，其他连接及作品保留；异常模型独立显示原因，不阻断设置及完整模型；异步A连接成功不重置后来选择的B；案例逐项检查授权完整规格并跳过不合法组合；案例卡片和表单提供就地校验重试，保留已有输入。 412项单元、1080组布局、119个公网文件通过；文档60/61、70张截图与MP4/GIF同步更新，06/07待资源。
+
+Items 01–05 are complete: failed saved-Key removal is explicit and retryable for the original identity, retaining other connections and work; unavailable models are isolated without blocking settings or complete models; A completing its connection retains the newer editing choice of B; examples check each authorized full preset and skip invalid combinations; case cards and forms retry validation in place with existing input retained.
+
 ## 167.1 · 连接取消与案例匹配 / Connection cancellation and case matching
 
 本轮01–05完成：退出连接精确处理当前身份保存的Key；首次目录连接可取消，网络及本机Schema等待停止后表单即可继续；自有音频/高级字段及案例文本完整三语，创建时保留文本快照，切换语言或恢复草稿不覆盖用户改稿；案例按实际输入Schema匹配，非法候选跳过并解释约束；当前授权且输入与规格完整匹配时优先历史模型。 402项单元、1080组布局、119个公网文件通过。06/07待资源；文档58/59、64张截图及MP4/GIF同步更新。
