@@ -75,7 +75,7 @@ export async function verifyWorkspace167({page,goto,shot,report,check,context,ne
     await page.locator('.dsh-rail-language').selectOption('zh-CN');await goto('config');
     const originalModels=structuredClone(api.state.models),originalCapabilities=structuredClone(api.state.capabilities),historical='comfy-3080-image-lustify-krea2';
     const restrict=model=>{model.usage.request_schema.properties.input.properties.prompt.maxLength=20;model.usage.example_request.input.prompt='Short valid prompt';api.state.changeRelease(model.id);};
-    const refresh=async()=>{await goto('config');await page.getByRole('button',{name:'刷新目录',exact:true}).click();await observe(async()=>!(await name.isDisabled()));await goto('library');await page.locator('.studio-workflow-gallery > summary').click();await observe(async()=>await page.locator('.studio-workflow-gallery .studio-example-availability[aria-busy=true]').count()===0);};
+    const refresh=async()=>{await goto('config');await page.getByRole('button',{name:'刷新目录',exact:true}).click();await observe(async()=>!(await name.isDisabled()));await goto('library');await page.locator('.studio-workflow-gallery > summary').click();await page.locator('.studio-workflow-gallery figure').first().waitFor();await observe(async()=>await page.locator('.studio-workflow-gallery .studio-example-availability[aria-busy=true]').count()===0);};
     try {
         await refresh();const imageCase=page.locator('.studio-workflow-gallery figure').first(),summary=imageCase.locator('.studio-example-availability');
         assert((await summary.innerText()).includes('历史请求参数与当前规格一致'));assert((await summary.innerText()).includes('1024x1024'));
