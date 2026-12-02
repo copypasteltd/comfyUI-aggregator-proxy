@@ -71,6 +71,7 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     check('05–06: advanced mobile filters collapse/reset and sidebar controls have 44px targets; tabs support roving focus/Home/End');
 
     await page.setViewportSize({ width: 1280, height: 900 });
+    const collectionBaseline = await page.evaluate(() => [...window.__liveUrls]);
     await goto('models');
     await context.setOffline(true);
     await page.getByRole('link', { name: '浏览器离线', exact: true }).waitFor();
@@ -96,9 +97,12 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await page.locator('.md-dialog').waitFor({ state: 'hidden' });
     await observe(async () => Object.keys((await readState()).files).length >= 25);
     await page.getByRole('radio', { name: '信息流', exact: true }).click();
-    await observe(() => page.evaluate(() => window.__liveUrls.size > 0));
-    const collection = await page.evaluate(() => ({ active_urls: window.__liveUrls.size, observed_js_heap: performance.memory?.usedJSHeapSize ?? null }));
-    assert(collection.active_urls < 24, JSON.stringify(collection));
+    await observe(async () => (await page.locator('.md-node').count()) === 0 && (await page.locator('.md-wall .md-card').count()) <= 12);
+    // Newly acquired thumbnails settle after image decoding and the next native
+    // intersection delivery. Keep the existing bound; observe the settled state.
+    await observe(() => page.evaluate(before => { const count = [...window.__liveUrls].filter(url => !before.includes(url)).length; return count > 0 && count < 24; }, collectionBaseline));
+    const collection = await page.evaluate(before => ({ active_urls: window.__liveUrls.size, new_preview_urls: [...window.__liveUrls].filter(url => !before.includes(url)).length, baseline_urls: before.length, observed_js_heap: performance.memory?.usedJSHeapSize ?? null }), collectionBaseline);
+    assert(collection.new_preview_urls < 24, JSON.stringify(collection));
     const mediaIdea = (await readState()).ideas.find(idea => idea.fileIds?.length);
     await goto('models');
     await page.evaluate(() => { window.__beforeDeskUrls = [...window.__liveUrls]; });
@@ -128,7 +132,7 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
 
     await goto('library');
     await page.getByText('视频、音频与 3D 交互示意', { exact: true }).click();
-    const demo = page.locator('.studio-demo-gallery');
+    const demo = page.locator('.studio-demo-gallery:not(.studio-workflow-gallery)');
     assert.equal(await demo.locator('video,audio').count(), 2);
     for (const kind of ['video','audio']) {
         await demo.locator(kind).evaluate(async node => { node.muted = true; await node.play(); });

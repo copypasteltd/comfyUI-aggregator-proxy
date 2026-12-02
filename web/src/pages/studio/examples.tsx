@@ -20,18 +20,33 @@ const sampleUrl = (name: string) => `${import.meta.env.BASE_URL}examples/${name}
 const demoUrl = (name: string) => `${import.meta.env.BASE_URL}studio-demos/${name}`;
 const DemoModelViewer = lazy(() => import("@/components/studio-model3d-viewer"));
 
-function DemoModel() {
+function DemoModel({ url = demoUrl("geometry.glb"), label = s("查看 3D 示意") }: { url?: string; label?: string }) {
     const [load, setLoad] = useState(false), [data, setData] = useState<ArrayBuffer>(), [error, setError] = useState("");
     useEffect(() => {
         if (!load) return;
         const controller = new AbortController();
-        void fetch(demoUrl("geometry.glb"), { credentials: "omit", signal: controller.signal }).then(async response => {
+        void fetch(url, { credentials: "omit", signal: controller.signal }).then(async response => {
             if (!response.ok) throw new Error(s("示意文件暂时无法读取，请重试"));
             const bytes = await response.arrayBuffer(); controller.signal.throwIfAborted(); setData(bytes);
         }).catch(reason => { if (!controller.signal.aborted) { setError(reason.message); setLoad(false); } });
         return () => controller.abort();
-    }, [load]);
-    return <>{error && <p role="alert">{s(error)}</p>}{data ? <Suspense fallback={<p role="status">{s("正在解析三维原件…")}</p>}><DemoModelViewer data={data} /></Suspense> : <Button loading={load} onClick={() => { setError(""); setLoad(true); }}>{s("查看 3D 示意")}</Button>}</>;
+    }, [load, url]);
+    return <>{error && <p role="alert">{s(error)}</p>}{data ? <Suspense fallback={<p role="status">{s("正在解析三维原件…")}</p>}><DemoModelViewer data={data} /></Suspense> : <Button loading={load} onClick={() => { setError(""); setLoad(true); }}>{label}</Button>}</>;
+}
+
+function WorkflowGallery() {
+    const [open, setOpen] = useState(false);
+    const url = (file: string) => `${import.meta.env.BASE_URL}workflow-examples/${file}`;
+    return <details className="studio-demo-gallery studio-card studio-workflow-gallery" onToggle={event => setOpen(event.currentTarget.open)}>
+        <summary>{s("真实工作流案例 · 图片、视频、音频与 3D")}</summary>
+        <p className="studio-note">{s("项目自有机器人验收素材，生成于 2026-10-29；用于理解输入和输出。当前可用模型及规格以实时目录为准，打开预览不会发起生成。")}</p>
+        {open && <div className="studio-demo-grid">
+            <figure><img loading="lazy" src={url("image.png")} alt={s("真实生成的白色机器人")} /><figcaption><b>{s("文生图")}</b><code>comfy-3080-image-lustify-krea2</code><p>{s("输入：机器人产品摄影描述；输出：1024×1024 PNG。")}</p></figcaption></figure>
+            <figure><video controls playsInline preload="none" src={url("text-video.mp4")} aria-label={s("真实工作流视频案例")} /><figcaption><b>{s("文生视频")}</b><code>comfy-5070-video-h3</code><p>{s("输入：机器人动作描述；输出：512×288 MP4，1.625 秒。")}</p></figcaption></figure>
+            <figure><audio controls preload="none" src={url("audio.flac")} aria-label={s("真实工作流音乐案例")} /><figcaption><b>{s("Workflow 音乐")}</b><code>comfy-3080-music-yue2</code><p>{s("输入：音乐工作流描述；输出：48 kHz 双声道 FLAC，约 30 秒。")}</p></figcaption></figure>
+            <figure><img loading="lazy" src={url("image.png")} alt={s("图片转 3D 的输入参考")} /><DemoModel url={url("mesh-preview.glb")} label={s("加载 3D 案例预览（6.1 MiB）")} /><figcaption><b>{s("图片转 3D")}</b><code>comfy-3080-3d-trellis2</code><p>{s("输入：上方机器人图片；输出：GLB 网格。这里展示简化预览，并非 73.4 MiB 原始文件；不含纹理。")}</p></figcaption></figure>
+        </div>}
+    </details>;
 }
 
 function DemoGallery() {
@@ -83,7 +98,7 @@ export default function StudioExamplesPage() {
         <header className="studio-page-heading"><span className="li-lab">{s("开始创作")}</span><h1>{s("从一个案例开始")}</h1><p>{s("选择创作方向，打开带有描述和参考素材的独立画布。你可以自由修改；确认表单并点击“创建任务”后，才会调用生成服务。")}</p></header>
         {error && <Alert role="alert" type="error" showIcon title={s("案例尚未打开")} description={s(error)} />}
         <p className="studio-note">{s("示例图片用于演示输入，不是本次生成效果。模型、规格和参考角色来自当前连接；未连接时也可打开案例画布。")}</p>
-        <DemoGallery />
+        <WorkflowGallery /><DemoGallery />
         <section className="studio-examples-grid" aria-label={s("预设案例")}>
             {localizedStudioExamples().map((example) => {
                 const model = catalog && exampleModel(example, catalog);

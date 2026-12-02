@@ -3,7 +3,7 @@ import { useDeskFocusReturn } from '../use-desk-ui'
 import { deskDraftOwner, previousDeskDraftOwner, readTextDrafts, saveTextDraft, removeTextDraft } from '@/services/desk-drafts'
 // 通用小组件：图标、按钮、对话框、提示。
 import React from 'react'
-import { setDesk, undo, useDesk } from './desk.js'
+import { getDesk, setDesk, undo, useDesk } from './desk.js'
 import { t } from './i18n.js'
 
 const PATHS = {
@@ -175,6 +175,11 @@ export function FormDialog() {
 
 export function Toast() {
   const toast = useDesk(s => s.toast)
+  React.useEffect(() => {
+    if (!toast || toast.error || toast.undo) return
+    const timer = setTimeout(() => { if (getDesk().toast === toast) setDesk({ toast: null }) }, 5000)
+    return () => clearTimeout(timer)
+  }, [toast])
   if (!toast) return null
   return (
     <div key={toast.key} className={`md-toast ${toast.error ? 'is-error' : ''}`} role={toast.error ? 'alert' : 'status'}>

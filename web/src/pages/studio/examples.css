@@ -10,3 +10,7 @@
 .studio-example-card > button { align-self: start; }
 @media (max-width: 1050px) { .studio-examples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .studio-examples-grid { grid-template-columns: 1fr; } }
+.studio-workflow-gallery .studio-demo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.studio-workflow-gallery img { max-width:100%; width:100%; max-height:300px; object-fit:contain; border-radius:12px; }
+.studio-workflow-gallery code { display:block; overflow-wrap:anywhere; }
+@media (max-width:760px) { .studio-workflow-gallery .studio-demo-grid { grid-template-columns:minmax(0,1fr); } }

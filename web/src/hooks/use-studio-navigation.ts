@@ -12,7 +12,7 @@ export function useStudioNavigation() {
     const { locale } = useStudioTranslation();
     const previousPath = useRef(location.pathname);
     const identity = useStudioStore(state => (state.client || state.localIdentity)?.fingerprint || "local");
-    const dirty = useStudioSettingsDrafts(state => Boolean(state.writing || state.media));
+    const dirty = useStudioSettingsDrafts(state => Boolean(state.writing || Object.keys(state.mediaByProfile).length || state.pending.writing || state.pending.media));
     useEffect(() => {
         if (!dirty) return;
         const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };

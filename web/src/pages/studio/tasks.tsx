@@ -1,7 +1,8 @@
-import StudioFilters from "@/components/studio-filters";
+import StudioFilters, { activeFilter } from "@/components/studio-filters";
 import { useStudioViewState } from "@/hooks/use-studio-view-state";
 import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { taskListRefresh } from "@/lib/studio-task-refresh";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Alert, App, Button, Empty, Input, Pagination, Popconfirm, Select, Tag } from "antd";
 import { Download, ExternalLink, RefreshCw, Square } from "lucide-react";
@@ -32,12 +33,16 @@ export default function TasksPage() {
     const [tasks, setTasks] = useState<Intent[]>([]);
     const [error, setError] = useState("");
     const [busy, setBusy] = useState<string[]>([]);
-    const load = useCallback(async () => {
-        if (!identity) { setTasks([]); return; }
-        try { const result = await localTasks(identity); const current = useStudioStore.getState(); if ((current.client || current.localIdentity || current.profiles.find(profile => profile.id === current.activeProfileId)) === identity) { setTasks(result); setError(""); } }
-        catch (reason) { setError(reason instanceof Error ? reason.message : s("任务读取失败")); }
+    const refresh = useRef<ReturnType<typeof taskListRefresh<Intent>> | undefined>(undefined);
+    const load = () => refresh.current?.request();
+    useEffect(() => {
+        setTasks([]); setError("");
+        if (!identity) return;
+        const current = taskListRefresh(ids => localTasks(identity, ids), rows => { setTasks(rows); setError(""); }, reason => setError(reason instanceof Error ? reason.message : s("任务读取失败")));
+        refresh.current = current; void current.request();
+        const unsubscribe = subscribeStudioTasks(change => void current.request(change));
+        return () => { unsubscribe(); current.close(); if (refresh.current === current) refresh.current = undefined; };
     }, [identity]);
-    useEffect(() => { void load(); return subscribeStudioTasks(() => void load()); }, [load]);
     const action = async (id: string, work: () => Promise<unknown>) => {
         setBusy((ids) => [...ids, id]);
         try { await work(); }
@@ -56,7 +61,14 @@ export default function TasksPage() {
             {error && <Alert title={s(error)} type="error" showIcon />}
             {!client && <Alert type="info" showIcon title={s("本机任务记录仍保留")} description={s("这里只显示本机最后记录的状态。查询、取消和取件需要恢复原连接，不会自动补发任务。")} />}
             {client && <BatchOverview tasks={tasks} />}
-            <StudioFilters count={[search, status !== "all", model !== "all", project !== "all", period !== "all", groupBy !== "none"].filter(Boolean).length} reset={() => { setSearch(""); setStatus("all"); setModel("all"); setProject("all"); setPeriod("all"); setGroupBy("none"); setPage(1); }}><Input.Search aria-label={s("搜索任务")} value={search} onChange={(event) => changeFilter(setSearch)(event.target.value)} placeholder={s("搜索任务编号、模型或创作内容")} allowClear /><Select aria-label={s("任务状态")} value={status} onChange={changeFilter(setStatus)} options={[{ value: "all", label: s("全部状态") }, ...[...new Set(tasks.map((item) => item.job?.status || item.stage))].map((value) => ({ value, label: s(jobStatusLabels[value]) || ({ prepared: s("未发送"), unknown: s("原提交待核对") } as Record<string, string>)[value] || value }))]} /><Select aria-label={s("筛选模型")} showSearch value={model} onChange={changeFilter(setModel)} options={[{ value: "all", label: s("全部模型") }, ...[...new Set(tasks.map(taskModel))].map((value) => ({ value, label: value }))]} /><Select aria-label={s("筛选画布")} value={project} onChange={changeFilter(setProject)} options={[{ value: "all", label: s("全部画布") }, ...projects.map((item) => ({ value: item.id, label: item.title }))]} /><Select aria-label={s("任务分组")} value={groupBy} onChange={changeFilter(setGroupBy)} options={[{ value: "none", label: s("按时间展示") }, { value: "status", label: s("按状态分组") }, { value: "model", label: s("按模型分组") }, { value: "project", label: s("按画布分组") }]} /><Select aria-label={s("任务时间")} value={period} onChange={changeFilter(setPeriod)} options={[{ value: "all", label: s("全部时间") }, { value: "1", label: s("最近一天") }, { value: "7", label: s("最近一周") }, { value: "30", label: s("最近一个月") }]} /></StudioFilters>
+            <StudioFilters active={[
+...activeFilter('search', s('搜索任务') + ': ' + search, Boolean(search), () => { setSearch(''); setPage(1); }),
+...activeFilter('status', s(jobStatusLabels[status]) || ({ prepared: s('未发送'), unknown: s('原提交待核对') } as Record<string,string>)[status] || status, status !== 'all', () => { setStatus('all'); setPage(1); }),
+...activeFilter('model', model, model !== 'all', () => { setModel('all'); setPage(1); }),
+...activeFilter('project', projects.find(item => item.id === project)?.title || project, project !== 'all', () => { setProject('all'); setPage(1); }),
+...activeFilter('period', s(({ '1': '最近一天', '7': '最近一周', '30': '最近一个月' } as Record<string,string>)[period]), period !== 'all', () => { setPeriod('all'); setPage(1); }),
+...activeFilter('group', s(({ status: '按状态分组', model: '按模型分组', project: '按画布分组' } as Record<string,string>)[groupBy]), groupBy !== 'none', () => { setGroupBy('none'); setPage(1); })
+]} count={[search, status !== "all", model !== "all", project !== "all", period !== "all", groupBy !== "none"].filter(Boolean).length} reset={() => { setSearch(""); setStatus("all"); setModel("all"); setProject("all"); setPeriod("all"); setGroupBy("none"); setPage(1); }}><Input.Search aria-label={s("搜索任务")} value={search} onChange={(event) => changeFilter(setSearch)(event.target.value)} placeholder={s("搜索任务编号、模型或创作内容")} allowClear /><Select aria-label={s("任务状态")} value={status} onChange={changeFilter(setStatus)} options={[{ value: "all", label: s("全部状态") }, ...[...new Set(tasks.map((item) => item.job?.status || item.stage))].map((value) => ({ value, label: s(jobStatusLabels[value]) || ({ prepared: s("未发送"), unknown: s("原提交待核对") } as Record<string, string>)[value] || value }))]} /><Select aria-label={s("筛选模型")} showSearch value={model} onChange={changeFilter(setModel)} options={[{ value: "all", label: s("全部模型") }, ...[...new Set(tasks.map(taskModel))].map((value) => ({ value, label: value }))]} /><Select aria-label={s("筛选画布")} value={project} onChange={changeFilter(setProject)} options={[{ value: "all", label: s("全部画布") }, ...projects.map((item) => ({ value: item.id, label: item.title }))]} /><Select aria-label={s("任务分组")} value={groupBy} onChange={changeFilter(setGroupBy)} options={[{ value: "none", label: s("按时间展示") }, { value: "status", label: s("按状态分组") }, { value: "model", label: s("按模型分组") }, { value: "project", label: s("按画布分组") }]} /><Select aria-label={s("任务时间")} value={period} onChange={changeFilter(setPeriod)} options={[{ value: "all", label: s("全部时间") }, { value: "1", label: s("最近一天") }, { value: "7", label: s("最近一周") }, { value: "30", label: s("最近一个月") }]} /></StudioFilters>
             <p className="studio-note">{s("找到")}{filtered.length} {s("项本机任务 / 共")}{tasks.length} {s("项。筛选不会删除或重新提交任务。")}</p>
             <div className="studio-task-list">{visible.map((intent, index) => {
                 const request = JSON.parse(intent.body);

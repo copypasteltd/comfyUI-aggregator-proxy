@@ -1,5 +1,6 @@
 import { Pagination } from 'antd'
 import { pageItems, libraryPageSize } from '@/lib/studio-library'
+import { useStudioViewState } from '@/hooks/use-studio-view-state'
 // 内容管理：看板和表格是同一份数据的两种看法。
 import React from 'react'
 import { dispatchOps, openItem, setDesk, useDesk } from './desk.js'
@@ -24,6 +25,7 @@ function BoardCard({ item: raw }) {
     <button
       type="button"
       className="md-board-card"
+      data-card={item.id}
       draggable
       onDragStart={(event) => {
         event.dataTransfer.setData('text/media-desk-item', item.id)
@@ -47,7 +49,7 @@ function BoardCard({ item: raw }) {
 }
 
 function Board({ items }) {
-  const [pages, setPages] = React.useState({})
+  const [pages, setPages] = useStudioViewState('content-board-pages', {})
   const [over, setOver] = React.useState(null)
   return (
     <div className="md-board">
@@ -98,9 +100,10 @@ const COLUMNS = [
 ]
 
 function Table({ items }) {
-  const [sort, setSort] = React.useState({ key: 'createdAt', dir: -1 })
+  const [sort, setSort] = useStudioViewState('content-table-sort', { key: 'createdAt', dir: -1 })
+  const [page, setPage] = useStudioViewState('content-table-page', 1)
   const sorted = React.useMemo(() => {
-    const column = COLUMNS.find(c => c.key === sort.key)
+    const column = COLUMNS.find(c => c.key === sort.key) || COLUMNS[4]
     return [...items].sort((a, b) => {
       const x = column.get(a)
       const y = column.get(b)
@@ -108,13 +111,14 @@ function Table({ items }) {
     })
   }, [items, sort])
   return (
+    <div className="md-content-table">
     <div className="md-table-wrap">
       <table className="md-table">
         <thead>
           <tr>
             {COLUMNS.map(column => (
               <th key={column.key} aria-sort={sort.key === column.key ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none'}>
-                <button type="button" onClick={() => setSort(s => ({ key: column.key, dir: s.key === column.key ? -s.dir : 1 }))}>
+                <button type="button" onClick={() => { setSort(s => ({ key: column.key, dir: s.key === column.key ? -s.dir : 1 })); setPage(1) }}>
                   {t(column.label)}
                   {sort.key === column.key ? <Icon name={sort.dir > 0 ? 'send' : 'chevD'} size={11} /> : null}
                 </button>
@@ -123,10 +127,10 @@ function Table({ items }) {
           </tr>
         </thead>
         <tbody>
-          {sorted.map((item) => {
+          {pageItems(sorted, page).map((item) => {
             const poster = posterOf(item)
             return (
-              <tr key={item.id} onClick={() => openItem(item.id)} tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter') openItem(item.id) }}>
+              <tr key={item.id} data-card={item.id} onClick={() => openItem(item.id)} tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter') openItem(item.id) }}>
                 <td className="md-table-title">
                   <span className="md-thumb">{poster ? <img src={poster} alt="" loading="lazy" /> : <span>{item.title.slice(0, 1)}</span>}</span>
                   <span><strong>{item.title}</strong><small>{item.parentId ? `${t('分支')} · ` : ''}{t(KIND_LABEL[item.kind])}{item.source ? ` · ${item.source}` : ''}</small></span>
@@ -141,12 +145,14 @@ function Table({ items }) {
         </tbody>
       </table>
     </div>
+    <div className="studio-pagination"><Pagination current={Math.min(page, Math.max(1, Math.ceil(sorted.length / libraryPageSize)))} pageSize={libraryPageSize} total={sorted.length} onChange={setPage} showSizeChanger={false} hideOnSinglePage /></div>
+    </div>
   )
 }
 
 export function ContentView() {
   useLang()
-  const [mode, setMode] = React.useState('board')
+  const [mode, setMode] = useStudioViewState('content-mode', 'board')
   const items = useContentItems()
   const query = useDesk(s => s.query)
   const counts = STATUSES.map(s => items.filter(i => i.status === s && !(i.parentId && s === 'idea')).length)

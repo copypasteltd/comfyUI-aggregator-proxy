@@ -10,6 +10,8 @@ import { createStudioBrowser, browserArgument } from './studio-browser.mjs';
 const webEngine = browserArgument('browser') || 'chromium', extended = process.argv.includes('--extended');
 import { acceptanceApi } from './studio-smoke-api.mjs';
 import { verifyWorkspace } from './studio-workspace-checks.mjs';
+import { closeStudioDrawers } from './studio-browser-interactions.mjs';
+import { verifyWorkspace164 } from './studio-workspace-164-checks.mjs';
 import { verifyWorkspace163 } from './studio-workspace-163-checks.mjs';
 import { buildReferenceFixture } from './studio-reference-fixture.mjs';
 const web = path.resolve(browserArgument('web') || fileURLToPath(new URL('../', import.meta.url))), root = path.dirname(web), evidenceRoot = path.resolve(browserArgument('evidence-root') || root), relative = file => path.relative(evidenceRoot, file).replaceAll('\\', '/'), sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -21,7 +23,7 @@ await mkdir(temporary, { recursive: true }); await mkdir(media, { recursive: tru
 const staticHashes = {};
 async function hashTree(folder) { for (const entry of await (await import('node:fs/promises')).readdir(folder, { withFileTypes: true })) { const file = path.join(folder, entry.name); if (entry.isDirectory()) await hashTree(file); else if (entry.isFile()) staticHashes[path.relative(dist, file).replaceAll('\\', '/')] = sha(await readFile(file)); } }
 await hashTree(dist);
-const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "163.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
+const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "164.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
 report.source_style_css_sha256 = sha(await readFile(path.join(web,'src/pages/studio/desk/dsh/styles.css')));assert.equal(report.source_style_css_sha256,'9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d');
 const reference = browserArgument('reference'); if (reference) await buildReferenceFixture({require,reference,web,temporary});
 const declaredBuild = browserArgument('build-report');
@@ -75,7 +77,7 @@ async function choose(name, option) {
 async function readState(key = 'comfy-studio:desk-v1') { return page.evaluate(key => new Promise((resolve, reject) => { const r = indexedDB.open('infinite-canvas'); r.onupgradeneeded = () => r.transaction.abort(); r.onerror = () => reject(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction('app_state'), read = tx.objectStore('app_state').get(key); read.onsuccess = () => resolve(read.result); tx.oncomplete = () => db.close(); }; }), key); }
 async function localIntents() { return page.evaluate(name => new Promise((resolve, reject) => { const r = indexedDB.open(name); r.onerror = () => reject(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction('intents'), read = tx.objectStore('intents').getAll(); read.onsuccess = () => resolve(read.result); tx.oncomplete = () => db.close(); }; }), contract.journal.name); }
 async function shot(name) {  if (name.includes('home') && await page.locator('.desk-heading h1').count()) await page.locator('.desk-heading h1').scrollIntoViewIfNeeded(); while (await page.locator('.ant-message-notice').count()) await page.locator('.ant-message-notice').first().waitFor({ state: 'hidden' }); const file = path.join(media, name + '.png'); await page.screenshot({ path: file, animations: 'disabled' }); report.screenshots.push({ file: relative(file), sha256: sha(await readFile(file)) }); }
-async function closeDrawers() { while (await page.locator('.ant-drawer-open .ant-drawer-close').count()) { await page.locator('.ant-drawer-open .ant-drawer-close').last().click(); await page.evaluate(() => new Promise(requestAnimationFrame)); } await page.locator('.ant-drawer-open').waitFor({ state: 'hidden' }); }
+const closeDrawers = () => closeStudioDrawers(page);
 async function submitMedia() {
     const button=page.getByRole('button',{name:'提交 3 项素材任务',exact:true});
     if(webEngine!=='firefox'){await button.click();return;}
@@ -135,7 +137,7 @@ try {
             if (pathname === '/blank') { response.writeHead(200, { 'Content-Type': 'text/html' }); return response.end('<!doctype html><title>Owned 159 state acceptance</title>'); }
             let file = path.resolve(dist, '.' + pathname.replace(/^\/studio(?=\/|$)/, '')); assert(file.startsWith(dist + path.sep) || file === dist);
             if (!path.extname(pathname) || !(await stat(file).catch(() => null))?.isFile()) file = path.join(dist, 'index.html');
-            response.writeHead(200, { 'Content-Type': ({ '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain' })[path.extname(file)] || 'application/octet-stream' }); response.end(await readFile(file));
+            response.writeHead(200, { 'Content-Type': ({ '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.flac': 'audio/flac', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.txt': 'text/plain' })[path.extname(file)] || 'application/octet-stream' }); response.end(await readFile(file));
         } catch { response.writeHead(404); response.end(); }
     }); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); origin = publicSite ? new URL(publicUrl).origin : 'http://127.0.0.1:' + server.address().port;
     if (publicSite) { const response = await fetch(origin + '/studio/'); assert.equal(response.status, 200); assert.equal(sha(Buffer.from(await response.arrayBuffer())), staticHashes['index.html']); }
@@ -147,6 +149,16 @@ try {
     await publicFixtureRoutes(context);
     await probeRoutes(context);
     page = await newOwnedPage(context); video = page.video(); await goto('desk'); await page.locator('.md-hero-input input').waitFor();
+    if (process.argv.includes('--review164-only')) {
+        report.targeted_only = true;
+        await goto('config');
+        await page.getByPlaceholder('https://gen.sub2share.xyz').fill(browserApiOrigin);
+        await page.getByPlaceholder('输入管理员提供的 API Key').fill('synthetic-158-a');
+        await page.getByRole('checkbox').check();
+        await page.getByRole('button', {name:'连接并读取模型',exact:true}).click();
+        await page.getByRole('button', {name:'刷新目录',exact:true}).waitFor();
+        await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
+    } else {
     assert.equal(await page.locator('.studio-header').count(), 0); assert.equal(await page.locator('.md-nav button').count(), 5);
     assert.equal(writing.requests.length, 0); assert.equal(report.submissions.length, 0);
     await page.locator('.md-hero-input input').fill('Московский робот · 创作灵感'); await page.locator('.md-hero-input button').click(); await page.locator('.md-node').first().waitFor();
@@ -238,6 +250,7 @@ try {
     await goto('models'); await page.locator('.studio-workspace-topbar').waitFor(); assert.equal(await page.locator('.dsh-rail').count(), 1); assert.equal(await page.locator('.studio-header').count(), 0); await goto('tasks'); await goto('assets'); await goto('library'); await goto('desk'); check('independent canvas, model, task, asset and example navigation stays available alongside the source workbench');
     await verifyWorkspace({ page, goto, shot, report, layouts, check, context, newOwnedPage, origin });
     await verifyWorkspace163({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe, readState, localIntents });
+    await verifyWorkspace164({ page, goto, shot, report, check, context, newOwnedPage, origin, choose, observe, readState });
     const stateContext = await browser.newContext({ viewport: { width: 900, height: 700 } }); contexts.push(stateContext); await publicFixtureRoutes(stateContext); await probeRoutes(stateContext); const first = await newOwnedPage(stateContext), second = await newOwnedPage(stateContext);
     for (const tab of [first, second]) { await tab.goto(origin + '/blank'); await tab.evaluate(async () => { window.probe = await import('/probe.mjs'); await window.probe.useDeskStore.getState().hydrate(); await window.probe.useStudioLibraryStore.getState().hydrate(); }); }
     const stale = await first.evaluate(async () => { const store = window.probe.useStudioStore, catalog = revision => ({ models: [], policy: { scopes: [], limits: {}, revision }, releaseGuard: true }), responses = [], client = { fingerprint: 'synthetic', origin: 'https://fixture.invalid', catalog: () => new Promise(resolve => responses.push(resolve)) }; store.setState({ client, catalog: catalog(0) }); const a = store.getState().refreshCatalog(), b = store.getState().refreshCatalog(); responses[1](catalog(2)); await b; responses[0](catalog(1)); await a; return store.getState().catalog.policy.revision; }); assert.equal(stale, 2);
@@ -254,6 +267,7 @@ try {
     await third.route(browserApiOrigin + '/v1/jobs/lookup', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ object: 'generation.submission_lookup', outcome: 'found', job: { id: 'job_' + '9'.repeat(32), object: 'generation.job', model: JSON.parse(pendingOriginals[0].body).model, task_type: 'text_to_image', status: 'succeeded', updated_revision: 1, created_at: Math.floor(Date.now()/1000), artifacts: [] } }) }));
     assert.equal((await generate()).succeeded, true); assert.equal(abortedPosts, 3); assert.equal(api.state.jobs.length, jobsBeforeRecovery + 2);
     const recovered = await third.evaluate(async () => (await window.probe.journalList('intents')).map(({ id, body, idempotencyKey, releaseDigest }) => ({ id, body, idempotencyKey, releaseDigest }))); assert.deepEqual(recovered, pendingOriginals.map(({ stage, ...original }) => original)); check('interrupted desk submission retains all frozen requests; unknown submission only looks up until found, then sends original unsent tasks');
+    }
     assert.deepEqual(writing.errors, []); assert.deepEqual(api.state.failures, []); assert.deepEqual(report.page_errors, []); assert.deepEqual(report.forbidden_requests, []);
     report.writing = { requests: writing.requests, real_llm_posts: 0 }; report.api = { requests: api.state.requests, created_jobs: api.state.jobs.length, real_gpu_posts: 0, assertion_failures: api.state.failures }; await verifyStatic(); report.static_bytes_unchanged = true; report.passed = true;
 } catch (error) { report.failure = String(error.stack || error); if (page && !page.isClosed()) { await shot('failure').catch(() => {}); await writeFile(path.join(temporary, 'failure-dom.txt'), await page.locator('body').innerText().catch(() => 'unavailable')); report.overflow_diagnostic = await page.evaluate(() => [...document.querySelectorAll('body *')].map(node => ({ tag: node.tagName, class: node.className?.baseVal ?? node.className, rect: node.getBoundingClientRect().toJSON(), visibility: getComputedStyle(node).visibility, display: getComputedStyle(node).display })).filter(item => item.rect.right > innerWidth + 1 && item.rect.width > 0).slice(0, 30)).catch(() => []); } }

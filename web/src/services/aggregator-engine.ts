@@ -306,9 +306,10 @@ export async function saveResult(intentId: string, contentId: string, signal?: A
     });
 }
 
-export async function localTasks(readIdentity?: Pick<IdentityRef, "origin" | "fingerprint">): Promise<Intent[]> {
+export async function localTasks(readIdentity?: Pick<IdentityRef, "origin" | "fingerprint">, changedIds?: string[]): Promise<Intent[]> {
     const identity = readIdentity || connection().identity;
-    const values = (await journalList("intents")).filter((intent) => canReadTask(intent, identity));
+    const records = changedIds ? (await Promise.all([...new Set(changedIds)].map(id => journalGet("intents", id)))).filter((value): value is Intent => Boolean(value)) : await journalList("intents");
+    const values = records.filter((intent) => canReadTask(intent, identity));
     for (const intent of values) {
         try { const request = JSON.parse(intent.body); if (!request || typeof request.model !== "string" || typeof request.task_type !== "string" || !request.input) throw new Error(); }
         catch { throw new Error("部分任务日志损坏，原记录已保留；请从服务端历史查询已知任务"); }

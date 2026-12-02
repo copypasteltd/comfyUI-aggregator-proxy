@@ -1,5 +1,5 @@
 import { s, useStudioTranslation } from "@/i18n/studio";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "antd";
 import { useStudioTransfers } from "@/services/studio-transfer";
 import { useStudioStore } from "@/stores/use-studio-store";
@@ -12,6 +12,12 @@ export default function StudioTransferTray() {
     const visible = Object.values(items).filter(item => item.fingerprint === identity?.fingerprint), packs = Object.values(zip.items);
     const active = visible.filter(item => !["complete", "stopped", "error"].includes(item.stage)), activePacks = packs.filter(item => ["prepare", "process"].includes(item.stage));
     const failures = visible.filter(item => item.stage === "error").length + packs.filter(item => item.stage === "error").length;
+    const signature = [...visible, ...packs].map(item => `${item.id}:${item.stage}`).join("|");
+    useEffect(() => {
+        if (!expanded || active.length || activePacks.length || visible.some(item => item.stage !== "complete") || packs.some(item => item.stage !== "complete")) return;
+        const timer = setTimeout(() => setExpanded(false), 5000);
+        return () => clearTimeout(timer);
+    }, [signature, expanded, active.length, activePacks.length]);
     const labels = { preparing: s("校验本机参考"), upload: s("上传并等待服务确认"), confirm: s("服务已确认素材"), download: s("正在下载"), verify: s("正在校验"), saving: s("正在保存本机"), complete: s("已完成并保存"), stopped: s("已停止本次传输"), error: s("传输尚未完成") };
     if (!visible.length && !packs.length) return null;
     return <aside className="studio-transfer-tray" data-expanded={expanded} aria-label={s("素材传输进度")}>

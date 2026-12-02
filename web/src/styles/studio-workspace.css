@@ -139,3 +139,10 @@ body[data-c="studio"] .studio-page :is(.text-stone-500,.text-stone-400), body[da
     .studio-workspace .md-topbar .workspace-service { display: inline-flex; align-items: center; width: auto; min-width: 0; max-width: 48%; height: 36px; padding: 0 9px; gap: 6px; font-size: 11px; }
     .studio-workspace .workspace-service > span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }
+/* Host-only refinements; the original DSH styles.css stays byte-identical. */
+.studio-filter-summary { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.studio-filter-summary .ant-tag { display:flex; align-items:center; max-width:100%; white-space:normal; overflow-wrap:anywhere; margin:0; padding-inline:10px 0; }
+.studio-filter-summary button { flex:none; min-width:44px; min-height:44px; border:0; background:transparent; color:inherit; cursor:pointer; }
+.studio-filter-summary button:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; border-radius:6px; }
+.studio-model-description { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.md-content-table { min-width:0; }
