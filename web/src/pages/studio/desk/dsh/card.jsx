@@ -38,7 +38,7 @@ export function Card({ item: raw, onOpen }) {
   const inverted = item.pinned
   const running = item.production?.status === 'running'
   const [hover, setHover] = React.useState(false)
-  const hasMedia = Boolean(item.media) && ['image', 'video', 'web'].includes(item.kind)
+  const hasMedia = (Boolean(item.media) || item.fileIds?.length) && ['image', 'video', 'web'].includes(item.kind)
   const lines = hash(item.id) % 2 === 0
 
   return (

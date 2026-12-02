@@ -13,7 +13,8 @@ export function useDeskFocusReturn(open: boolean) {
     useEffect(() => {
         if (!open) return;
         const trigger = target.current;
-        return () => { requestAnimationFrame(() => { const destination = trigger?.isConnected ? trigger : document.getElementById("studio-content"); destination?.focus({ preventScroll: true }); }); };
+        const route = location.pathname;
+        return () => { const closingFocus = document.activeElement; requestAnimationFrame(() => { if (document.activeElement !== closingFocus && document.activeElement !== document.body) return; const destination = location.pathname === route && trigger?.isConnected ? trigger : document.getElementById("studio-content"); destination?.focus({ preventScroll: true }); }); };
     }, [open]);
 }
 

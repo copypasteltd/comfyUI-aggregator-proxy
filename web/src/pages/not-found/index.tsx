@@ -1,9 +1,13 @@
+import { MANAGED_STUDIO } from "@/constant/studio";
+import { s, useStudioTranslation } from "@/i18n/studio";
 import { Home } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export default function NotFound() {
     const { t } = useTranslation();
+    useStudioTranslation();
+    if (MANAGED_STUDIO) return <main className="studio-page"><section className="studio-card"><h1>404 · {s("页面未找到")}</h1><p>{t("notFound.description")}</p><Link className="studio-inline-link" to="/desk">{s("返回灵感中心")}</Link></section></main>;
     return (
         <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
             <main className="flex h-full min-h-0 items-center justify-center overflow-y-auto bg-background bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] px-6 py-10 text-stone-900 [background-size:16px_16px] dark:bg-[radial-gradient(rgba(245,245,244,.16)_1px,transparent_1px)] dark:text-stone-100">

@@ -61,7 +61,7 @@ export default function StudioStoragePage() {
     };
     const percent = usage?.siteEstimateAvailable && usage.quota ? Math.min(100, usage.usage / usage.quota * 100) : undefined;
     return <main className="studio-page">
-        <div className="studio-page-heading"><span className="li-lab">YOUR LOCAL STORAGE</span><h1>{s("给创作留出空间")}</h1><p>{s("查看当前浏览器的画布、原件和参考缓存。重要作品请另存到设备；云端完成后八小时的保留期限与本机副本分开计算。")}</p></div>
+        <div className="studio-page-heading"><span className="li-lab">{s("本机存储")}</span><h1>{s("给创作留出空间")}</h1><p>{s("查看当前浏览器的画布、原件和参考缓存。重要作品请另存到设备；云端完成后八小时的保留期限与本机副本分开计算。")}</p></div>
         <div className="studio-actions"><Button icon={<RefreshCw size={16} />} loading={loading} disabled={busy} onClick={() => void refresh()}>{s("刷新占用")}</Button><NavLink className="studio-inline-link" to="/assets">{s("管理生成原件")}</NavLink><NavLink className="studio-inline-link" to="/tasks">{s("备份任务清单")}</NavLink></div>
         {error && <Alert style={{ marginTop: 20 }} type="error" showIcon title={s("操作未完成")} description={s(error)} />}
         {notice && <Alert style={{ marginTop: 20 }} type="success" showIcon title={notice} />}

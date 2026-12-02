@@ -40,7 +40,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         document.documentElement.lang = locale;
-        document.title = MANAGED_STUDIO ? (locale === "zh-CN" ? "青柠画布 · 灵感中心" : locale === "ru-RU" ? "Лаймовый холст · Идеи" : "Lime Canvas · Inspiration") : t("meta.title");
+        if (!MANAGED_STUDIO) document.title = t("meta.title");
         document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.description"));
         dayjs.locale(locale === "zh-CN" ? "zh-cn" : locale === "ru-RU" ? "ru" : "en");
     }, [locale, t]);

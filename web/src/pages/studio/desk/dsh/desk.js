@@ -25,6 +25,19 @@ let snapshot = { state: null, error: '', canUndo: false, view: 'home', mode: 'sc
 const listeners = new Set(), previews = new Map(), assetPreviews = new Map();
 const taskRecords = new Map(); let resultRecords = [], assetRead = 0;
 let cleanups = [], writerController, epoch = 0;
+let previewActive = false, visiblePreviews = new Set();
+function releasePreviews() {
+    assetRead++;
+    for (const value of [...previews.values(), ...assetPreviews.values()]) value.release?.();
+    previews.clear(); assetPreviews.clear();
+}
+export function setDeskVisiblePreviews(ids, active = true) {
+    const next = new Set(ids), changed = previewActive !== active || next.size !== visiblePreviews.size || [...next].some(id => !visiblePreviews.has(id));
+    if (!changed) return;
+    previewActive = active; visiblePreviews = next;
+    if (!active) releasePreviews();
+    syncPreviews(); sync(); void syncAssets().catch(report);
+}
 const emit = () => { for (const listener of listeners) listener(); };
 export const getDesk = () => snapshot;
 export const useDesk = selector => useSyncExternalStore(listener => { listeners.add(listener); return () => listeners.delete(listener); }, () => selector(snapshot));
@@ -33,6 +46,7 @@ export function setDesk(patch) {
     if (change.dialog) change.dialog = { ...change.dialog, sourceRevision: useDeskStore.getState().data.revision };
     if (Object.hasOwn(change, 'focusId') && change.focusId !== snapshot.focusId) writerController?.abort();
     snapshot = { ...snapshot, ...change }; emit();
+    if (Object.hasOwn(change, 'focusId')) { syncPreviews(); void syncAssets().catch(report); }
     if (change.view !== undefined || change.focusId !== undefined) {
         const params = new URLSearchParams(location.search); params.set('view', snapshot.view === 'style' ? 'styles' : snapshot.view);
         if (snapshot.focusId) params.set('idea', snapshot.focusId); else params.delete('idea');
@@ -66,7 +80,7 @@ function sync() {
     snapshot = { ...snapshot, activeStyleId, error: '', canUndo: store.canUndo, mode: data.home.view, model: writer.model || null, modelOk: writer.key ? true : null, settings: { imageReady: Boolean(media.client && media.catalog?.releaseGuard), shotCount: 6, generateImages: false }, state: { home: data.home, items: data.ideas.map(idea => projectItem(idea, data)), styles: projectStyles(data), skills: data.rules.map(rule => ({ ...rule, name: rule.text, rule: rule.source, status: rule.enabled ? 'active' : 'proposed' })), accounts: data.accounts, metrics: data.metrics, activeStyleId, draftFormat: snapshot.format, chat: snapshot.state?.chat || [] } }; emit();
 }
 function syncPreviews() {
-    const data = useDeskStore.getState().data, files = data.files, current = epoch, shown = new Set(data.ideas.map(idea => idea.fileIds[0]));
+    const data = useDeskStore.getState().data, files = data.files, current = epoch, shown = new Set(data.ideas.filter(idea => previewActive && (snapshot.focusId ? idea.id === snapshot.focusId : visiblePreviews.has(idea.id))).map(idea => idea.fileIds[0]));
     for (const [id, preview] of previews) if (!shown.has(id) || !files[id] || preview.sha256 !== files[id].sha256) { preview.release(); previews.delete(id); }
     for (const file of Object.values(files)) if (shown.has(file.id) && !previews.has(file.id) && /^(image|video)\//.test(file.mime)) {
         const preview = acquireDeskPreview(file), original = file.mime.startsWith('video/') ? URL.createObjectURL(file.blob) : undefined, entry = { ...preview, original, release: () => { preview.release(); if (original) URL.revokeObjectURL(original); }, sha256: file.sha256, value: '' }; previews.set(file.id, entry);
@@ -76,7 +90,8 @@ function syncPreviews() {
 async function syncAssets(change) {
     const read = ++assetRead;
     const current = epoch, data = useDeskStore.getState().data, client = useStudioStore.getState().client;
-    const ids = [...new Set(data.ideas.flatMap(idea => idea.tasks).filter(link => link.origin === client?.origin && link.fingerprint === client?.fingerprint).map(link => link.intentId))];
+    const ids = [...new Set(data.ideas.filter(idea => previewActive && idea.id === snapshot.focusId).flatMap(idea => idea.tasks).filter(link => link.origin === client?.origin && link.fingerprint === client?.fingerprint).map(link => link.intentId))];
+    if (!ids.length) { for (const preview of assetPreviews.values()) preview.release?.(); assetPreviews.clear(); taskRecords.clear(); sync(); return; }
     const changed = change && !change.full && !change.results ? ids.filter(id => change.intents?.includes(id)) : ids;
     const tasks = await Promise.all(changed.map(id => journalGet('intents', id)));
     const results = !change || change.full || change.results ? await localResultIndex() : resultRecords;
@@ -84,6 +99,7 @@ async function syncAssets(change) {
     for (const [id, preview] of assetPreviews) if (!ids.includes(id)) { preview.release?.(); assetPreviews.delete(id); taskRecords.delete(id); }
     tasks.forEach(task => { if (task) taskRecords.set(task.id, task); }); resultRecords = results;
     for (const idea of data.ideas) for (const link of idea.tasks) {
+        if (!ids.includes(link.intentId)) continue;
         if (client?.fingerprint !== link.fingerprint || client.origin !== link.origin) continue;
         const task = taskRecords.get(link.intentId), result = results.find(item => item.intentId === link.intentId && item.identity.origin === link.origin && item.identity.fingerprint === link.fingerprint && item.metadata.media_type?.startsWith('image/'));
         const previous = assetPreviews.get(link.intentId);
@@ -100,7 +116,7 @@ async function syncAssets(change) {
 }
 export async function loadDesk() { await Promise.all([useDeskStore.getState().hydrate(), useDeskWriterStore.getState().hydrate()]); syncPreviews(); sync(); }
 export async function retryDesk() { try { await useDeskStore.getState().reload(); await loadDesk(); } catch (reason) { report(reason); } }
-export function readDeskRoute() { const params = new URLSearchParams(location.search), candidate = params.get('view') || 'home', view = candidate === 'styles' ? 'style' : candidate, focusId = params.get('idea') || null, changedFocus = focusId !== snapshot.focusId; if (changedFocus) writerController?.abort(); if (view !== snapshot.view || changedFocus) { snapshot = { ...snapshot, view, focusId }; if (changedFocus && focusId && useDeskStore.getState().hydrated) openItem(focusId); else emit(); } }
+export function readDeskRoute() { const params = new URLSearchParams(location.search), candidate = params.get('view') || 'home', view = candidate === 'styles' ? 'style' : candidate, focusId = params.get('idea') || null, changedFocus = focusId !== snapshot.focusId; if (changedFocus) writerController?.abort(); if (view !== snapshot.view || changedFocus) { snapshot = { ...snapshot, view, focusId }; if (changedFocus && focusId && useDeskStore.getState().hydrated) openItem(focusId); else emit(); syncPreviews(); void syncAssets().catch(report); } }
 export function mountDesk() {
     epoch++;
     const route = readDeskRoute, current = epoch;
@@ -108,7 +124,7 @@ export function mountDesk() {
     let identity = useStudioStore.getState().client;
     cleanups = [() => window.removeEventListener('popstate', route), useDeskStore.subscribe(() => { syncPreviews(); sync(); }), useDeskWriterStore.subscribe(sync), useStudioStore.subscribe(state => { sync(); if (state.client !== identity) { identity = state.client; for (const value of assetPreviews.values()) value.release?.(); assetPreviews.clear(); taskRecords.clear(); resultRecords = []; void syncAssets().catch(report); } }), subscribeStudioTasks(change => { if (!change || change.full || change.intents?.length || change.results?.length) void syncAssets(change).catch(report); }), subscribeLang(sync)];
     void loadDesk().then(() => { if (current !== epoch) return; if (snapshot.focusId) openItem(snapshot.focusId); return syncAssets(); }).catch(report);
-    return () => { epoch++; writerController?.abort(); cleanups.forEach(off => off()); cleanups = []; for (const value of [...previews.values(), ...assetPreviews.values()]) value.release?.(); previews.clear(); assetPreviews.clear(); useDeskUi.setState({ details: false, assistant: false, media: false, mediaTarget: undefined, settings: false, customize: false }); };
+    return () => { epoch++; writerController?.abort(); cleanups.forEach(off => off()); cleanups = []; previewActive = false; visiblePreviews.clear(); releasePreviews(); useDeskUi.setState({ details: false, assistant: false, media: false, mediaTarget: undefined, settings: false, customize: false }); };
 }
 export async function dispatchOps(operations, { undoable = true, silent = false, label } = {}) {
     try {

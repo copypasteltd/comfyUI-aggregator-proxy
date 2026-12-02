@@ -1,8 +1,10 @@
+import { workspaceStudioMessages } from "./studio-workspace-messages";
 import { iterationStudioMessages } from "./studio-iteration-messages";
 import { legacyStudioMessages } from "./studio-legacy-messages";
 import { extraStudioMessages } from "./studio-extra-messages";
 // Canonical interface messages. User content and published API descriptions are never rewritten.
 export const studioMessages: Record<string, [string, string]> = {
+    ...workspaceStudioMessages,
     ...legacyStudioMessages, ...extraStudioMessages, ...iterationStudioMessages,
     "散落": ["Scattered", "Россыпь"],
     "文件": ["Files", "Файлы"], "选择素材文件": ["Choose media files", "Выбрать медиафайлы"],

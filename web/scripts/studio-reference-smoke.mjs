@@ -10,6 +10,7 @@ import { createStudioBrowser, browserArgument } from './studio-browser.mjs';
 const webEngine = browserArgument('browser') || 'chromium', extended = process.argv.includes('--extended');
 import { acceptanceApi } from './studio-smoke-api.mjs';
 import { verifyWorkspace } from './studio-workspace-checks.mjs';
+import { verifyWorkspace163 } from './studio-workspace-163-checks.mjs';
 import { buildReferenceFixture } from './studio-reference-fixture.mjs';
 const web = path.resolve(browserArgument('web') || fileURLToPath(new URL('../', import.meta.url))), root = path.dirname(web), evidenceRoot = path.resolve(browserArgument('evidence-root') || root), relative = file => path.relative(evidenceRoot, file).replaceAll('\\', '/'), sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const dist = path.resolve(browserArgument('dist') || path.join(web, 'dist')), require = createRequire(path.join(web, 'package.json'));
@@ -20,7 +21,7 @@ await mkdir(temporary, { recursive: true }); await mkdir(media, { recursive: tru
 const staticHashes = {};
 async function hashTree(folder) { for (const entry of await (await import('node:fs/promises')).readdir(folder, { withFileTypes: true })) { const file = path.join(folder, entry.name); if (entry.isDirectory()) await hashTree(file); else if (entry.isFile()) staticHashes[path.relative(dist, file).replaceAll('\\', '/')] = sha(await readFile(file)); } }
 await hashTree(dist);
-const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "162.2", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
+const report = { passed: false, public_static_site: publicSite, node: process.versions.node, release: "163.1", extended, scope: 'Native browser and native IndexedDB; synthetic OpenAI-compatible writing and original media API. Not real LLM, GPU, physical mobile or Safari acceptance.', checks: [], submissions: [], screenshots: [], layout_checks: [], page_errors: [], forbidden_requests: [], cleanup: {}, virtualization_used: false };
 report.source_style_css_sha256 = sha(await readFile(path.join(web,'src/pages/studio/desk/dsh/styles.css')));assert.equal(report.source_style_css_sha256,'9f615ea00cfe45a2c33c4459575fd52977f420f2dd100c844cda6a694f5c769d');
 const reference = browserArgument('reference'); if (reference) await buildReferenceFixture({require,reference,web,temporary});
 const declaredBuild = browserArgument('build-report');
@@ -48,6 +49,8 @@ async function goto(route) {
 async function choose(name, option) {
     for (const wrapper of await page.locator('.ant-drawer-open .ant-drawer-content-wrapper').all()) await wrapper.evaluate(async node => { await new Promise(requestAnimationFrame); await Promise.all(node.getAnimations().map(animation => animation.finished.catch(() => {}))); });
     const control = page.getByRole('combobox', { name, exact: true });
+    const filterPanel = control.locator('xpath=ancestor::section[contains(@class,"studio-filter-panel")]');
+    if (!(await control.isVisible()) && await filterPanel.count()) await filterPanel.getByRole('button', { name: /筛选与排序/ }).click();
     await control.click();
     if ((await control.getAttribute('readonly')) === null) await control.fill(option);
     const target = page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({ hasText: option }).last();
@@ -138,6 +141,7 @@ try {
     if (publicSite) { const response = await fetch(origin + '/studio/'); assert.equal(response.status, 200); assert.equal(sha(Buffer.from(await response.arrayBuffer())), staticHashes['index.html']); }
     browser = await createStudioBrowser({ web, temporary, report, engine: webEngine });
     context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-CN', ...(extended ? { recordVideo: { dir: temporary, size: { width: 1280, height: 900 } } } : {}) }); contexts.push(context);
+    await context.addInitScript(() => { const create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL); window.__liveUrls = new Set(); URL.createObjectURL = (...args) => { const url = create(...args); window.__liveUrls.add(url); return url; }; URL.revokeObjectURL = url => { window.__liveUrls.delete(url); return revoke(url); }; });
     await context.addCookies([{ name: 'must_omit', value: 'synthetic', url: browserApiOrigin }, { name: 'must_omit', value: 'synthetic', url: browserWriterOrigin }]);
     await context.route('**/*', route => { const url = new URL(route.request().url()); if (['http:', 'https:'].includes(url.protocol) && ![origin, browserApiOrigin, browserWriterOrigin].includes(url.origin)) { report.forbidden_requests.push(url.origin + url.pathname); return route.abort(); } return route.continue(); });
     await publicFixtureRoutes(context);
@@ -233,6 +237,7 @@ try {
     const legacyTab=await newOwnedPage(context);await legacyTab.goto(origin+'/blank');await legacyTab.evaluate(async id=>{const p=await import('/probe.mjs');await p.useDeskStore.getState().hydrate();await p.useDeskStore.getState().update(data=>{data.ideas.find(item=>item.id===id).styleId='preset:tech';return data;});},ideaId);await legacyTab.close();await goto('desk?idea='+ideaId);await observe(async()=>await page.locator('.md-studio-chat select').inputValue()==='preset:tech');assert((await page.locator('.md-studio-chat select').evaluate(node=>node.selectedOptions[0]?.textContent)).trim());check('existing 160 preset identities remain available without rewriting saved content or media tasks');
     await goto('models'); await page.locator('.studio-workspace-topbar').waitFor(); assert.equal(await page.locator('.dsh-rail').count(), 1); assert.equal(await page.locator('.studio-header').count(), 0); await goto('tasks'); await goto('assets'); await goto('library'); await goto('desk'); check('independent canvas, model, task, asset and example navigation stays available alongside the source workbench');
     await verifyWorkspace({ page, goto, shot, report, layouts, check, context, newOwnedPage, origin });
+    await verifyWorkspace163({ page, goto, shot, report, check, context, newOwnedPage, origin, browserApiOrigin, choose, observe, readState, localIntents });
     const stateContext = await browser.newContext({ viewport: { width: 900, height: 700 } }); contexts.push(stateContext); await publicFixtureRoutes(stateContext); await probeRoutes(stateContext); const first = await newOwnedPage(stateContext), second = await newOwnedPage(stateContext);
     for (const tab of [first, second]) { await tab.goto(origin + '/blank'); await tab.evaluate(async () => { window.probe = await import('/probe.mjs'); await window.probe.useDeskStore.getState().hydrate(); await window.probe.useStudioLibraryStore.getState().hydrate(); }); }
     const stale = await first.evaluate(async () => { const store = window.probe.useStudioStore, catalog = revision => ({ models: [], policy: { scopes: [], limits: {}, revision }, releaseGuard: true }), responses = [], client = { fingerprint: 'synthetic', origin: 'https://fixture.invalid', catalog: () => new Promise(resolve => responses.push(resolve)) }; store.setState({ client, catalog: catalog(0) }); const a = store.getState().refreshCatalog(), b = store.getState().refreshCatalog(); responses[1](catalog(2)); await b; responses[0](catalog(1)); await a; return store.getState().catalog.policy.revision; }); assert.equal(stale, 2);

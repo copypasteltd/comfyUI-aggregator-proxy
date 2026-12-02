@@ -1,3 +1,4 @@
+import { useStudioViewState } from "@/hooks/use-studio-view-state";
 import { s, useStudioTranslation } from "@/i18n/studio";
 import { newManagedMediaKey } from "@/services/studio-local-media";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -37,7 +38,7 @@ export default function CanvasPage() {
     const hydrated = useCanvasStore((state) => state.hydrated);
     const projects = useCanvasStore((state) => state.projects);
     const library = useStudioLibraryStore();
-    const [search, setSearch] = useState(""), [archive, setArchive] = useState("active"), [sort, setSort] = useState("updated"), [page, setPage] = useState(1);
+    const [search, setSearch] = useStudioViewState("search", ""), [archive, setArchive] = useStudioViewState("archive", "active"), [sort, setSort] = useStudioViewState("sort", "updated"), [page, setPage] = useStudioViewState("page", 1);
     const listed = useMemo(() => projects.filter((project) => (!MANAGED_STUDIO || archive === "all" || Boolean(library.data.projects[project.id]?.archived) === (archive === "archived")) && searchIncludes(search, project.title)).sort((a, b) => Number(Boolean(library.data.projects[b.id]?.pinned)) - Number(Boolean(library.data.projects[a.id]?.pinned)) || (sort === "name" ? a.title.localeCompare(b.title) : b.updatedAt.localeCompare(a.updatedAt))), [projects, search, archive, sort, library.data.projects]);
     const createProject = useCanvasStore((state) => state.createProject);
     const importProject = useCanvasStore((state) => state.importProject);

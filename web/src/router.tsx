@@ -1,8 +1,10 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router-dom";
 import { MANAGED_STUDIO } from "@/constant/studio";
 import StudioLayout from "@/layouts/studio-layout";
 import { s, useStudioTranslation } from "@/i18n/studio";
+import StudioRouteBoundary from "@/components/studio-route-boundary";
+import { studioRouteLabel } from "@/lib/studio-route-label";
 
 const UserLayout = lazy(() => import("@/layouts/user-layout"));
 const CanvasPage = lazy(() => import("@/pages/canvas"));
@@ -25,8 +27,9 @@ const DeskPage = lazy(() => import("@/pages/studio/desk"));
 
 function RoutesLayout() {
     useStudioTranslation();
-    const content = <Suspense fallback={<div className="studio-route-loading" role="status">{s("正在打开画布…")}</div>}><Outlet /></Suspense>;
-    return MANAGED_STUDIO ? <StudioLayout>{content}</StudioLayout> : <Suspense fallback={null}><UserLayout>{content}</UserLayout></Suspense>;
+    const location = useLocation();
+    const content = <Suspense fallback={<div className="studio-route-loading" role="status">{s("正在打开{{page}}…", { page: studioRouteLabel(location.pathname, location.search) })}</div>}><Outlet /></Suspense>;
+    return MANAGED_STUDIO ? <StudioLayout><StudioRouteBoundary resetKey={location.pathname + location.search}>{content}</StudioRouteBoundary></StudioLayout> : <Suspense fallback={null}><UserLayout>{content}</UserLayout></Suspense>;
 }
 
 export const router = createBrowserRouter([

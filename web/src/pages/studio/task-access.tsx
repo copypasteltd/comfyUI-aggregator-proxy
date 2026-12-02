@@ -45,7 +45,7 @@ export default function TaskAccessPage() {
     const values = records?.client === client ? records.values : [];
     const groups = [...new Map(values.map((task) => [task.identity.fingerprint, task.identity])).values()];
     return <main className="studio-page">
-        <div className="studio-page-heading"><span className="li-lab">CONTINUE WITH YOUR NEW KEY</span><h1>{s("接管已知任务")}</h1><p>{s("换Key后，先向原服务核对每项任务的读取权限。原提交和未知记录保留，不重新生成。")}</p></div>
+        <div className="studio-page-heading"><span className="li-lab">{s("使用新 Key 继续")}</span><h1>{s("接管已知任务")}</h1><p>{s("换Key后，先向原服务核对每项任务的读取权限。原提交和未知记录保留，不重新生成。")}</p></div>
         {!client ? <section className="studio-card"><Empty description={s("请先连接新API Key")} /><NavLink className="studio-inline-link" to="/config">{s("连接服务")}</NavLink></section> : <>
             <section className="studio-card" aria-label={s("任务接管说明")}><h2><KeyRound size={20} /> {s("原任务，继续使用")}</h2><p className="studio-note" style={{ marginTop: 12 }}>{s("只有点击确认才用当前Key查询原任务。关联后可继续查询、请求取消或读取产物，仍受服务端权限和原到期时间约束。没有任务ID的记录不能换Key补发。")}</p>
                 <div className="studio-actions"><Button icon={<RefreshCw size={15} />} disabled={busy} onClick={() => void act(refresh)}>{s("刷新本机记录")}</Button><Button icon={<Upload size={15} />} disabled={busy} onClick={() => input.current?.click()}>{s("恢复旧身份任务清单")}</Button><NavLink className="studio-inline-link" to="/tasks">{s("返回任务")}</NavLink></div>
@@ -61,7 +61,7 @@ export default function TaskAccessPage() {
                 <p className="studio-note" style={{ marginTop: 12 }}>{s("任务清单按原身份备份；新Key的访问关联不写入清单。下载会按新身份保存本机副本，旧缓存保留。解除关联不取消任务、不删除原记录或已保存文件。")}</p>
             </section>
             {error && <Alert title={s("未完成，原记录已保留")} description={s(error)} type="warning" showIcon style={{ marginTop: 24 }} />}
-            <div className="studio-task-list">{groups.map((identity) => <section key={identity.fingerprint} className="studio-card" aria-label={s("原身份 {{p0}}", {p0: identity.fingerprint.slice(0, 8)})}><span className="li-lab">ORIGINAL CONNECTION</span><h2>{s("原身份 ·")}{identity.fingerprint.slice(0, 8)}</h2><Button icon={<Download size={15} />} disabled={busy} onClick={() => void act(async () => { const source = await exportTaskJournal(identity); saveAs(new Blob([source], { type: "application/json" }), `comfy-studio-tasks-${identity.fingerprint.slice(0, 8)}.json`); })}>{s("导出原身份清单")}</Button>
+            <div className="studio-task-list">{groups.map((identity) => <section key={identity.fingerprint} className="studio-card" aria-label={s("原身份 {{p0}}", {p0: identity.fingerprint.slice(0, 8)})}><span className="li-lab">{s("原连接")}</span><h2>{s("原身份 ·")}{identity.fingerprint.slice(0, 8)}</h2><Button icon={<Download size={15} />} disabled={busy} onClick={() => void act(async () => { const source = await exportTaskJournal(identity); saveAs(new Blob([source], { type: "application/json" }), `comfy-studio-tasks-${identity.fingerprint.slice(0, 8)}.json`); })}>{s("导出原身份清单")}</Button>
                 {values.filter((task) => task.identity.fingerprint === identity.fingerprint).map((task) => {
                     let model = s("原任务");
                     try { model = JSON.parse(task.body).model || model; } catch { /* Retain damaged records for explicit recovery. */ }

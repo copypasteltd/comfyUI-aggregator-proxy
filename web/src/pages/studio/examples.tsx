@@ -1,5 +1,5 @@
 import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Alert, Button, Tag } from "antd";
 import { AudioLines, Box, Clapperboard, Image, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +17,35 @@ import "./examples.css";
 
 const sampleFiles = ["robot-subject.png", "robot-style.png"];
 const sampleUrl = (name: string) => `${import.meta.env.BASE_URL}examples/${name}`;
+const demoUrl = (name: string) => `${import.meta.env.BASE_URL}studio-demos/${name}`;
+const DemoModelViewer = lazy(() => import("@/components/studio-model3d-viewer"));
+
+function DemoModel() {
+    const [load, setLoad] = useState(false), [data, setData] = useState<ArrayBuffer>(), [error, setError] = useState("");
+    useEffect(() => {
+        if (!load) return;
+        const controller = new AbortController();
+        void fetch(demoUrl("geometry.glb"), { credentials: "omit", signal: controller.signal }).then(async response => {
+            if (!response.ok) throw new Error(s("示意文件暂时无法读取，请重试"));
+            const bytes = await response.arrayBuffer(); controller.signal.throwIfAborted(); setData(bytes);
+        }).catch(reason => { if (!controller.signal.aborted) { setError(reason.message); setLoad(false); } });
+        return () => controller.abort();
+    }, [load]);
+    return <>{error && <p role="alert">{s(error)}</p>}{data ? <Suspense fallback={<p role="status">{s("正在解析三维原件…")}</p>}><DemoModelViewer data={data} /></Suspense> : <Button loading={load} onClick={() => { setError(""); setLoad(true); }}>{s("查看 3D 示意")}</Button>}</>;
+}
+
+function DemoGallery() {
+    const [open, setOpen] = useState(false);
+    return <details className="studio-demo-gallery studio-card" onToggle={event => setOpen(event.currentTarget.open)}>
+        <summary>{s("视频、音频与 3D 交互示意")}</summary>
+        <p className="studio-note">{s("以下文件在本地合成，仅演示播放、试听和旋转操作，不代表模型生成质量。打开案例后仍需选择当前授权模型、填写合法输入并确认提交。")}</p>
+        {open && <div className="studio-demo-grid">
+            <figure><video controls playsInline preload="none" poster={sampleUrl("robot-subject.png")} src={demoUrl("motion.mp4")} aria-label={s("视频交互示意")} /><figcaption>{s("视频：使用文字、首帧或多参考案例；具体输入和规格以当前模型说明为准。")}</figcaption></figure>
+            <figure><audio controls preload="none" src={demoUrl("tones.wav")} aria-label={s("音频交互示意")} /><figcaption>{s("音频：打开音频案例后填写工作流要求的提示或文本；参考音频与转写需由你提供。")}</figcaption></figure>
+            <figure><DemoModel /><figcaption>{s("3D：几何体 GLB 示意。图片转 3D 案例需提供图片；模型交付和浏览器预览能力分别说明。")}</figcaption></figure>
+        </div>}
+    </details>;
+}
 
 export default function StudioExamplesPage() {
     useStudioTranslation();
@@ -51,9 +80,10 @@ export default function StudioExamplesPage() {
         finally { opening.current = false; setBusy(undefined); }
     };
     return <main className="studio-page studio-examples">
-        <header className="studio-page-heading"><span className="li-lab">START CREATING</span><h1>{s("从一个案例开始")}</h1><p>{s("选择创作方向，打开带有描述和参考素材的独立画布。你可以自由修改；确认表单并点击“创建任务”后，才会调用生成服务。")}</p></header>
+        <header className="studio-page-heading"><span className="li-lab">{s("开始创作")}</span><h1>{s("从一个案例开始")}</h1><p>{s("选择创作方向，打开带有描述和参考素材的独立画布。你可以自由修改；确认表单并点击“创建任务”后，才会调用生成服务。")}</p></header>
         {error && <Alert role="alert" type="error" showIcon title={s("案例尚未打开")} description={s(error)} />}
         <p className="studio-note">{s("示例图片用于演示输入，不是本次生成效果。模型、规格和参考角色来自当前连接；未连接时也可打开案例画布。")}</p>
+        <DemoGallery />
         <section className="studio-examples-grid" aria-label={s("预设案例")}>
             {localizedStudioExamples().map((example) => {
                 const model = catalog && exampleModel(example, catalog);

@@ -1,4 +1,4 @@
-import { s, useStudioTranslation, studioLocale } from "@/i18n/studio";
+import { s, useStudioTranslation } from "@/i18n/studio";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Alert, Button } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
@@ -20,9 +20,12 @@ import "@/pages/studio/desk/dsh/host-theme.css";
 import "@/pages/studio/desk/dsh/integration.css";
 import "@/styles/studio-workspace.css";
 import { cancelIdentityTransfers } from "@/services/studio-transfer";
+import { useStudioNavigation } from "@/hooks/use-studio-navigation";
+import StudioConnectionStatus from "@/components/studio-connection-status";
 
 export default function StudioLayout({ children }: { children: ReactNode }) {
     useStudioTranslation();
+    useStudioNavigation();
     const client = useStudioStore((state) => state.client);
     const changes = useStudioStore((state) => state.catalogChanges);
     const dismissChanges = useStudioStore((state) => state.dismissCatalogChanges);
@@ -56,7 +59,7 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
                         {utility ? [["/config", "连接服务"], ["/storage", "本机存储"], ["/task-access", "接管已有任务"]].map(([path, label]) => <NavLink className={location.pathname === path ? "is-on" : ""} key={path} to={path}>{s(label)}</NavLink>) : <span className="workspace-section">{s(section?.label || "灵感中心")}</span>}
                     </nav>
                     <span className="workspace-grow" />
-                    <NavLink to="/config" className="md-open-dock workspace-service" title={client?.origin || s("连接你的生成服务")}><span className="dsh-connection-dot" data-connected={Boolean(client)} />{s(client ? "已连接" : "连接服务")}</NavLink>
+                    <StudioConnectionStatus />
                 </>}
             </header>
             <StudioToolbarContext.Provider value={toolbar}>
@@ -64,10 +67,12 @@ export default function StudioLayout({ children }: { children: ReactNode }) {
             </StudioToolbarContext.Provider>
             <SettingsDialog />
             <DeskExtensions /><FormDialog />
-            <Toast />
         </div>
+        <aside className="studio-feedback-stack" aria-label={s("工作区通知")}>
         {save.error && <Alert className="studio-save-error" role="alert" type="error" showIcon title={s("本机编辑尚未保存")} description={s(save.error)} action={save.canRetry ? <Button onClick={() => { void retryStudioSave().catch(() => {}); }}>{s("重试保存")}</Button> : undefined} />}
         {changes && <Alert className="studio-catalog-notice" type="info" showIcon title={s("服务目录已更新")} description={<><span>{s("新增")}{changes.added.length}{s("、移除")}{changes.removed.length}{s("、发布或说明变化")}{changes.updated.length}{changes.policyChanged ? s(" · Key权限说明更新") : ""}{changes.contractChanged ? s(" · 提交保护声明更新") : ""}。</span><details><summary>{s("查看受影响模型")}</summary><p>{[...changes.added, ...changes.removed, ...changes.updated].join("、") || s("模型列表保留，请核对当前授权范围")}</p></details><NavLink to="/models">{s("查看当前模型")}</NavLink></>} closable onClose={dismissChanges} />}
         <StudioTransferTray />
+        <Toast />
+        </aside>
     </div>;
 }
