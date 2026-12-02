@@ -16,11 +16,11 @@ export async function verifyWorkspace168({page,goto,shot,report,check,browserApi
     try {
         await page.getByRole('button',{name:'退出连接',exact:true}).click();await page.getByText('当前会话已断开，但保存的 Key 尚未移除',{exact:true}).waitFor();
         assert((await profiles()).find(item=>item.name==='168 connected A').remembered);assert.equal(await page.getByRole('button',{name:'退出连接',exact:true}).count(),0);
-        await page.getByRole('button',{name:'重试移除保存的 Key',exact:true}).click();await page.getByText('当前会话已断开，但保存的 Key 尚未移除',{exact:true}).waitFor();
+        await page.getByRole('button',{name:/重试移除保存的 Key$/}).click();await page.getByText('当前会话已断开，但保存的 Key 尚未移除',{exact:true}).waitFor();
         assert((await profiles()).find(item=>item.name==='168 connected A').remembered);await shot('key-removal-failure-retry');
     } finally {await page.evaluate(()=>window.__restoreProfilePut168());}
     await choose('已保存的连接','168 connected B');await connect('168 connected B','synthetic-158-b');
-    await page.getByRole('button',{name:'重试移除保存的 Key',exact:true}).click();await observe(async()=>await page.getByRole('button',{name:'重试移除保存的 Key',exact:true}).count()===0);
+    await page.getByRole('button',{name:/重试移除保存的 Key$/}).click();await observe(async()=>await page.getByRole('button',{name:/重试移除保存的 Key$/}).count()===0);
     const saved=await profiles();assert(!saved.find(item=>item.name==='168 connected A').remembered);assert(saved.find(item=>item.name==='168 connected B').remembered);
     assert((await page.locator('[aria-label="当前正在使用的连接"]').innerText()).includes('168 connected B'));
     report.review_168.key_removal={failure_visible:true,repeat_failure_retains_warning:true,only_original_identity_retried:true,new_connection_remains_active:true,other_saved_key_retained:true};
@@ -43,7 +43,7 @@ export async function verifyWorkspace168({page,goto,shot,report,check,browserApi
         const broken=api.state.models[0].id;delete api.state.models[0].usage;await refresh();assert(await name.isVisible());
         await goto('models');if(await page.getByRole('button',{name:'重置筛选',exact:true}).count())await page.getByRole('button',{name:'重置筛选',exact:true}).click();
         const card=page.locator('.studio-model-card').filter({hasText:broken});await card.waitFor();assert((await card.innerText()).includes('缺少受支持的模型用法说明'));
-        await card.locator('.studio-card-open').click();const drawer=page.locator('.studio-model-drawer.ant-drawer-open');await drawer.getByText('缺少受支持的模型用法说明',{exact:true}).waitFor();assert.equal(await drawer.getByRole('button',{name:'用此模型新建画布',exact:true}).count(),0);await shot('unavailable-model-isolated');await closeStudioDrawers(page);
+        await card.locator('.studio-card-open').click();const drawer=page.locator('.ant-drawer-open .studio-model-drawer');await drawer.getByText('缺少受支持的模型用法说明',{exact:true}).waitFor();assert.equal(await drawer.getByRole('button',{name:'用此模型新建画布',exact:true}).count(),0);await shot('unavailable-model-isolated');await closeStudioDrawers(page);
         await goto('library');await page.locator('[data-example-id="product-photo"] .studio-example-availability b').waitFor();
         await page.locator('[data-example-id="product-photo"] button').click();await page.waitForURL(/\/canvas\//);await page.locator('.studio-composer').getByRole('combobox',{name:'生成模型',exact:true}).waitFor();await closeStudioDrawers(page);
         report.review_168.catalog={bad_model_reason_visible:true,settings_retained:true,unavailable_detail_cannot_generate:true,complete_models_and_examples_usable:true};
@@ -63,7 +63,7 @@ export async function verifyWorkspace168({page,goto,shot,report,check,browserApi
     await goto('library');await page.locator('.studio-workflow-gallery > summary').click();await page.locator('.studio-workflow-gallery figure').first().waitFor();await observe(async()=>await page.locator('.studio-workflow-gallery .studio-example-availability[aria-busy=true]').count()===0);
     await inject('/canvas/');
     try {
-        await page.locator('.studio-workflow-gallery figure').first().getByRole('button',{name:'用此案例创建画布',exact:true}).click();await page.waitForURL(/\/canvas\//);await page.locator('.studio-composer').getByText('Synthetic 168 validation fault',{exact:true}).waitFor();await shot('case-form-validation-retry');
+        await page.locator('.studio-workflow-gallery figure').first().getByRole('button',{name:'用此案例创建画布',exact:true}).click();await page.waitForURL(/\/canvas\//);await page.locator('.studio-composer .ant-alert').filter({hasText:'Synthetic 168 validation fault'}).getByRole('button',{name:'重试案例校验',exact:true}).waitFor();await shot('case-form-validation-retry');
     } finally {await page.evaluate(()=>window.__restoreCaseValidator168());}
     const reads=catalogReads();await page.locator('.studio-composer').getByRole('button',{name:'重试案例校验',exact:true}).click();await page.locator('.studio-composer').getByRole('combobox',{name:'生成模型',exact:true}).waitFor();assert.equal(catalogReads(),reads);assert((await page.locator('.studio-composer textarea').first().inputValue()).includes('ivory ceramic'));await closeStudioDrawers(page);
     await inject('/library');
