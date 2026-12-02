@@ -47,7 +47,8 @@ export async function verifyWorkspace166({page,goto,shot,report,check,context,ne
     for(const action of ['navigate','stop']){
         if(!page.url().endsWith('/studio/library'))await goto('library');
         const summary=page.locator('.studio-workflow-gallery > summary');if(!(await summary.evaluate(node=>node.parentElement.open)))await summary.click();
-        const figure=page.locator('.studio-workflow-gallery figure').last(),button=figure.locator('.studio-actions button').last();await button.scrollIntoViewIfNeeded();await figure.locator('img').evaluate(node=>node.decode());
+        const figure=page.locator('.studio-workflow-gallery figure').last(),button=figure.locator('.studio-actions button').last(),reference=figure.locator('img');
+        await reference.scrollIntoViewIfNeeded();await observe(async()=>await reference.evaluate(node=>node.complete&&node.naturalWidth>0));await reference.evaluate(node=>node.decode());await button.scrollIntoViewIfNeeded();
         let release,requested=false;const pending=new Promise(resolve=>{release=resolve;});
         const hold=async route=>{requested=true;await pending;await route.fulfill({status:200,contentType:'image/png',body:imageBytes}).catch(()=>{});};
         await page.route(imageUrl,hold);
