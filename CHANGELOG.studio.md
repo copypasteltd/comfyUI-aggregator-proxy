@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 163.1 · 工作区交互与资源 / Workspace interaction and resources
+
+已发布01–13项：关闭跳转弹窗、会话配置草稿、列表位置恢复、三语模块标题、手机折叠筛选与键盘分栏、统一通知、最近连接状态、预览释放、路由恢复、只读本机任务、合成媒体展示及旧样式清理。349项检查及原生/公网回归通过；真机设备暂缺。完整记录见文档50，当前45张截图见手册51。
+
+Published review items 01–13: dialog navigation, session settings drafts, list restoration, localized route titles, compact mobile filters and keyboard tabs, coordinated feedback, last-checked connection status, preview release, route recovery, read-only local tasks, synthetic media demos and unused-style cleanup. 349 unit checks and native/public regressions pass; physical devices remain unavailable. See documents 50/51 for exact scope and 45 current screenshots.
+
 ## 文档更新 · 当前162.2 / Documentation for current162.2
 
 - [文档] 系统整理中英README、架构与操作、接口/数据边界、已知问题及完整截图索引。

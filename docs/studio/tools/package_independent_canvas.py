@@ -131,7 +131,7 @@ def main():
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
         assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox'
-    if release in {'canvas-20261202.162.1', 'canvas-20261202.162.2'}:
+    if release in {'canvas-20261202.162.1', 'canvas-20261202.162.2', 'canvas-20261202.163.1'}:
         assert len(arguments) == 3 and composer_path is None and set(iteration_reports) == {'pointer'}
         assert browser['build_report'] == build_path.relative_to(ROOT).as_posix()
         assert browser['browser_engine'] == 'chromium' and len(browser['layout_checks']) == 120 and len(browser['workspace_checks']) == 288
@@ -145,6 +145,11 @@ def main():
             assert checked['writing']['real_llm_posts'] == checked['api']['real_gpu_posts'] == 0
             assert not checked['api']['assertion_failures'] and not checked['page_errors'] and not checked['forbidden_requests']
         assert iteration_reports['pointer'][1]['browser_engine'] == 'firefox' and len(iteration_reports['pointer'][1]['workspace_checks']) == 144 and len(iteration_reports['pointer'][1]['maintenance_checks']) == 12
+    if release == 'canvas-20261202.163.1':
+        for checked in [browser, iteration_reports['pointer'][1]]:
+            assert checked['release'] == '163.1' and len(checked['checks']) >= 25
+            assert checked['review_163']['additional_generation_submissions'] == 0
+            assert checked['review_163']['previews']['retained_after_leaving'] == 0
     assert build['source_before'] == build['source_after'] == build['copied_source_after'] == source_digest()
     clean = json.loads((ROOT / build['clean_install_reused']['file']).read_text(encoding='utf-8')) if build.get('clean_install_reused') else build
     assert any(stage['name'] == 'clean-install' and stage['exit_code'] == 0 for stage in clean['stages'])

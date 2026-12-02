@@ -1,0 +1,156 @@
+{
+  "scope": "Intermediate attempts, including passed but superseded sources and concentrated debugging without a layout matrix; not final delivery. Native screenshot contention, selectors, rendering observation order and the observed notification/mobile-status styles were corrected. No timeout was increased.",
+  "attempts": [
+    {
+      "attempt": "debug-chromium",
+      "passed": false,
+      "failure": "locator.fill: Timeout 20000ms exceeded.",
+      "checks_completed": 16,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "debug2-chromium",
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "checks_completed": 17,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "final-chromium",
+      "passed": false,
+      "failure": "page.screenshot: Timeout 20000ms exceeded.",
+      "checks_completed": 10,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "final-firefox",
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "checks_completed": 17,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "accepted-chromium",
+      "passed": false,
+      "failure": "locator.click: Timeout 20000ms exceeded.",
+      "checks_completed": 19,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "concentrated-chromium",
+      "passed": false,
+      "failure": "locator.waitFor: Error: strict mode violation: locator('.studio-demo-gallery').locator('video,audio,canvas') resolved to 3 elements:",
+      "checks_completed": 21,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "concentrated2-chromium",
+      "passed": true,
+      "failure": "",
+      "checks_completed": 26,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "release-chromium",
+      "passed": true,
+      "failure": "",
+      "checks_completed": 27,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "release-firefox",
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: false == true",
+      "checks_completed": 23,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    },
+    {
+      "attempt": "public-chromium",
+      "passed": false,
+      "failure": "locator.click: Timeout 20000ms exceeded.",
+      "checks_completed": 1,
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "final_publication_acceptance": false
+    }
+  ],
+  "public_verifier_adjustment": "Each actual drawer is now observed until hidden, avoiding a second click on its closing class. This is a docs/tools verifier change; deployed source remains 711a397 and no product rebuild was performed."
+}
