@@ -35,7 +35,7 @@ export function getAntThemeConfig(dark: boolean): ThemeConfig {
         const c = studioPalette[dark ? "dark" : "light"];
         return {
             algorithm: dark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
-            token: { colorPrimary: c.ink, colorPrimaryHover: c.muted, colorPrimaryActive: c.ink, colorInfo: c.ink, colorText: c.ink, colorTextSecondary: c.muted, colorTextLightSolid: c.onPrimary, colorLink: c.ink, colorLinkHover: c.muted, colorBgLayout: c.base, colorBgContainer: c.panel, colorBgElevated: c.panel, colorBorder: c.border, colorError: c.error, controlItemBgActive: c.active, controlItemBgHover: c.hover, borderRadius: 12, controlHeight: 36, fontSize: 14, fontFamily: studioFont },
+            token: { colorPrimary: c.ink, colorPrimaryHover: c.muted, colorPrimaryActive: c.ink, colorInfo: c.ink, colorInfoBg: c.panel, colorInfoBorder: c.border, colorInfoText: c.ink, colorText: c.ink, colorTextSecondary: c.muted, colorTextLightSolid: c.onPrimary, colorLink: c.ink, colorLinkHover: c.muted, colorBgLayout: c.base, colorBgContainer: c.panel, colorBgElevated: c.panel, colorBorder: c.border, colorError: c.error, controlItemBgActive: c.active, controlItemBgHover: c.hover, borderRadius: 12, controlHeight: 36, fontSize: 14, fontFamily: studioFont },
             components: {
                 Button: { primaryShadow: "none", defaultShadow: "none", fontWeight: 400, primaryColor: c.onPrimary, defaultColor: c.ink, defaultHoverColor: c.ink, defaultActiveColor: c.ink, defaultHoverBg: c.hover },
                 Select: { optionSelectedBg: c.active, optionSelectedColor: c.ink, optionActiveBg: c.hover },

@@ -164,6 +164,17 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await page.getByRole('button', { name: '刷新目录', exact: true }).waitFor();
     await goto('tasks'); await page.reload();
     await page.getByText('本机任务记录仍保留', { exact: true }).waitFor();
+    report.info_alert_contrast = [];
+    for (const dark of [false, true]) {
+        if ((await page.locator('.studio-dsh-shell').getAttribute('data-ds-dark-theme') !== null) !== dark) await page.locator('.dsh-rail-bottom button').click();
+        const colors = await page.locator('.ant-alert-info').evaluate(node => {
+            const background = getComputedStyle(node).backgroundColor, foreground = getComputedStyle(node.querySelector('.ant-alert-description')).color;
+            const luminance = text => text.match(/[\d.]+/g).slice(0,3).map(Number).map(c => { const v = c / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((sum, c, i) => sum + c * [.2126,.7152,.0722][i], 0);
+            const a = luminance(background), b = luminance(foreground);
+            return { background, foreground, ratio: (Math.max(a,b) + .05) / (Math.min(a,b) + .05) };
+        });
+        assert(colors.ratio >= 4.5, JSON.stringify({dark,...colors})); report.info_alert_contrast.push({dark,...colors});
+    }
     await page.locator('.studio-task-card').first().waitFor();
     assert((await page.locator('.studio-task-card').count()) > 0);
     assert.equal(await page.getByRole('button', { name: '查询原任务', exact:true }).count(), 0);
