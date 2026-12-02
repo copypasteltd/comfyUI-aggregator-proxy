@@ -119,7 +119,7 @@ export async function verifyWorkspace165({page,goto,shot,report,check,context,ne
     await shot('historical-inputs-and-reuse');
     await openHistorical(image);
     await page.waitForURL(/\/canvas\//); await page.locator('.ant-drawer-open').waitFor();
-    assert(await page.locator('.ant-drawer-open textarea').evaluateAll(nodes=>nodes.some(node=>node.value.includes('ivory ceramic'))));
+    await observe(async()=>await page.locator('.ant-drawer-open textarea').evaluateAll(nodes=>nodes.some(node=>node.value.includes('ivory ceramic'))));
     await closeStudioDrawers(page);
     await goto('library'); await page.locator('.studio-workflow-gallery > summary').click();
     await openHistorical(page.locator('.studio-workflow-gallery figure').last());

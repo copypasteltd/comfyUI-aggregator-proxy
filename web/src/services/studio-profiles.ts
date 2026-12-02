@@ -2,6 +2,10 @@ import localforage from "localforage";
 
 export type StudioProfile = { id: string; name: string; origin: string; fingerprint: string; savedKey?: string };
 export type StudioConnections = { version: 1; profiles: StudioProfile[]; activeProfileId: string };
+export function profileIdentityRemoved(previous: StudioProfile[], next: StudioProfile[], id: string | undefined, identity: Pick<StudioProfile, "origin" | "fingerprint">) {
+    const matches = (profile: StudioProfile) => profile.id === id && profile.origin === identity.origin && profile.fingerprint === identity.fingerprint;
+    return previous.some(matches) && !next.some(matches);
+}
 const storage = localforage.createInstance({ name: "comfy-aggregator-studio", storeName: "profiles", driver: localforage.INDEXEDDB });
 const listeners = new Set<() => void>();
 let channel: BroadcastChannel | undefined;

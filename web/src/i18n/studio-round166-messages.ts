@@ -1,0 +1,17 @@
+export const round166Messages: Record<string, [string, string]> = {
+    "当前匹配模型：": ["Current matching model: ", "Текущая подходящая модель: "],
+    "正在核对当前案例参数…": ["Checking current sample parameters…", "Проверка текущих параметров примера…"],
+    "使用当前规格，请核对历史差异": ["Using the current specification; review differences from the historical input", "Используются текущие настройки; проверьте отличия от исходных"],
+    "历史请求参数与当前规格一致": ["Historical request parameters match the current specification", "Исходные параметры запроса соответствуют текущим настройкам"],
+    "未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。": ["Historical parameters not reused: {{fields}}. Original values remain available in the sample.", "Не перенесены исходные параметры: {{fields}}. Оригинальные значения доступны в примере."],
+    "当前服务仅支持查看，案例仍可编辑": ["This service supports viewing only; you can still edit the sample", "Сервис поддерживает только просмотр; пример можно редактировать"],
+    "当前目录未发布此类模型": ["The current catalog does not publish this model type", "В текущем каталоге нет моделей этого типа"],
+    "同类模型当前不可用，请查看模型说明": ["Models of this type are currently unavailable; see their descriptions", "Модели этого типа сейчас недоступны; см. описание моделей"],
+    "当前 Key 未授权可用规格": ["This Key has no authorized available specification", "Для этого ключа нет разрешённых доступных настроек"],
+    "现有模型的参考或专用输入要求与案例不同": ["Available models require different reference or dedicated inputs", "Доступные модели требуют других референсов или специальных входных данных"],
+    "仍可打开并编辑画布，连接匹配模型后再生成。": ["You can still open and edit the canvas; connect a matching model before generating.", "Холст можно открыть и редактировать; для генерации подключите подходящую модель."],
+    "案例参数暂时无法核对，请重试": ["Sample parameters could not be checked. Please try again.", "Не удалось проверить параметры примера. Повторите попытку."],
+    "正在准备案例：{{name}}": ["Preparing sample: {{name}}", "Подготовка примера: {{name}}"],
+    "停止案例准备": ["Stop sample preparation", "Остановить подготовку примера"],
+    "案例准备已停止，已保存内容保留；未发起生成。": ["Sample preparation stopped. Saved content is retained; no generation was submitted.", "Подготовка примера остановлена. Сохранённые данные остаются; генерация не запускалась."],
+};

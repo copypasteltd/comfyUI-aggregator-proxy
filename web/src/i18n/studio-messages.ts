@@ -1,4 +1,5 @@
 import { round165Messages } from "./studio-round165-messages";
+import { round166Messages } from "./studio-round166-messages";
 import { reviewStudioMessages } from "./studio-review-messages";
 import { workspaceStudioMessages } from "./studio-workspace-messages";
 import { iterationStudioMessages } from "./studio-iteration-messages";
@@ -6,7 +7,7 @@ import { legacyStudioMessages } from "./studio-legacy-messages";
 import { extraStudioMessages } from "./studio-extra-messages";
 // Canonical interface messages. User content and published API descriptions are never rewritten.
 export const studioMessages: Record<string, [string, string]> = {
-    ...workspaceStudioMessages, ...round165Messages, ...reviewStudioMessages,
+    ...workspaceStudioMessages, ...round165Messages, ...round166Messages, ...reviewStudioMessages,
     ...legacyStudioMessages, ...extraStudioMessages, ...iterationStudioMessages,
     "散落": ["Scattered", "Россыпь"],
     "文件": ["Files", "Файлы"], "选择素材文件": ["Choose media files", "Выбрать медиафайлы"],

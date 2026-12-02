@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { changeProfiles, readProfiles, renameSavedProfile, subscribeProfiles, type StudioProfile, type StudioConnections } from "@/services/studio-profiles";
+import { changeProfiles, readProfiles, renameSavedProfile, subscribeProfiles, profileIdentityRemoved, type StudioProfile, type StudioConnections } from "@/services/studio-profiles";
 export type { StudioProfile } from "@/services/studio-profiles";
 import { nanoid } from "nanoid";
 import { AggregatorClient, normalizeOrigin } from "@/services/api/aggregator/client";
@@ -35,8 +35,9 @@ let hydration: Promise<void> | undefined;
 let watching = false, profileRead = 0;
 function applyProfiles(snapshot: StudioConnections) {
     const state = useStudioStore.getState(), active = snapshot.profiles.find(profile => profile.id === state.activeProfileId);
-    const identity = state.client || (state.loading ? null : state.localIdentity);
-    if (identity && (!active || active.origin !== identity.origin || active.fingerprint !== identity.fingerprint)) {
+    const identity = state.client || state.localIdentity;
+    const identityProfileId = state.client ? state.activeProfileId : state.localIdentity?.profileId;
+    if (identity && profileIdentityRemoved(state.profiles, snapshot.profiles, identityProfileId, identity)) {
         refreshing?.abort(); ++connectionRevision;
         useStudioStore.setState({ profiles: snapshot.profiles, activeProfileId: snapshot.activeProfileId, client: null, localIdentity: null, catalog: null, loading: false, catalogCheckedAt: undefined, diagnostic: undefined, error: "连接已在其他标签页移除，请重新选择" });
     } else useStudioStore.setState({ profiles: snapshot.profiles, ...(!identity && !state.loading ? { activeProfileId: active ? state.activeProfileId : snapshot.activeProfileId } : {}) });

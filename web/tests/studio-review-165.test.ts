@@ -57,7 +57,7 @@ test("historical examples extend the existing templates with distinct IDs and ex
 for (const example of workflowExamples) test(`historical ${example.id}: defaults match the current published model and never use the old model ID as authorization`, async () => {
     const current = { ...catalog, models: catalog.models.map(model => ({ ...model, id: "current-165-" + model.id, usage: { ...model.usage, request_schema: { ...model.usage.request_schema, properties: { ...(model.usage.request_schema.properties as object), model: { const: "current-165-" + model.id } } } } })) };
     const model = exampleModel(example,current)!; assert(model);
-    const defaults = exampleDefaults(example,model,catalog.policy); assert(defaults.presetIndex>=0);
+    const defaults = await exampleDefaults(example,model,catalog.policy); assert(defaults.presetIndex>=0);
     const slots = model.usage.references.slots.filter(slot => slot.path!=='input.mask');
     const references=Object.fromEntries(slots.map(slot=>[slot.path,{assetId:'asset_historical_fixture'}]));
     const input = example.prompt ? {prompt:example.prompt} : {};

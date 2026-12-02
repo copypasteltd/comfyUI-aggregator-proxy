@@ -2,7 +2,8 @@ import { s } from "@/i18n/studio";
 import type { AccessPolicy, AssetKind, Catalog, CatalogModel, JsonObject, TaskType } from "@/services/api/aggregator/types";
 import { firstAllowedPreset } from "@/services/api/aggregator/composer";
 import { composerSlots } from "@/services/api/aggregator/inputs";
-import { presetPolicyReason, schemaProperties } from "@/services/api/aggregator/capabilities";
+import { presetParameters, presetPolicyReason, schemaProperties } from "@/services/api/aggregator/capabilities";
+import { validateModelSchema } from "@/services/api/aggregator/schema-rpc";
 
 export type StudioExample = { id: string; title: string; description: string; taskType: TaskType; references: number; prompt: string; steps: string; manualInputs?: boolean; kinds?: AssetKind[]; texts?: Record<string, string>; historicalModel?: string; parameters?: JsonObject; files?: string[] };
 export const workflowExamples: StudioExample[] = [
@@ -28,11 +29,29 @@ export const studioExamples: StudioExample[] = [
     ...workflowExamples,
 ];
 
-export function exampleDefaults(example: StudioExample, model: CatalogModel, policy: AccessPolicy) {
+export async function exampleDefaults(example: StudioExample, model: CatalogModel, policy: AccessPolicy) {
     const requested = example.parameters || {}, first = firstAllowedPreset(model, policy);
-    const exact = model.usage.presets.findIndex(preset => !presetPolicyReason(model, preset, policy) && Object.entries(preset).every(([name, value]) => requested[name] === value));
-    const presetIndex = example.parameters && exact >= 0 ? exact : first, fixed = model.usage.presets[presetIndex] || {}, allowed = schemaProperties(model.usage, "parameters");
-    return { presetIndex, parameters: Object.fromEntries(Object.entries(requested).filter(([name]) => name !== "n" && name in allowed && !(name in fixed))), usesCurrentSpecification: Boolean(example.parameters && (exact < 0 || Object.keys(requested).some(name => name !== "n" && !(name in allowed)))) };
+    const allowed = schemaProperties(model.usage, "parameters");
+    const exact = model.usage.presets.findIndex(preset => !presetPolicyReason(model, preset, policy) && Object.entries(preset).filter(([name]) => name in allowed).every(([name, value]) => requested[name] === value));
+    const presetIndex = example.parameters && exact >= 0 ? exact : first, fixed = model.usage.presets[presetIndex] || {}, parameters: JsonObject = {}, changedParameters: string[] = [];
+    for (const [name, value] of Object.entries(requested)) {
+        if (name === "n") continue;
+        if (!(name in allowed) || name in fixed && value !== fixed[name]) { changedParameters.push(name); continue; }
+        if (name in fixed) continue;
+        const candidate = { ...parameters, [name]: value };
+        const checked = await validateModelSchema(model.usage.request_schema, { ...model.usage.example_request, model: model.id, task_type: model.task_type, parameters: { ...presetParameters(model.usage, fixed), ...candidate } });
+        if (checked.valid) parameters[name] = value; else changedParameters.push(name);
+    }
+    return { presetIndex, parameters, changedParameters, usesCurrentSpecification: Boolean(example.parameters && (exact < 0 || changedParameters.length)) };
+}
+
+export function exampleMatchReason(example: StudioExample, catalog: Catalog) {
+    const models = catalog.models.filter(model => model.task_type === example.taskType);
+    if (!models.length) return "当前目录未发布此类模型";
+    const available = models.filter(model => !model.unavailable_reason);
+    if (!available.length) return "同类模型当前不可用，请查看模型说明";
+    if (!available.some(model => firstAllowedPreset(model, catalog.policy) >= 0)) return "当前 Key 未授权可用规格";
+    return "现有模型的参考或专用输入要求与案例不同";
 }
 
 export function exampleModel(example: Pick<StudioExample, "taskType" | "references" | "kinds" | "texts">, catalog: Catalog): CatalogModel | undefined {

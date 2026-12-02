@@ -11,8 +11,14 @@
 @media (max-width: 1050px) { .studio-examples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .studio-examples-grid { grid-template-columns: 1fr; } }
 .studio-workflow-gallery .studio-demo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.studio-workflow-gallery img { max-width:100%; width:100%; max-height:300px; object-fit:contain; border-radius:12px; }
+.studio-workflow-gallery img { max-width:100%; width:100%; height:auto; aspect-ratio:1; max-height:300px; object-fit:contain; border-radius:12px; }
 .studio-workflow-gallery code { display:block; overflow-wrap:anywhere; }
 .studio-workflow-inputs summary { min-height:44px; cursor:pointer; padding-block:10px; }
 .studio-workflow-inputs pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; max-height:240px; overflow:auto; }
 @media (max-width:760px) { .studio-workflow-gallery .studio-demo-grid { grid-template-columns:minmax(0,1fr); } }
+.studio-example-preparing { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-block:16px; }
+@media (pointer:coarse), (max-width:760px) {
+    .studio-examples .studio-actions { gap:12px; padding-block:4px; }
+    .studio-examples .studio-actions .ant-btn, .studio-examples .studio-example-card > .ant-btn, .studio-example-preparing .ant-btn { min-width:44px; }
+    .studio-examples .studio-actions .ant-btn::after, .studio-examples .studio-example-card > .ant-btn::after, .studio-example-preparing .ant-btn::after { content:""; position:absolute; inset:50% 0 auto; height:100%; min-height:44px; transform:translateY(-50%); }
+}

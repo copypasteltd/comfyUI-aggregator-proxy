@@ -110,29 +110,35 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
         return Object.fromEntries(entries);
     };
     useEffect(() => {
-        if (!draft) { initializedDraft.current = undefined; draftIdentity.current = formKey; return; }
-        if (draftIdentity.current !== formKey) { draftIdentity.current = formKey; setFormReady(""); close(); return; }
-        if (initializedDraft.current === draft.id) return;
-        if (!catalog) { setModelId(""); return; }
-        const recovered = restoring.current;
-        if (recovered?.draft.id === draft.id) {
-            const current = models.find(item => item.id === recovered.modelId);
-            setModelId(recovered.modelId); setSelectedPreset(recovered.preset); setConfirmedModel(current?.release.digest === recovered.releaseDigest && equal(current?.usage, recovered.modelUsage) ? current : undefined);
-            setCount(recovered.count); setInput(recovered.input); setParameters(recovered.parameters); setTexts(recovered.texts); setParentId(recovered.parentId); setParent(undefined); setChoices(recovered.choices); setWeights(recovered.weights); setCanvasSources(recovered.canvasSources);
-            setError(s("已恢复本机草稿，请核对当前模型、规格、参考原件和到期时间；尚未上传或生成"));
-            initializedDraft.current = draft.id; restoring.current = undefined; setFormReady(formKey + ":" + draft.id); return;
-        }
-        const imageCount = selectedSources.filter((node) => node.type === CanvasNodeType.Image).length;
-        const example = studioExamples.find((item) => item.id === draft.exampleId);
-        const suggested = draft.preferredModel ? suggestComposerModel(models, catalog.policy, draft.preferredModel) : example ? exampleModel(example, catalog) : draft.taskType ? exampleModel({ taskType: draft.taskType, references: imageCount }, catalog) : suggestComposerModel(models, catalog.policy, undefined, draft.media, imageCount);
-        const previous = draft.request;
-        const sample = example && suggested ? exampleDefaults(example, suggested, catalog.policy) : undefined;
-        const matched = previous && suggested ? suggested.usage.presets.findIndex((preset) => Object.entries(preset).every(([name, value]) => previous.parameters[name] === value)) : sample?.presetIndex ?? (suggested ? firstAllowedPreset(suggested, catalog.policy) : -1);
-        const copiedInput = previous ? Object.fromEntries(Object.entries(previous.input).filter(([name]) => !structuredInputFields.includes(name))) : { prompt: draft.prompt };
-        const fixed = suggested?.usage.presets[matched] || {};
-        setModelId(suggested?.id || ""); setSelectedPreset(suggested?.usage.presets[matched]); setConfirmedModel(suggested); setCount(1); setInput(copiedInput); setParameters(previous ? Object.fromEntries(Object.entries(previous.parameters).filter(([name]) => name !== "n" && !(name in fixed))) : sample?.parameters || {}); setTexts(previous?.input.texts as Record<string, string> || example?.texts || {}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError(previous && matched < 0 ? s("原任务的规格已不在当前目录，请重新选择合法规格") : sample?.usesCurrentSpecification ? s("历史规格与当前目录不同，已选当前可用规格，请核对后再提交。") : "");
-        initializedDraft.current = draft.id;
-        setFormReady(formKey + ":" + draft.id);
+        let active = true;
+        const initialize = async () => {
+            if (!draft) { initializedDraft.current = undefined; draftIdentity.current = formKey; return; }
+            if (draftIdentity.current !== formKey) { draftIdentity.current = formKey; setFormReady(""); close(); return; }
+            if (initializedDraft.current === draft.id) return;
+            if (!catalog) { setModelId(""); return; }
+            const recovered = restoring.current;
+            if (recovered?.draft.id === draft.id) {
+                const current = models.find(item => item.id === recovered.modelId);
+                setModelId(recovered.modelId); setSelectedPreset(recovered.preset); setConfirmedModel(current?.release.digest === recovered.releaseDigest && equal(current?.usage, recovered.modelUsage) ? current : undefined);
+                setCount(recovered.count); setInput(recovered.input); setParameters(recovered.parameters); setTexts(recovered.texts); setParentId(recovered.parentId); setParent(undefined); setChoices(recovered.choices); setWeights(recovered.weights); setCanvasSources(recovered.canvasSources);
+                setError(s("已恢复本机草稿，请核对当前模型、规格、参考原件和到期时间；尚未上传或生成"));
+                initializedDraft.current = draft.id; restoring.current = undefined; setFormReady(formKey + ":" + draft.id); return;
+            }
+            const imageCount = selectedSources.filter((node) => node.type === CanvasNodeType.Image).length;
+            const example = studioExamples.find((item) => item.id === draft.exampleId);
+            const suggested = draft.preferredModel ? suggestComposerModel(models, catalog.policy, draft.preferredModel) : example ? exampleModel(example, catalog) : draft.taskType ? exampleModel({ taskType: draft.taskType, references: imageCount }, catalog) : suggestComposerModel(models, catalog.policy, undefined, draft.media, imageCount);
+            const previous = draft.request;
+            const sample = example && suggested ? await exampleDefaults(example, suggested, catalog.policy) : undefined;
+            if (!active) return;
+            const matched = previous && suggested ? suggested.usage.presets.findIndex((preset) => Object.entries(preset).filter(([name]) => name in schemaProperties(suggested.usage, "parameters")).every(([name, value]) => previous.parameters[name] === value)) : sample?.presetIndex ?? (suggested ? firstAllowedPreset(suggested, catalog.policy) : -1);
+            const copiedInput = previous ? Object.fromEntries(Object.entries(previous.input).filter(([name]) => !structuredInputFields.includes(name))) : { prompt: draft.prompt };
+            const fixed = suggested?.usage.presets[matched] || {};
+            setModelId(suggested?.id || ""); setSelectedPreset(suggested?.usage.presets[matched]); setConfirmedModel(suggested); setCount(1); setInput(copiedInput); setParameters(previous ? Object.fromEntries(Object.entries(previous.parameters).filter(([name]) => name !== "n" && !(name in fixed))) : sample?.parameters || {}); setTexts(previous?.input.texts as Record<string, string> || example?.texts || {}); setParentId(""); setParent(undefined); setChoices(initialChoices(suggested)); setCanvasSources({}); setWeights({}); setError(previous && matched < 0 ? s("原任务的规格已不在当前目录，请重新选择合法规格") : sample?.usesCurrentSpecification ? s("历史规格与当前目录不同，已选当前可用规格，请核对后再提交。") + (sample.changedParameters.length ? " " + s("未沿用的历史参数：{{fields}}。原始值仍可在案例中查看。", { fields: sample.changedParameters.join(", ") }) : "") : "");
+            initializedDraft.current = draft.id;
+            setFormReady(formKey + ":" + draft.id);
+        };
+        void initialize().catch(reason => { if (active) setError(reason instanceof Error ? reason.message : s("案例参数暂时无法核对，请重试")); });
+        return () => { active = false; };
     // Initialize once per explicit creation, after a restoring catalog becomes available.
     // A later catalog refresh must not replace the user's model, prompt or references.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -177,6 +183,7 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
     };
     const submit = () => act(async (signal) => {
         if (!model || !draft || !client) throw new Error(s("请先连接服务并选择模型"));
+        if (formReady !== formKey + ":" + draft.id) throw new Error(s("正在核对当前案例参数…"));
         if (releaseChanged || presetIndex < 0) throw new Error(s("请核对当前模型发布及完整规格后再提交，填写内容已保留"));
         if (!Number.isSafeInteger(count) || count < 1 || count > MAX_GENERATION_COUNT) throw new Error(s("请选择画布支持的任务数量"));
         const restriction = catalog && presetPolicyReason(model, model.usage.presets[presetIndex], catalog.policy);
@@ -260,8 +267,9 @@ export default function StudioComposer({ projectId, nodes }: { projectId: string
     const presetRestriction = model && preset && catalog ? presetPolicyReason(model, preset, catalog.policy) : undefined;
     const selectedCanvasIds = new Set(Object.values(choices).filter((value) => value?.startsWith("canvas:")).map((value) => value!.slice(7)));
     const unusedSources = selectedSources.filter((node) => !selectedCanvasIds.has(node.id) && !Object.values(choices).some((value) => value?.startsWith("upload:") && canvasSources[value.slice(7)] === node.id));
-    return <>{!draft && savedForm && savedForm.projectId === projectId && savedForm.origin === client?.origin && savedForm.fingerprint === client?.fingerprint && <Button className="studio-restore-draft" onClick={() => { restoring.current = savedForm; useStudioComposerStore.setState({ draft: savedForm.draft }); }}>{s("恢复生成草稿")}</Button>}<Drawer open={Boolean(draft)} onClose={() => !busy && close()} title={<span><Sparkles size={17} /> {s("新建创作")}</span>} size="large" extra={<Button disabled={busy} onClick={() => void useStudioStore.getState().refreshCatalog()}>{s("刷新模型目录")}</Button>} className="studio-composer" destroyOnHidden={false} footer={<div className="studio-actions">{busy ? <Button onClick={() => operation.current?.abort()}>{s("停止本次操作")}</Button> : <Button onClick={close}>{s("关闭")}</Button>}<Button type="primary" icon={<Sparkles size={16} />} loading={busy} disabled={!model || !preset || releaseChanged || Boolean(presetRestriction) || !catalog?.releaseGuard} onClick={() => void submit()}>{s("提交")}{count} {s("项生成任务")}</Button></div>}>
-        {!client ? <Alert showIcon type="info" title={s("连接你的生成服务")} description={<NavLink to="/config" onClick={close}>{s("填写地址及业务 API Key 后开始创作")}</NavLink>} /> : <div className="studio-form">
+    const initializing = Boolean(draft && formReady !== formKey + ":" + draft.id);
+    return <>{!draft && savedForm && savedForm.projectId === projectId && savedForm.origin === client?.origin && savedForm.fingerprint === client?.fingerprint && <Button className="studio-restore-draft" onClick={() => { restoring.current = savedForm; useStudioComposerStore.setState({ draft: savedForm.draft }); }}>{s("恢复生成草稿")}</Button>}<Drawer open={Boolean(draft)} onClose={() => !busy && close()} title={<span><Sparkles size={17} /> {s("新建创作")}</span>} size="large" extra={<Button disabled={busy} onClick={() => void useStudioStore.getState().refreshCatalog()}>{s("刷新模型目录")}</Button>} className="studio-composer" destroyOnHidden={false} footer={<div className="studio-actions">{busy ? <Button onClick={() => operation.current?.abort()}>{s("停止本次操作")}</Button> : <Button onClick={close}>{s("关闭")}</Button>}<Button type="primary" icon={<Sparkles size={16} />} loading={busy} disabled={initializing || !model || !preset || releaseChanged || Boolean(presetRestriction) || !catalog?.releaseGuard} onClick={() => void submit()}>{s("提交")}{count} {s("项生成任务")}</Button></div>}>
+        {!client ? <Alert showIcon type="info" title={s("连接你的生成服务")} description={<NavLink to="/config" onClick={close}>{s("填写地址及业务 API Key 后开始创作")}</NavLink>} /> : initializing ? <div className="studio-form" role="status">{s("正在核对当前案例参数…")}{error && <Alert type="error" title={s("操作尚未完成")} description={s(error)} />}</div> : <div className="studio-form">
             {!catalog?.releaseGuard && <Alert showIcon type="warning" title={s("当前服务仅可查看模型")} description={s("该 API 未声明提交所需的发布校验能力，请连接已支持此能力的原服务。")} />}
             {error && <Alert type="error" showIcon title={s("操作尚未完成")} description={s(error)} />}
             {draft?.request && <Alert type="info" showIcon title={s("已复制为新草稿，尚未提交")} description={s("已复制原文字与参数。请核对当前规格、参考原件与父任务；旧上传编号不会直接重用。")} />}
