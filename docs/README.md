@@ -1,8 +1,14 @@
-# docs
+# Project documentation
 
-For this independent ComfyUI canvas, start with [studio/README.md](studio/README.md). The deployed canvas is static and does not require this optional Next.js documentation server. Build only `web/` in managed mode; leave the original API untouched. Local Docker/WSL/virtual machines are prohibited.
+[中文README](../README.md) · [English README](../README.en.md) · [Current manual and 70 screenshots](studio/61-当前系统使用手册与完整截图.md) · [Documentation index](studio/README.md)
 
-[139.2 actual recovery evidence and media](studio/24-真实故障恢复与离线素材验收.md) · [Usage and static deployment](studio/21-独立画布部署与使用.md). Full acceptance remains HOLD/pending-test.
+The independent Web canvas is deployed as **168.1**. Its completed acceptance and exact limits are in [document 60](studio/60-连接退出反馈与目录容错优化.md); physical-phone and real writing-provider checks remain resource-dependent. [Git/README audit 62](studio/62-README与Git交付完整性复核.md) covers branch and file completeness. Older HOLD records refer to their own historical acceptance scope.
+
+Build the current product from `web/` in managed mode and follow the [current deployment guide](studio/21-独立画布部署与使用.md). The deployed canvas serves static files and does not require this optional Next.js documentation server. The original API remains independent. Local Docker, WSL and virtual machines are prohibited.
+
+## Optional upstream documentation site
+
+The following is retained upstream documentation-site information, not the canvas startup procedure.
 
 This is a Next.js application generated with
 [Create Fumadocs](https://github.com/fuma-nama/fumadocs).
@@ -21,18 +27,6 @@ Build and run local production server:
 ```bash
 bun run build
 bun run start
-```
-
-Run the published image with Docker Compose:
-
-```bash
-docker compose up -d
-```
-
-Or build locally with Docker Compose:
-
-```bash
-docker compose -f docker-compose.local.yml up -d --build
 ```
 
 ## Explore

@@ -6,6 +6,10 @@
 
 **当前线上版本为168.1。** 本轮01–05完成；06真实手机、07真实文字服务待资源。412项单元、三语、类型和构建通过，共1080组布局，119个公网文件核对一致。见[实现与验收](docs/studio/60-连接退出反馈与目录容错优化.md)。
 
+**GitHub 画布入口：[feat/independent-canvas](https://github.com/copypasteltd/comfyUI-aggregator-proxy/tree/feat/independent-canvas)。** 默认 `main` 保留原 API 工程；请按下方指定分支克隆画布。线上应用版本为168.1，后续纯文档提交不会重新编号或重新部署应用。
+
+[方案与边界](#方案与边界) · [使用流程](#开始使用) · [完整截图](#完整当前系统截图) · [下载与部署](#原生开发与静态部署) · [常见问题](#常见问题) · [Git完整性](#git交付与版本追溯)
+
 ## 页面预览
 
 | 灵感中心 | 画布编辑 |
@@ -67,6 +71,20 @@ flowchart TD
 6. **保留产物**：下载结果后可在“素材”和画布使用本机副本。云端到期按服务元数据处理，当前方案通常为完成后8小时；本机副本独立保留，重要作品请导出备份。
 7. **按需启用文字 AI**：在“设置 → 文字 AI 设置”填写服务源站、带前缀的 `/v1` 或完整 `/chat/completions` 地址、模型和文字Key。服务须允许浏览器跨源调用；文字Key与媒体Key分开。测试连接会先说明固定确认消息及可能计费，生成的正文、配图与分镜建议需逐项审核再应用。
 8. **整理与复盘**：用排期管理计划，录入或导入指标后复盘。送到画布的快照后续更新需要预览与明确选择；新增素材版本也需要明确操作。
+
+## 媒体接口约定
+
+画布只调用现有业务接口；业务 Key 的权限决定目录和操作是否可用，Admin 会话用于管理渠道、Workflow、设备、队列与 Key，不代替业务 Key。
+
+| 接口 | 使用逻辑 |
+| --- | --- |
+| `GET /v1/access-policy`、`/v1/models`、`/v1/capabilities` | 读取权限、模型注释、Schema、输入槽位、完整规格与发布摘要；模型页可查看实际请求示例 |
+| `POST /v1/assets` | 明确生成时上传所需参考原件，保留顺序、角色与服务返回的素材标识 |
+| `POST /v1/jobs` | 提交已校验、已保存原正文/身份/幂等键/发布摘要的异步任务 |
+| `GET /v1/jobs/{id}`、`POST /v1/jobs/lookup`、`POST /v1/jobs/{id}/cancel` | 查询原任务；不确定提交先对账；取消以服务确认结果为准 |
+| `GET /v1/content/{id}`、`GET /v1/content/{id}/download` | 读取产物信息并鉴权下载，核对MIME、字节数与摘要后供画布使用 |
+
+模型名称、尺寸、时长和命名输入始终以当前目录为准。参考生图、多参考视频、工作流音频与3D都使用这套既有异步任务流程，不能用固定示例参数替代当前发布说明。详见[接口与部署手册21](docs/studio/21-独立画布部署与使用.md)。
 
 ## 保存、Key与备份
 
@@ -282,7 +300,18 @@ flowchart TD
 
 ## 原生开发与静态部署
 
-在本仓库根目录，使用原生Node/npm：
+### 下载正确的分支
+
+使用原生 Git、Node.js 和 npm；168.1交付实测为 Node.js **22.14.0**、npm **10.9.2**，依赖以 `web/package-lock.json` 为准。先克隆画布功能分支：
+
+```powershell
+git clone --single-branch --branch feat/independent-canvas https://github.com/copypasteltd/comfyUI-aggregator-proxy.git
+Set-Location comfyUI-aggregator-proxy
+```
+
+若已经位于本项目的 `infinite-canvas/` 工作区，可直接从下面开始。仓库中的 `web/` 是本次产品，`canvas-agent/`、`canvas-proxy/`、插件和可选文档站保留上游来源，不是独立画布的启动依赖。
+
+### 本地启动与构建
 
 ```powershell
 Set-Location web
@@ -293,7 +322,7 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-打开 `http://localhost:3000/studio/`。生产检查：
+打开 `http://localhost:3000/studio/`。停止开发服务后，在同一 `web/` 目录和保留上述环境变量的终端中检查、构建；新终端须重新设置三个变量：
 
 ```powershell
 npm test
@@ -302,9 +331,49 @@ npm run typecheck
 npm run build
 ```
 
-仅部署 `web/dist/`，不要把Key放进构建。当前托管方案使用独立静态网页和外部媒体API；仓库保留的上游其他目录不表示它们已经部署。禁止本地Docker、WSL或虚拟机。当前高位HTTP端口由部署者自行绑定域名/反代；静态发布不改原API、Worker或Admin。
+需要本机检查构建产物时，可执行 `npm run start -- --port 39445`，打开 `http://localhost:39445/studio/`；这是构建预览，现有线上静态服务仍独立运行。
 
-匹配原生浏览器版本后可运行 `npm run smoke -- --browser=chromium` 或 `--browser=firefox`。测试、发布、恢复及源码边界见[交付48](docs/studio/48-全站工作区一体化修复.md)和[独立部署21](docs/studio/21-独立画布部署与使用.md)。
+| 构建配置 | 含义 |
+| --- | --- |
+| `VITE_BASE=/studio/` | 前端资源与业务路由的挂载前缀；部署路径须一致 |
+| `VITE_STUDIO_MODE=managed` | 独立媒体工作台；不启动上游 Agent/代理服务 |
+| `VITE_AGGREGATOR_ORIGIN=https://gen.sub2share.xyz` | 新连接的默认媒体源站；空白/未设置使用同一默认值，不迁移已保存连接 |
+
+三个配置都是公开构建信息，不能放入真实 Key。仅发布 `web/dist/` 到静态根目录的 `studio/` 子目录：`/studio/index.html`、`/studio/maintenance.html` 和构建资源须可访问。业务深链刷新回退到 `/studio/index.html`；`/studio/assets` 是素材页面，而 `/studio/assets/*.js` 是构建文件，不得把缺失脚本回退成HTML。沿用[Nginx样本](docs/studio/deployment/nginx.conf)与[部署手册21](docs/studio/21-独立画布部署与使用.md)，静态服务不会提供 `/v1` 或 `/admin`。
+
+现有服务为高位HTTP端口39445，域名/反代由部署者处理。静态更新不改原API、Worker或Admin；浏览器原件和未完成任务保留，恢复也不清空/降级本机数据库。禁止本地Docker、WSL或虚拟机。
+
+### 原生浏览器验收
+
+安装与项目 `playwright-core` 匹配的原生浏览器后再运行；以下命令仍在 `web/`：
+
+```powershell
+node node_modules/playwright-core/cli.js install chromium firefox
+npm run smoke -- --browser=chromium --output=.local/acceptance-chromium
+npm run smoke -- --browser=firefox --output=.local/acceptance-firefox
+```
+
+使用自建测试会话和合成接口，结束关闭自建页面、浏览器和临时服务，不操作用户标签。它们不代替真实GPU、文字供应商或实际手机验收。[168.1交付回执](docs/studio/research/studio-implementation/independent-delivery-1681.json)记录当前已完成检查；[文档60](docs/studio/60-连接退出反馈与目录容错优化.md)记录准确范围。
+
+## 常见问题
+
+| 现象 | 处理方式 |
+| --- | --- |
+| 克隆后看到原API说明 | 使用 `feat/independent-canvas` 分支；默认 `main` 保留原API |
+| 连接失败、401或模型不可用 | 核对媒体源站、业务Key权限和模型不可用原因；画布端口、Admin地址与ComfyUI地址不能代替媒体API |
+| 文字AI无法连接 | 核对用户配置的兼容地址、模型、独立Key和服务的浏览器跨源支持；手工编辑始终可用 |
+| 任务提交结果不确定 | 通过原连接对账，已知任务按原ID查询；不要换Key、模型或幂等键盲目重提 |
+| 退出后提示Key尚未移除 | 当前会话已断开，但本机保存失败；按提示重试原身份的移除，其他连接及作品保留 |
+| 更换域名后找不到作品 | 浏览器按源站隔离数据；回旧地址导出，再到新地址导入，不清旧库 |
+| 深链刷新404或脚本收到HTML | 核对 `/studio/` 前缀、SPA回退与真实资源路由，保留素材页面和构建资源的区别 |
+| 视频、音频或GLB无法预览 | 下载保留原件，核对文件格式及浏览器支持；预览失败不代表原件被删除 |
+
+## Git交付与版本追溯
+
+- **用户仓库**：`copypasteltd/comfyUI-aggregator-proxy`，画布统一提交到 `feat/independent-canvas`。源码、锁文件、测试脚本、中英README、文档、截图和操作MP4/GIF在同一分支；不向 `basketikun` 上游推送。
+- **应用与文档分开追溯**：168.1应用冻结于 [`8c2d5d5`](https://github.com/copypasteltd/comfyUI-aggregator-proxy/commit/8c2d5d5de3fd6bb36b89bb221f2c404f91c089a9)，完整摘要与静态文件验收见[交付回执](docs/studio/research/studio-implementation/independent-delivery-1681.json)。后续README/验收脚本修正作为独立提交，不冒充应用重新构建。
+- **公开与私有资料**：`.local/`、依赖、构建缓存、真实Key、客户素材及原始私有日志不作为交付源码提交；公开截图及脱敏证据已纳入Git。历史调研的固定外链保留来源，不把私有运行资料复制进仓库。
+- **后续更新**：产品变更同步更新双语README、`CHANGELOG.studio.md`和受影响截图/演示；纯文档修正复用标明版本的证据。[本次完整性复核62](docs/studio/62-README与Git交付完整性复核.md)说明核对范围。可在仓库根目录运行 `python docs/studio/tools/check_studio_readme.py --verify-remote`，复查文档、Git记录和媒体摘要。
 
 ## 文档、目录与许可
 
@@ -312,6 +381,7 @@ npm run build
 | --- | --- |
 | `web/` | 当前Web源码与静态构建 |
 | `docs/studio/` | 本项目文档、截图、演示和公开验收回执 |
+| [Git与README复核62](docs/studio/62-README与Git交付完整性复核.md) | 分支、文件完整性、双语说明与媒体摘要核对 |
 | [使用手册与完整截图61](docs/studio/61-当前系统使用手册与完整截图.md) | 当前168.1方案、全部截图、操作说明与边界 |
 | [全站统一交付48](docs/studio/48-全站工作区一体化修复.md) | 162.2准确实现、构建与公网验收 |
 | [迭代约束](docs/studio/20261201迭代文档.md) / [使用与实现46](docs/studio/46-20261201迭代实现与交付.md) | 需求边界、内容流程与原有实现依据 |

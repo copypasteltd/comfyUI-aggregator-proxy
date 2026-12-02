@@ -2,6 +2,9 @@
 
 ## 168.1 · 退出反馈与目录容错 / Exit feedback and catalog recovery
 
+2026-12-03文档补充 / Documentation follow-up: 中英README补齐正确分支克隆、构建变量、业务接口、静态路由、排错和Git追溯；部署手册与当前统计同步，历史回链修正；70张截图及MP4/GIF摘要复核。Both READMEs now cover branch cloning, build settings, API behavior, static routes, troubleshooting and Git provenance; current guides and links are corrected. Reuses the published 168.1 evidence without rebuilding or redeploying. See [audit 62](docs/studio/62-README与Git交付完整性复核.md).
+
+
 本轮01–05完成：退出后若保存的Key删除失败，明确说明刷新可能自动连接并允许按原身份重试，其他连接及作品保留；异常模型独立显示原因，不阻断设置及完整模型；异步A连接成功不重置后来选择的B；案例逐项检查授权完整规格并跳过不合法组合；案例卡片和表单提供就地校验重试，保留已有输入。 412项单元、1080组布局、119个公网文件通过；文档60/61、70张截图与MP4/GIF同步更新，06/07待资源。
 
 Items 01–05 are complete: failed saved-Key removal is explicit and retryable for the original identity, retaining other connections and work; unavailable models are isolated without blocking settings or complete models; A completing its connection retains the newer editing choice of B; examples check each authorized full preset and skip invalid combinations; case cards and forms retry validation in place with existing input retained.

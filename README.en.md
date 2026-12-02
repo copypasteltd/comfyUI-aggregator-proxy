@@ -6,6 +6,10 @@ An independent Web adaptation of **infinite-canvas**, using the **dsh-media-desk
 
 **The deployed application is 168.1.** Items 01–05 are complete; physical phones (06) and a real writing provider (07) remain resource-dependent. 412 unit checks, translations, types and build pass, with 1080 layouts and 119 verified public files. See the [implementation record](docs/studio/60-连接退出反馈与目录容错优化.md).
 
+**Canvas branch: [feat/independent-canvas](https://github.com/copypasteltd/comfyUI-aggregator-proxy/tree/feat/independent-canvas).** The default `main` retains the original API project. Clone the branch below for the canvas. The deployed application remains 168.1; documentation-only commits do not renumber or redeploy it.
+
+[Architecture](#architecture-and-boundaries) · [Getting started](#getting-started) · [Full gallery](#complete-current-system-screenshots) · [Clone and deploy](#native-development-and-static-deployment) · [Troubleshooting](#troubleshooting) · [Git delivery](#git-delivery-and-release-provenance)
+
 ## Preview
 
 | Inspiration | Canvas editor |
@@ -37,6 +41,8 @@ flowchart TD
 - **Local data:** work, projects and downloaded originals primarily live in this browser. Account cloud sync, automatic cross-device sync and automatic social publication are not current features.
 - **Media capabilities:** image generation, reference editing, video, audio and GLB/3D outputs follow the current Key's published models, slots, complete presets and permissions. Audio is also a ComfyUI Workflow output; lyrics, dialogue and reference-voice requirements come from the model contract.
 
+Configuration drafts remain in the current session when navigating between modules, and clear after saving or discarding. Keys follow the existing local-persistence policy only after explicit opt-in and save.
+
 ## Workspace and behavior
 
 | Module | Current behavior | Route |
@@ -65,6 +71,20 @@ All modules share the first-view sidebar and header. Canvas tools use the shared
 6. **Keep outputs.** Downloaded originals can be used in Assets and canvases. Cloud expiration follows service metadata, normally eight hours after completion in the current design; local copies have independent retention. Export important work.
 7. **Optionally configure writing.** Settings → Writing AI accepts a service origin, prefixed `/v1` or full `/chat/completions` URL, model and separate Key. The provider must allow browser cross-origin calls. Tests disclose their fixed message and possible charge. Review returned text, illustrations and shots before applying.
 8. **Organize and review.** Plan dates and enter/import metrics. Updating a linked canvas snapshot requires preview and explicit selection; creating a new media version also requires explicit action.
+
+## Media API contract
+
+The canvas calls the existing business API. The business Key controls available models and operations. The original Admin manages channels, Workflows, devices, queues and Keys; its session does not replace a business Key.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /v1/access-policy`, `/v1/models`, `/v1/capabilities` | Read permissions, model notes, Schema, input slots, complete presets and release digests; the model details include actual request examples |
+| `POST /v1/assets` | Upload required references after an explicit generation action, retaining their order, roles and returned asset IDs |
+| `POST /v1/jobs` | Submit an asynchronous request after validation and local commitment of its original body, identity, idempotency key and release digest |
+| `GET /v1/jobs/{id}`, `POST /v1/jobs/lookup`, `POST /v1/jobs/{id}/cancel` | Query the original job, reconcile unknown submissions first, and await service confirmation of cancellation |
+| `GET /v1/content/{id}`, `GET /v1/content/{id}/download` | Read metadata and download with authentication, checking MIME, byte length and digest before canvas use |
+
+Names, dimensions, duration and named inputs come from the current catalog. Reference editing, multi-reference video, Workflow audio and 3D use this same asynchronous contract. Fixed example parameters do not override the current published model. See [API and deployment manual 21](docs/studio/21-独立画布部署与使用.md).
 
 ## Storage, Keys and backups
 
@@ -205,66 +225,66 @@ These are actual 168.1 interfaces, with deployed page bytes verified. Models, te
 ![Mobile filter summary](docs/studio/media/readme-1681/31-mobile-filter-summary.png)
 
 <details>
-<summary>168.1 · 连接、传输、筛选与案例 / Connections, transfers, filters and examples</summary>
+<summary>Connections, transfers, filters and examples</summary>
 
-![连接冲突与草稿 / Connection conflict and draft](docs/studio/media/readme-1681/32-connection-conflict-retains-draft.png)
+![Connection conflict and draft](docs/studio/media/readme-1681/32-connection-conflict-retains-draft.png)
 
-![手动传输记录 / Manual transfer history](docs/studio/media/readme-1681/33-manual-transfer-history-retained.png)
+![Manual transfer history](docs/studio/media/readme-1681/33-manual-transfer-history-retained.png)
 
-![手机长筛选 / Long mobile filter](docs/studio/media/readme-1681/34-compact-mobile-filter-summary.png)
+![Long mobile filter](docs/studio/media/readme-1681/34-compact-mobile-filter-summary.png)
 
-![5000条合成任务历史 / 5000 synthetic task records](docs/studio/media/readme-1681/35-native-large-task-history.png)
+![5000 synthetic task records](docs/studio/media/readme-1681/35-native-large-task-history.png)
 
-![历史输入与案例复用 / Historical input and reuse](docs/studio/media/readme-1681/36-historical-inputs-and-reuse.png)
-
-</details>
-
-<details>
-<summary>168.1 · 本机只读、案例准备与匹配 / Read-only access, preparation and matching</summary>
-
-![本机只读身份 / Local read-only access](docs/studio/media/readme-1681/37-readonly-identity-retained.png)
-
-![稳定的图片布局 / Stable image layout](docs/studio/media/readme-1681/38-stable-historical-gallery.png)
-
-![案例准备与停止 / Sample preparation and stop](docs/studio/media/readme-1681/39-preparing-example-with-stop.png)
-
-![手机案例触控 / Mobile sample controls](docs/studio/media/readme-1681/40-mobile-case-touch-controls.png)
-
-![当前模型匹配与差异 / Current model matching and differences](docs/studio/media/readme-1681/41-current-case-matching.png)
+![Historical input and reuse](docs/studio/media/readme-1681/36-historical-inputs-and-reuse.png)
 
 </details>
 
 <details>
-<summary>168.1 · 连接取消、三语案例与输入匹配 / Cancellation, localized cases and input matching</summary>
+<summary>Read-only access, preparation and matching</summary>
 
-![退出只处理当前身份 / Identity-scoped exit](docs/studio/media/readme-1681/42-identity-exit-scoped-key.png)
+![Local read-only access](docs/studio/media/readme-1681/37-readonly-identity-retained.png)
 
-![取消连接后继续编辑 / Continue after cancellation](docs/studio/media/readme-1681/43-connection-abort-unlocked.png)
+![Stable image layout](docs/studio/media/readme-1681/38-stable-historical-gallery.png)
 
-![英文案例与字段 / English case and fields](docs/studio/media/readme-1681/44-localized-case-en-US.png)
+![Sample preparation and stop](docs/studio/media/readme-1681/39-preparing-example-with-stop.png)
 
-![俄文案例与字段 / Russian case and fields](docs/studio/media/readme-1681/45-localized-case-ru-RU.png)
+![Mobile sample controls](docs/studio/media/readme-1681/40-mobile-case-touch-controls.png)
 
-![输入约束与合法回退 / Schema-compatible fallback](docs/studio/media/readme-1681/46-case-input-candidate-fallback.png)
-
-![无匹配时保留手工编辑 / Editable unmatched case](docs/studio/media/readme-1681/47-case-input-requirements-explained.png)
+![Current model matching and differences](docs/studio/media/readme-1681/41-current-case-matching.png)
 
 </details>
 
 <details>
-<summary>168.1 · 退出反馈、目录容错与就地重试 / Exit feedback, catalog isolation and retry</summary>
+<summary>Cancellation, localized cases and input matching</summary>
 
-![删除Key失败的提示与重试 / Saved-Key removal retry](docs/studio/media/readme-1681/48-key-removal-failure-retry.png)
+![Identity-scoped exit](docs/studio/media/readme-1681/42-identity-exit-scoped-key.png)
 
-![编辑选择保留 / Editing selection retained](docs/studio/media/readme-1681/49-connection-selection-retained.png)
+![Continue after cancellation](docs/studio/media/readme-1681/43-connection-abort-unlocked.png)
 
-![异常模型独立说明 / Unavailable model isolated](docs/studio/media/readme-1681/50-unavailable-model-isolated.png)
+![English case and fields](docs/studio/media/readme-1681/44-localized-case-en-US.png)
 
-![合法完整规格回退 / Legal preset fallback](docs/studio/media/readme-1681/51-legal-preset-fallback.png)
+![Russian case and fields](docs/studio/media/readme-1681/45-localized-case-ru-RU.png)
 
-![表单校验重试 / Form validation retry](docs/studio/media/readme-1681/52-case-form-validation-retry.png)
+![Schema-compatible fallback](docs/studio/media/readme-1681/46-case-input-candidate-fallback.png)
 
-![案例卡片重试 / Case card retry](docs/studio/media/readme-1681/53-case-card-validation-retry.png)
+![Editable unmatched case](docs/studio/media/readme-1681/47-case-input-requirements-explained.png)
+
+</details>
+
+<details>
+<summary>Exit feedback, catalog isolation and retry</summary>
+
+![Saved-Key removal retry](docs/studio/media/readme-1681/48-key-removal-failure-retry.png)
+
+![Editing selection retained](docs/studio/media/readme-1681/49-connection-selection-retained.png)
+
+![Unavailable model isolated](docs/studio/media/readme-1681/50-unavailable-model-isolated.png)
+
+![Legal preset fallback](docs/studio/media/readme-1681/51-legal-preset-fallback.png)
+
+![Form validation retry](docs/studio/media/readme-1681/52-case-form-validation-retry.png)
+
+![Case card retry](docs/studio/media/readme-1681/53-case-card-validation-retry.png)
 
 </details>
 
@@ -276,11 +296,22 @@ These are actual 168.1 interfaces, with deployed page bytes verified. Models, te
 
 Items 01–05 are complete: failed saved-Key removal is explicit and retryable for the original identity, retaining other connections and work; unavailable models are isolated without blocking settings or complete models; A completing its connection retains the newer editing choice of B; examples check each authorized full preset and skip invalid combinations; case cards and forms retry validation in place with existing input retained.
 
-Physical phones (06) and a real writing provider (07) remain unavailable. Responsive viewports and synthetic APIs do not replace actual device or provider acceptance. The original API and storage contracts are retained. See [document60](docs/studio/60-连接退出反馈与目录容错优化.md).
+Physical phones (06) and a real writing provider (07) remain unavailable. Responsive viewports and synthetic APIs do not replace actual device or provider acceptance. The original API and storage contracts are retained. See [document 60](docs/studio/60-连接退出反馈与目录容错优化.md).
 
 ## Native development and static deployment
 
-From this checkout, using native Node/npm:
+### Clone the canvas branch
+
+Use native Git, Node.js and npm. The 168.1 delivery was tested with Node.js **22.14.0** and npm **10.9.2**; `web/package-lock.json` is authoritative. Clone the canvas branch:
+
+```powershell
+git clone --single-branch --branch feat/independent-canvas https://github.com/copypasteltd/comfyUI-aggregator-proxy.git
+Set-Location comfyUI-aggregator-proxy
+```
+
+If you are already in this project's `infinite-canvas/` checkout, start below. `web/` contains this product. Retained upstream Agent, proxy, plugin and optional documentation-site directories are not startup dependencies of the independent canvas.
+
+### Run and build locally
 
 ```powershell
 Set-Location web
@@ -291,7 +322,7 @@ $env:VITE_AGGREGATOR_ORIGIN='https://gen.sub2share.xyz'
 npm run dev
 ```
 
-Open `http://localhost:3000/studio/`. Production checks:
+Open `http://localhost:3000/studio/`. Stop the development server, then check and build from the same `web/` directory and terminal with those environment variables retained. Set all three again when using a new terminal:
 
 ```powershell
 npm test
@@ -300,9 +331,49 @@ npm run typecheck
 npm run build
 ```
 
-Deploy only `web/dist/` and never put Keys in a build. The hosted design uses the static frontend and external media API; retained upstream directories do not mean those services are deployed. Local Docker, WSL and VMs are prohibited. The operator configures the domain/reverse proxy for the existing high HTTP port. Static publication leaves the original API, Workers and Admin intact.
+For a local build preview, run `npm run start -- --port 39445` and open `http://localhost:39445/studio/`. This previews the build; the existing production static service remains separate.
 
-With matching native browsers installed, run `npm run smoke -- --browser=chromium` or `--browser=firefox`. Exact tests, publication, recovery and boundaries are in [release 48](docs/studio/48-全站工作区一体化修复.md) and [deployment 21](docs/studio/21-独立画布部署与使用.md).
+| Build setting | Meaning |
+| --- | --- |
+| `VITE_BASE=/studio/` | Asset and application-route prefix; the deployment mount must match |
+| `VITE_STUDIO_MODE=managed` | Independent media workspace, without the upstream Agent or proxy |
+| `VITE_AGGREGATOR_ORIGIN=https://gen.sub2share.xyz` | Default media origin for new connections; unset or blank uses the same default, without migrating saved connections |
+
+These are public build values, not a place for real Keys. Publish only `web/dist/` into the static root's `studio/` directory. Serve `/studio/index.html`, `/studio/maintenance.html` and the built resources. Application deep links fall back to `/studio/index.html`; `/studio/assets` is the Assets page, whereas `/studio/assets/*.js` contains actual build files. Missing scripts must not return HTML. See the [Nginx sample](docs/studio/deployment/nginx.conf) and [deployment manual 21](docs/studio/21-独立画布部署与使用.md). The static server does not provide `/v1` or `/admin`.
+
+The existing service uses high HTTP port 39445; the operator manages its domain and reverse proxy. Static updates leave the original API, Workers and Admin intact, retain browser originals and pending jobs, and never clear or downgrade browser databases as recovery. Local Docker, WSL and VMs are prohibited.
+
+### Native browser checks
+
+Install native browsers matching the project's `playwright-core`, then run from `web/`:
+
+```powershell
+node node_modules/playwright-core/cli.js install chromium firefox
+npm run smoke -- --browser=chromium --output=.local/acceptance-chromium
+npm run smoke -- --browser=firefox --output=.local/acceptance-firefox
+```
+
+These use owned browser sessions and synthetic APIs, closing their pages, browsers and temporary services afterward and leaving user tabs untouched. They do not establish actual GPU, writing-provider or physical-phone acceptance. The [168.1 receipt](docs/studio/research/studio-implementation/independent-delivery-1681.json) records completed checks; [document 60](docs/studio/60-连接退出反馈与目录容错优化.md) defines their scope.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| The clone shows the original API README | Use `feat/independent-canvas`; the default `main` retains the original API |
+| Connection failure, 401 or unavailable model | Check the media origin, business-Key permissions and per-model reason. The canvas port, Admin URL and ComfyUI URL are separate services |
+| Writing AI cannot connect | Check its configured compatible URL, model, separate Key and browser cross-origin support; manual editing remains available |
+| Submission outcome is unknown | Reconcile through the original connection, querying known job IDs. Do not blindly change the Key, model or idempotency key and resubmit |
+| Exit reports that a saved Key remains | The session is disconnected but local deletion failed. Retry removal for the original identity, retaining other connections and work |
+| Work is missing after a domain change | Browser storage is origin-specific. Export from the old address and import at the new one; retain the old database |
+| Deep-link refresh returns 404 or a script returns HTML | Check the `/studio/` mount, SPA fallback and real asset routes, distinguishing the Assets page from build files |
+| Video, audio or GLB cannot preview | Download and retain the original, checking its format and browser support. Preview failure does not mean the original was deleted |
+
+## Git delivery and release provenance
+
+- **User repository:** `copypasteltd/comfyUI-aggregator-proxy`, with all canvas changes on `feat/independent-canvas`: source, lockfile, tests, bilingual READMEs, documents, screenshots and MP4/GIF demonstrations. No changes are pushed to the `basketikun` upstream.
+- **Application and documentation revisions:** the 168.1 application is frozen at [`8c2d5d5`](https://github.com/copypasteltd/comfyUI-aggregator-proxy/commit/8c2d5d5de3fd6bb36b89bb221f2c404f91c089a9). The [delivery receipt](docs/studio/research/studio-implementation/independent-delivery-1681.json) records exact digests and static-file acceptance. Later README and verification-script corrections are separate commits, not an application rebuild.
+- **Public and private files:** `.local/`, dependencies, build caches, real Keys, customer media and raw private logs are excluded. Public screenshots and redacted evidence are tracked. Historical research keeps fixed provenance links; private runtime files are not copied into the repository.
+- **Future updates:** product changes also update both READMEs, `CHANGELOG.studio.md` and affected screenshots/demos. Documentation-only corrections reuse explicitly versioned evidence. [Audit 62](docs/studio/62-README与Git交付完整性复核.md) defines this review. From the repository root, run `python docs/studio/tools/check_studio_readme.py --verify-remote` to check documents, Git coverage and media digests.
 
 ## Documentation, directories and licenses
 
@@ -310,8 +381,9 @@ With matching native browsers installed, run `npm run smoke -- --browser=chromiu
 | --- | --- |
 | `web/` | Current Web source and static build |
 | `docs/studio/` | Project documents, screenshots, demos and public receipts |
+| [Git and README audit62](docs/studio/62-README与Git交付完整性复核.md) | Branch, file completeness, bilingual docs and media digests |
 | [Manual and complete gallery 61](docs/studio/61-当前系统使用手册与完整截图.md) | Current design, all screenshots, behavior and known issues |
-| [Shared-workspace delivery 48](docs/studio/48-全站工作区一体化修复.md) | Exact162.2 implementation, build and public acceptance |
+| [Shared-workspace delivery 48](docs/studio/48-全站工作区一体化修复.md) | Exact 162.2 implementation, build and public acceptance |
 | [Iteration constraints](docs/studio/20261201迭代文档.md) / [implementation 46](docs/studio/46-20261201迭代实现与交付.md) | Scope, editorial flows and implementation background |
 | [API/deployment 21](docs/studio/21-独立画布部署与使用.md) / [progress 10](docs/studio/10-开发进度与交付记录.md) | Existing endpoints and release history |
 | [Release notes](CHANGELOG.studio.md) | Independent canvas changes |
