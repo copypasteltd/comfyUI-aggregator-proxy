@@ -1,0 +1,280 @@
+{
+  "passed": true,
+  "scope": "Intermediate attempts are retained separately from final source-bound acceptance. Native browsers use owned profiles; no real providers, user browser profiles or original API changes.",
+  "attempts": [
+    {
+      "file": ".local/studio167/chromium2/report.json",
+      "sha256": "6855175e4071bb718e2ddf89caa2b8a76eb9288311c0cf26e1be1dba0eb7a513",
+      "passed": true,
+      "source_sha256": "66560e5276c5bbc23b7e42ca6e153dab9eb2292e014ac47fc5efbe3811915754",
+      "checks": 50,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/chromium3/report.json",
+      "sha256": "5a06ad5dde8a03819571093d61d180325252ad65e72ddad3f10c87064446f6d9",
+      "passed": false,
+      "source_sha256": "a9530f52b5ae8b322ef9f9ba076e42d2220148f1951eec365d21a63fb567da1d",
+      "checks": 47,
+      "failure": "AssertionError [ERR_ASSERTION]: false == true",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/chromium4/report.json",
+      "sha256": "f97499f38f89bd3aea5c80d2f8433edf0895b07340f17031f602880d1b14c739",
+      "passed": true,
+      "source_sha256": "e5e8a6258203ef4e6c1290e55ca4da430edcee266040ceebec6628193047d117",
+      "checks": 50,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/firefox1/report.json",
+      "sha256": "91658cdef0cdeeaf8cb20f30bdd1129bc3d26b888ead84a220585c688cbda3d1",
+      "passed": false,
+      "source_sha256": "66560e5276c5bbc23b7e42ca6e153dab9eb2292e014ac47fc5efbe3811915754",
+      "checks": 36,
+      "failure": "locator.evaluate: Invalid image request.",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/firefox2/report.json",
+      "sha256": "1588f36877629df4c703664fa51a6a552f523aa66263c628a2c3ba47366fb93f",
+      "passed": true,
+      "source_sha256": "a9530f52b5ae8b322ef9f9ba076e42d2220148f1951eec365d21a63fb567da1d",
+      "checks": 49,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/firefox3/report.json",
+      "sha256": "0ada0166599c3766263ece815a914a0f4f6546d736557132b334f28f48f65050",
+      "passed": true,
+      "source_sha256": "e5e8a6258203ef4e6c1290e55ca4da430edcee266040ceebec6628193047d117",
+      "checks": 49,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    },
+    {
+      "file": ".local/studio167/public1/report.json",
+      "sha256": "b49a09b54d6596f7c8f40904a64ed89b56218236c1b995d6e5e0938aaa916d37",
+      "passed": true,
+      "source_sha256": "e5e8a6258203ef4e6c1290e55ca4da430edcee266040ceebec6628193047d117",
+      "checks": 49,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_provider_posts": 0
+    }
+  ],
+  "builds": [
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T17-17-36-536Z.json",
+      "passed": false,
+      "unit_tests": 402,
+      "failure": "messages failed; inspect the retained private log",
+      "source_sha256": "5cf6f2e764e3cda8d96b4f859c2519866ee086cb2a26028e060da9e5f0920743",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 1,
+          "seconds": 5.044,
+          "log_sha256": "050d2832d6ad5a9de1a1a6402de72c9fd5dc90b7649467ddcb9586f75ccdd4e0"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 17.476,
+          "log_sha256": "605be0dcbddc3c578350a5db796ef5ad5e57dfe8873288aae66ed14134923c2f"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 177.213,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 276.566,
+          "log_sha256": "838533b690da706b4bee7fb504cc2e75c37b689b98ebd5e31999e06478126b41"
+        }
+      ]
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T17-25-19-771Z.json",
+      "passed": true,
+      "unit_tests": 402,
+      "failure": null,
+      "source_sha256": "66560e5276c5bbc23b7e42ca6e153dab9eb2292e014ac47fc5efbe3811915754",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 3.794,
+          "log_sha256": "4d4083e995cd2f085a571c9d3a47a9135920471ca600f3ef4b74f8fc3fc2ad5d"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 6.006,
+          "log_sha256": "b44de7642d9f6f9c19d063adb07683f3fdaa9327047cfd551a4f6e25d52dade9"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 26.844,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 36.882,
+          "log_sha256": "85c3078bfc77943c9f742a86a35b0fa814dbb0936f204611c5ddf95a64457369"
+        }
+      ]
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T17-45-05-213Z.json",
+      "passed": true,
+      "unit_tests": 402,
+      "failure": null,
+      "source_sha256": "a9530f52b5ae8b322ef9f9ba076e42d2220148f1951eec365d21a63fb567da1d",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 18.001,
+          "log_sha256": "4d4083e995cd2f085a571c9d3a47a9135920471ca600f3ef4b74f8fc3fc2ad5d"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 30.906,
+          "log_sha256": "38340391b8013051f8fc6f1ae9f80cd74aae4c77109a703c8dae579a2453d5f2"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 41.075,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 80.047,
+          "log_sha256": "5741cf007391376ca6f893b49e8f68c150a174973645d84cf6a0743c57f103f1"
+        }
+      ]
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T17-53-06-172Z.json",
+      "passed": true,
+      "unit_tests": 402,
+      "failure": null,
+      "source_sha256": "e5e8a6258203ef4e6c1290e55ca4da430edcee266040ceebec6628193047d117",
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 3.019,
+          "log_sha256": "4d4083e995cd2f085a571c9d3a47a9135920471ca600f3ef4b74f8fc3fc2ad5d"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 6.112,
+          "log_sha256": "9d261ed6bf2913a2438d640e96490c71f824aeb71e83bc1aaf98f53c950dc841"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 25.465,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 33.133,
+          "log_sha256": "31f5774a1276dd82e34fad9018c1ee63b91e2be2a4d395f9de752669dcb8abf6"
+        }
+      ]
+    }
+  ],
+  "preliminary_setup": [
+    {
+      "stage": "build invocation",
+      "result": "Clean-install receipt proved successful installation but not its historical full pipeline; selected the existing reuse-install mode, preserving its failed historical unit result."
+    },
+    {
+      "stage": "first browser setup",
+      "output": ".local/studio167/chromium1",
+      "result": "Incorrect reference checkout path was rejected before creating a browser; used the pinned checkout under .local/reference-repositories instead."
+    }
+  ],
+  "corrections": [
+    "The expanded dynamic-field translation check found nine existing advanced-field keys; all translations were added before the final complete build.",
+    "The held-image layout probe now waits for asynchronous model/input summaries, then independently measures only the held image decode.",
+    "The targeted 166/167 runner branches are mutually exclusive.",
+    "The 165 gallery pointer helper decodes only the current figure after scrolling its own lazy image into view and observing complete plus naturalWidth. Firefox cannot decode an unrelated offscreen lazy image that has not requested its file. The failed report and its complete cleanup are preserved.",
+    "After toggling the native details element, wait until a figure is mounted before asserting that no asynchronous availability checks remain. A zero count before children mount is not evidence that case matching completed; the product matcher was unchanged."
+  ],
+  "virtualization_used": false,
+  "physical_phone_acceptance": false,
+  "real_text_provider_acceptance": false
+}

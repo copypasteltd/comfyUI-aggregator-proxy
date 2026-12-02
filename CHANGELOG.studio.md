@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 167.1 · 连接取消与案例匹配 / Connection cancellation and case matching
+
+本轮01–05完成：退出连接精确处理当前身份保存的Key；首次目录连接可取消，网络及本机Schema等待停止后表单即可继续；自有音频/高级字段及案例文本完整三语，创建时保留文本快照，切换语言或恢复草稿不覆盖用户改稿；案例按实际输入Schema匹配，非法候选跳过并解释约束；当前授权且输入与规格完整匹配时优先历史模型。 402项单元、1080组布局、119个公网文件通过。06/07待资源；文档58/59、64张截图及MP4/GIF同步更新。
+
+Items 01–05 are complete: disconnect forgets only the exact current identity; stopping an initial catalog connection releases network and local-schema waits; audio and advanced fields and preset text support all three languages, with creation-time text retained through locale changes and draft restore; case matching validates actual input and skips incompatible candidates; a currently authorized historical model takes priority when its input and full specification match.
+
 ## 166.1 · 本机只读与案例准备 / Read-only access and sample preparation
 
 本机只读身份按自己的连接记录核对，其他连接的名称更新不会使其退出。案例准备提供加载提示和停止入口；离开页面时停止未完成操作，导航切换期间也不会在文件返回后强制跳回。历史参数通过当前Schema检查，越界、类型错误或不支持的值不会自动继承，未沿用字段明确显示，原始值仍可复制；音频输出说明不再误报为请求规格变化。历史图片预留显示区域，加载前后按钮保持稳定。手机和触摸操作扩展透明点击范围至至少44px，保留视觉尺寸。案例提前展示当前匹配模型、规格与差异，未连接或未匹配时说明原因。 375项单元、1080组布局和119个公网文件通过。07/08待资源。双语说明、文档56/57及58张当前截图更新。
