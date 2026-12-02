@@ -146,6 +146,10 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     const feedback = await page.locator('.studio-feedback-stack > *').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect().toJSON()));
     for (let index = 1; index < feedback.length; index++) assert(feedback[index].top >= feedback[index-1].bottom - 1, JSON.stringify(feedback));
     report.review_163.feedback_slots = feedback.length;
+    if (await page.locator('.studio-feedback-stack .md-toast').count()) {
+        const colors = await page.locator('.studio-feedback-stack .md-toast').evaluate(node => { const style = getComputedStyle(node); return { text: style.color, background: style.backgroundColor, radius: parseFloat(style.borderRadius) }; });
+        assert.notEqual(colors.text, colors.background); assert(colors.radius > 0); report.review_163.toast_style = colors;
+    }
     check('07: feedback occupies one bounded vertical stack above bottom tools rather than overlapping fixed notices');
 
     const before = (await localIntents()).map(item => ({ id:item.id, body:item.body, key:item.idempotencyKey }));
@@ -156,6 +160,7 @@ export async function verifyWorkspace163({ page, goto, shot, report, check, cont
     await page.getByRole('button', { name: '刷新目录', exact: true }).waitFor();
     await goto('tasks'); await page.reload();
     await page.getByText('本机任务记录仍保留', { exact: true }).waitFor();
+    await page.locator('.studio-task-card').first().waitFor();
     assert((await page.locator('.studio-task-card').count()) > 0);
     assert.equal(await page.getByRole('button', { name: '查询原任务', exact:true }).count(), 0);
     assert.equal(await page.getByRole('button', { name: '提交已保存请求', exact:true }).count(), 0);

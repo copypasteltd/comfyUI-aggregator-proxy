@@ -100,7 +100,8 @@ body[data-c="studio"] .studio-page :is(.text-stone-500,.text-stone-400), body[da
 .workspace-service-detail small { flex-basis: 100%; }
 .studio-feedback-stack { position: absolute; z-index: 80; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); width: min(420px, calc(100% - 84px)); max-height: min(46dvh, 480px); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; pointer-events: none; }
 .studio-feedback-stack > * { pointer-events: auto; flex-shrink: 0; }
-.studio-feedback-stack .md-toast { position: static; transform: none; animation: none; max-width: 100%; flex-wrap: wrap; }
+.studio-feedback-stack .md-toast { position: static; transform: none; animation: none; max-width: 100%; flex-wrap: wrap; background: var(--dsw-alias-button-primary-fill); color: var(--dsw-alias-label-primary-inverted); border-radius: 12px; box-shadow: var(--dsw-elevation-soft); }
+.studio-feedback-stack .md-toast button { flex: none; min-width: 32px; min-height: 32px; padding: 4px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .studio-feedback-stack .studio-transfer-tray { position: static; width: 100%; max-height: none; overflow: visible; }
 .studio-feedback-stack .studio-catalog-notice, .studio-feedback-stack .studio-save-error { position: static; border-radius: 12px; max-height: none; }
 .studio-feedback-stack .studio-transfer-summary { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
@@ -134,4 +135,7 @@ body[data-c="studio"] .studio-page :is(.text-stone-500,.text-stone-400), body[da
     .dsh-rail nav a.active .dsh-rail-label { position: static; opacity: 1; white-space: normal; font-size: 11px; line-height: 13px; text-align: center; padding: 0; box-shadow: none; background: transparent; }
     .studio-demo-grid { grid-template-columns: minmax(0,1fr); }
     .studio-feedback-stack { right: 8px; width: calc(100% - 72px); }
+    .studio-feedback-stack .md-toast button { min-width: 44px; min-height: 44px; }
+    .studio-workspace .md-topbar .workspace-service { display: inline-flex; align-items: center; width: auto; min-width: 0; max-width: 48%; height: 36px; padding: 0 9px; gap: 6px; font-size: 11px; }
+    .studio-workspace .workspace-service > span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }

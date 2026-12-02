@@ -30,12 +30,13 @@ export async function verifyWorkspace({ page, goto, shot, report, layouts, check
             const state = await page.evaluate(() => {
                 const frame = document.querySelector('.studio-workspace'), bar = document.querySelector('.studio-workspace-topbar'), body = document.querySelector('#studio-content');
                 const style = getComputedStyle(frame), bounds = bar.getBoundingClientRect();
-                return { scroll: document.documentElement.scrollWidth, background: style.backgroundColor, font: style.fontFamily, railLeft: document.querySelector('.dsh-rail').getBoundingClientRect().left, header: bounds.toJSON(), body: body.getBoundingClientRect().toJSON(), canvasToolsInHeader: !document.querySelector('.studio-canvas-topbar') || bar.contains(document.querySelector('.studio-canvas-topbar')) };
+                return { scroll: document.documentElement.scrollWidth, background: style.backgroundColor, font: style.fontFamily, service: bar.querySelector('.workspace-service')?.getBoundingClientRect().toJSON(), railLeft: document.querySelector('.dsh-rail').getBoundingClientRect().left, header: bounds.toJSON(), body: body.getBoundingClientRect().toJSON(), canvasToolsInHeader: !document.querySelector('.studio-canvas-topbar') || bar.contains(document.querySelector('.studio-canvas-topbar')) };
             });
             assert(state.scroll <= width + 1, JSON.stringify({ route, width, locale, dark, state }));
             assert.equal(state.background, dark ? 'rgb(21, 21, 23)' : 'rgb(255, 255, 255)');
             assert(!/Manrope|Anton/.test(state.font));
             assert.equal(state.railLeft, 0); assert(state.header.right <= width + 1); assert(state.body.width > 0 && state.body.height > 0); assert(state.canvasToolsInHeader);
+            if (state.service) { assert(state.service.right <= width + 1 && state.service.left >= state.railLeft, JSON.stringify({ route, width, locale, service: state.service })); }
             report.workspace_checks.push({ route, width, height, locale, dark, ...state });
             if (locale === 'zh-CN' && ((width === 1280 && !dark) || (width === 390 && dark))) await shot(`workspace-${route.replaceAll(/[^a-z0-9]/gi, '-')}-${width}-${dark ? 'dark' : 'light'}`);
         }
