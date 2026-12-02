@@ -1,5 +1,11 @@
 # 独立画布更新记录 / Independent canvas release notes
 
+## 165.1 · 连接并发与任务交互 / Connection concurrency and task interaction
+
+多标签连接配置按最新记录原子合并，同一连接的名称冲突须核对，保留本页输入与Key；列表同步不会自动切换正在使用的服务。连接列表标明正在使用及未保存草稿，可分别查看或放弃。任务刷新收尾不再遗漏通知，冻结正文的摘要复用解析结果、单条变动增量排序。手动展开的已完成传输记录及交互中的焦点保持，自动成功提示沿用原规则。内容表格标题可用Enter和Space打开；手机长筛选紧凑显示并可展开完整值。4个真实历史案例可查看及复制完整输入、参数，复用现有画布与生成表单；实际模型与规格取自当前目录，3D使用历史原始机器人源图片。复制和打开均不创建生成任务。 367项单元、1080组布局及119个公网文件通过。09/10仍待资源。文档54、手册55及53张当前截图已更新。
+
+Connection saves merge atomically against the latest record. Conflicting names require review while retaining this tab’s inputs and Key; list synchronization never switches its active service. Connection options show active use and unsaved drafts, with individual review/discard controls. Final task notifications are no longer stranded; immutable-body summaries are cached and changed records are ordered incrementally. Manually opened transfer history and interaction focus stay available. Table titles support Enter and Space; long mobile filters expand to the complete original value. Four historical samples expose complete input/parameters and reuse the existing canvas and generation form with the current authorized model and preset. The 3D sample uses its original robot input image. Copying and opening never create a generation job. 367 unit checks, 1080 layouts and 119 public files pass. Physical phones and an actual configured writing provider remain pending. See documents 54/55 and 53 current screenshots.
+
 ## 164.1 · 草稿、内容与列表 / Drafts, content and lists
 
 保存按提交修订号完成，旧操作不再覆盖新草稿；服务连接各自保留内存草稿。首页、内容看板和表格共享可见范围缩略图，表格每页12条并记住显示方式、排序及页码；任务页只刷新变动的任务。手机筛选有可移除摘要，模型卡片精简显示但保留完整原文详情。信息提示在明暗两种主题下使用清晰的文字与底色。普通成功通知5秒关闭，全部成功的传输5秒收起；错误、停止和撤销提示继续保留。案例增加项目自有的历史机器人真实图片、视频、音乐与明确标注的3D网格简化预览，打开不会新建任务。 353项单元及1080组布局通过，119个公网文件一致。11/12继续待资源；完整记录52与48张当前截图53已更新。

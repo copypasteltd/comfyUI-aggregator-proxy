@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "baseline_revision": "af2a933284002d68c0fd9c02124763b7833caf2d",
+  "source_sha256": {
+    "before": {
+      "refresh": "4e835dac959cab08d3968487366c1369092f1b209c1f92bd8c90699d6208de01",
+      "library": "92ae258ff841692cc614ebdce0bdf85ea82c92b944935ef91aea3f13d5dd4e67"
+    },
+    "after": {
+      "refresh": "0a383fc4f9ae102bed78fa8893e4c9e5d4730853e2a88083f0b05cb13a3dab73",
+      "library": "1685202c83ca1ab0d2829ed9e0c36d7cec34262db322bfe80771de215d8e145a"
+    }
+  },
+  "results": [
+    {
+      "synthetic_records": 500,
+      "before": {
+        "elapsed_ms": 155.19490000000042,
+        "json_parses": 101000,
+        "local_reads": 101,
+        "single_record_updates": 100
+      },
+      "after": {
+        "elapsed_ms": 12.405800000000454,
+        "json_parses": 600,
+        "local_reads": 101,
+        "single_record_updates": 100
+      }
+    },
+    {
+      "synthetic_records": 2000,
+      "before": {
+        "elapsed_ms": 671.5195999999996,
+        "json_parses": 404000,
+        "local_reads": 101,
+        "single_record_updates": 100
+      },
+      "after": {
+        "elapsed_ms": 31.898600000000442,
+        "json_parses": 2100,
+        "local_reads": 101,
+        "single_record_updates": 100
+      }
+    },
+    {
+      "synthetic_records": 5000,
+      "before": {
+        "elapsed_ms": 1691.5421999999999,
+        "json_parses": 1010000,
+        "local_reads": 101,
+        "single_record_updates": 100
+      },
+      "after": {
+        "elapsed_ms": 72.23459999999977,
+        "json_parses": 5100,
+        "local_reads": 101,
+        "single_record_updates": 100
+      }
+    }
+  ],
+  "scope": "Native Node comparison of exact committed/current source. Synthetic request bodies; initial publication plus 100 metadata-only changes. Measures CPU-side sorting and task summaries, not network, GPU capacity or an absolute device guarantee. Native 5000-record browser reading is recorded separately. Initial database snapshot remains unchanged.",
+  "virtualization_used": false
+}

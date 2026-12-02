@@ -1,0 +1,446 @@
+{
+  "passed": true,
+  "scope": "Intermediate engineering observations and resource cleanup, not a replacement for the final exact-source delivery receipts. Targeted debug runs may use unchanged application bytes with corrected verification scripts; final full-engine runs bind the complete final build.",
+  "attempts": [
+    {
+      "file": ".local/studio165/chromium1/report.json",
+      "sha256": "4943ac15224b3f04c93990a75e53306607d91fc0858eec61981653361d160d18",
+      "passed": false,
+      "source_sha256": "715ab3112d06eb1da06ed2bf1e47ed2a090ec9253c3ec8a4da8f3e4e87086e92",
+      "checks": 17,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n19 !== 0\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/chromium2/report.json",
+      "sha256": "72e6eecfcd3cfa207c5aedc76fd97e9fb3f4b4a29ae0881fa6b0784daf73cccf",
+      "passed": false,
+      "source_sha256": "24ec89b93f76afcbeedfc92c2a88985d628f1749e5ff6e4ca6254ec3ca53248e",
+      "checks": 31,
+      "failure": "locator.click: Error: strict mode violation: locator('.studio-workflow-gallery summary') resolved to 5 elements:\n    1) <summary>真实工作流案例 · 图片、视频、音频与 3D</summary> aka getByText('真实工作流案例 · 图片、视频、音频与 3D')\n    2) <summary>查看完整历史输入与参数</summary> aka getByRole('figure', { name: '文生图 comfy-3080-image-lustify-' }).locator('summary')\n    3) <summary>查看完整历史输入与参数</summary> aka getByRole('figure', { name: '文生视频 comfy-5070-video-h3' }).locator('summary')\n    4) <summary>查看完整历史输入与参数</summary> aka getByRole('figure', { name: 'Workflow 音乐 comfy-3080-music-' }).locator('summary')\n    5) <summary>查看完整历史输入与参数</summary> aka getByRole('figure', { name: '图片转 3D comfy-3080-3d-trellis2' }).locator('summary')\n\nCall log:\n\u001b[2m  - waiting for locator('.studio-workflow-gallery summary')\u001b[22m\n",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/chromium3/report.json",
+      "sha256": "962389a15299e5b24a92aeb86837339beadf84d7f112d1a209b98ac089ce94a5",
+      "passed": true,
+      "source_sha256": "496973921f07b7a7f907d153d933feef165f9bd96694d2a684c52c5220200cea",
+      "checks": 41,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/chromium4/report.json",
+      "sha256": "3cbee00ba3f8ca77ecf975d33c1de4268d4a4754c8755ba85f03079f2c31267a",
+      "passed": true,
+      "source_sha256": "658b7d9fde4b1aa85b1b76a8adbd0ad4fdafafb8180d386dcb106e1e9715f90c",
+      "checks": 41,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/firefox1/report.json",
+      "sha256": "016cf61b84d1f1e98d73374037914bbbf16941236b826446b0d22dfd433e3052",
+      "passed": false,
+      "source_sha256": "496973921f07b7a7f907d153d933feef165f9bd96694d2a684c52c5220200cea",
+      "checks": 36,
+      "failure": "page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/firefox2/report.json",
+      "sha256": "910832182abab79f79b5399e5f8943aa49d4f626c779bb2840a7f0d088796c07",
+      "passed": false,
+      "source_sha256": "658b7d9fde4b1aa85b1b76a8adbd0ad4fdafafb8180d386dcb106e1e9715f90c",
+      "checks": 16,
+      "failure": "AssertionError [ERR_ASSERTION]: Acceptance observation did not complete within the existing 20s diagnostic bound",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/firefox3/report.json",
+      "sha256": "b7bd717aa78185ad742dc27886132902b91792eeffe432bd8d58c8ad40ac0dd9",
+      "passed": true,
+      "source_sha256": "658b7d9fde4b1aa85b1b76a8adbd0ad4fdafafb8180d386dcb106e1e9715f90c",
+      "checks": 40,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/public1/report.json",
+      "sha256": "777412c72fa54625f9b150053cbe2afe0598bbe28982db23334dfdf62cb97183",
+      "passed": true,
+      "source_sha256": "658b7d9fde4b1aa85b1b76a8adbd0ad4fdafafb8180d386dcb106e1e9715f90c",
+      "checks": 40,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/target-firefox2/report.json",
+      "sha256": "24dce4583d5f183b723a4b09b0ff70d844497066c799b7f5b949c9382bbae2a4",
+      "passed": true,
+      "source_sha256": "496973921f07b7a7f907d153d933feef165f9bd96694d2a684c52c5220200cea",
+      "checks": 7,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/target1/report.json",
+      "sha256": "1d74a7e690f1031df960b194fcb90bae7438d9f4153c038d20602957fcb2cc93",
+      "passed": true,
+      "source_sha256": "715ab3112d06eb1da06ed2bf1e47ed2a090ec9253c3ec8a4da8f3e4e87086e92",
+      "checks": 6,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/target3/report.json",
+      "sha256": "f7bc1c9f02657f9856bd8ece456882bc810c3460fbb703046ee269a5109c8355",
+      "passed": true,
+      "source_sha256": "1f18766e3a17a2deeae48b5883296c7d18c6f941666b35635324b9d4c6941abf",
+      "checks": 7,
+      "failure": "",
+      "cleanup": {
+        "pages_closed": true,
+        "contexts_closed": true,
+        "browser_closed": true,
+        "static_server_closed": true,
+        "writing_server_closed": true,
+        "media_server_closed": true
+      },
+      "real_gpu_posts": 0
+    },
+    {
+      "file": ".local/studio165/target2/crash.json",
+      "passed": false,
+      "failure": "After the active-connection deletion assertion passed, an aborted held request was forwarded to the fixture again. The fixture fallback then attempted to continue an already handled route and Node exited before writing its normal report.",
+      "correction": "The owned held read now completes its own synthetic response and tolerates the expected aborted request; it never forwards that request a second time.",
+      "cleanup_observation": "A subsequent native process inventory found no chrome.exe, firefox.exe or node.exe command associated with studio165 target2. No user browser was closed.",
+      "normal_cleanup_receipt_written": false,
+      "generation_posts": 0,
+      "virtualization_used": false
+    }
+  ],
+  "builds": [
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T11-52-03-860Z.json",
+      "passed": false,
+      "failure": "unit failed; inspect the retained private log; typecheck failed; inspect the retained private log",
+      "unit_tests": null,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 5.561,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 1,
+          "seconds": 14.332,
+          "log_sha256": "021b21e2928e14579bbc064ff5752846e6a1789ba533d59aa65b52c2c9dc81a2"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 2,
+          "seconds": 167.112,
+          "log_sha256": "73788bca74d2aa99f26e3415207479af30eea26918886782a69eab498115cda4"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 229.445,
+          "log_sha256": "91ff09a87316bd3584da304bfe32eae96f3baf3b381d412ef3f648c59d61509a"
+        }
+      ],
+      "source_sha256": "8feafa70c23096d4265549a4e7bae6ac6d6951bf19e6f43be753b2a1f9105a5e"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T11-58-26-720Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 9.111,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 12.167,
+          "log_sha256": "8183ed30078b7647229f9781ab08c7627ec9a6453383ed3926ae3d919ff778bf"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 44.554,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 53.919,
+          "log_sha256": "9b6399f31a4bdc486fda2f25432619e4ee58de02befa6d3ead9581503a5163f8"
+        }
+      ],
+      "source_sha256": "715ab3112d06eb1da06ed2bf1e47ed2a090ec9253c3ec8a4da8f3e4e87086e92"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T12-06-29-351Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 5.457,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 13.443,
+          "log_sha256": "3494da51256b924e9b6007fa52b31586099e35711f36ef53331c2fe825f597fe"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 55.41,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 62.155,
+          "log_sha256": "8621b2732d39e0d34708fc2d7abb09d5e97249d468ec1bf3ddce30991e92c5b5"
+        }
+      ],
+      "source_sha256": "24ec89b93f76afcbeedfc92c2a88985d628f1749e5ff6e4ca6254ec3ca53248e"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T12-12-06-512Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 5.461,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 10.29,
+          "log_sha256": "9a16ffa9032dcd43c18a7782e85ec0c7e8ea46f1365b9d4b2ffa22460da42e56"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 44.507,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 51.871,
+          "log_sha256": "8437cd47b570dc956bebd1bfbe9fc46ed8aea987c341891e45feee12f9582d50"
+        }
+      ],
+      "source_sha256": "d2f0d8ac596e6779b822286a9fa2a6ba6156a40a650901977a5c4f38ec2aa7bc"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T12-13-51-802Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 4.946,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 8.154,
+          "log_sha256": "3f52cddfd61938bfb9ec260151c2f966995dc6f4fe1daac0bd25fca893da803d"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 40.343,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 52.715,
+          "log_sha256": "2a33657a814b6a1e7c560cfbd526675f0e789e0383e6bbf8698fb2d1fe589714"
+        }
+      ],
+      "source_sha256": "1f18766e3a17a2deeae48b5883296c7d18c6f941666b35635324b9d4c6941abf"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T12-18-34-903Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 3.699,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 6.585,
+          "log_sha256": "7ec227871a909a0607733fbc59ae3b8f7813e2644bfb2f4262bb0e948f2dc044"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 43.461,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 52.962,
+          "log_sha256": "473797257650ca90d1578a838b4b1dc3a5d199d51ed663746884c9e79a166fdc"
+        }
+      ],
+      "source_sha256": "496973921f07b7a7f907d153d933feef165f9bd96694d2a684c52c5220200cea"
+    },
+    {
+      "file": "docs/research/studio-implementation/clean-build-2026-12-02T12-31-47-340Z.json",
+      "passed": true,
+      "failure": null,
+      "unit_tests": 367,
+      "stages": [
+        {
+          "name": "messages",
+          "exit_code": 0,
+          "seconds": 3.188,
+          "log_sha256": "08bdbd874abfb0a3ddc61e9bb2d764e045a3b719566ef50ad9bc7cc2819fab03"
+        },
+        {
+          "name": "unit",
+          "exit_code": 0,
+          "seconds": 4.747,
+          "log_sha256": "d18a0963a862f6e935dfc196efd94559aa3584140e13dee9bbc1403d7543d07a"
+        },
+        {
+          "name": "typecheck",
+          "exit_code": 0,
+          "seconds": 36.769,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "seconds": 47.042,
+          "log_sha256": "0931dd0edc7682a9d103dbb663f059e6fc172ff8e690ddb77a2fb8d5cd150388"
+        }
+      ],
+      "source_sha256": "658b7d9fde4b1aa85b1b76a8adbd0ad4fdafafb8180d386dcb106e1e9715f90c"
+    }
+  ],
+  "corrections": [
+    "Wait for the asynchronous clipboard result before reporting success. Update legacy example-count assertions and test current model selection with distinct synthetic IDs.",
+    "Use an unvisited media-tab URL for the first-open scroll assertion; ordinary config already retained its own scroll position. No product scroll behavior was changed.",
+    "Address the gallery top-level summary directly after adding nested historical-input details.",
+    "Keep an active verified client visible to cross-tab removal checks while its catalog is refreshing; skip only a provisional connection identity.",
+    "Complete an owned aborted held response directly rather than forwarding it to a second fixture handler.",
+    "Decode lazy gallery images before scrolling and verify the visible target before an ordinary native mouse click; the Firefox sample-opening check then passed without forced clicks or dispatched events."
+  ],
+  "no_physical_phone_or_real_provider_acceptance": true,
+  "virtualization_used": false
+}
